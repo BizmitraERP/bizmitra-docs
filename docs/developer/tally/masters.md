@@ -116,7 +116,7 @@ Each row carries the master's fields under `payload`:
 | Type | Fields |
 |---|---|
 | `group` | `parent`, `is_subledger`, `is_deemed_positive`, `is_revenue` |
-| `ledger` | `parent`, `currency`, `opening_balance`, `gstin`, `gst_registration_type`, `mobile`, `email`, `is_billwise`, `mailing_name`, `address`, `state`, `country`, `pincode` |
+| `ledger` | `parent`, `currency`, `opening_balance`, `gstin`, `gst_registration_type`, `mobile`, `email`, `is_billwise`, `mailing_name`, `address`, `state`, `country`, `pincode`, `pan`, `contact_person` |
 | `currency` | `mailing_name`, `original_name`, `expanded_symbol`, `iso_code`, `decimal_places` |
 | `unit` | `is_simple_unit`, `decimal_places`, `base_units`, `additional_units` |
 | `godown` | `parent` |
@@ -196,11 +196,42 @@ empty list, never `null`.
 with `gstin` and `gst_registration_type` and you can work out the party's tax
 position from the pulled ledger alone, without asking the customer.
 
-::: tip If these five are missing
+### PAN and contact person
+
+From Connector v0.0.55 a ledger also carries:
+
+| Field | Meaning |
+|---|---|
+| `pan` | Tally's *PAN/IT No.* from the ledger's tax registration details |
+| `contact_person` | The *Contact person* from the ledger's contact details |
+
+```json
+{
+  "name": "Example Party Ltd",
+  "fields": {
+    "mobile": "9800000000",
+    "email": "accounts@example.com",
+    "pan": "AAAAA0000A",
+    "contact_person": "Accounts Desk"
+  }
+}
+```
+
+Both are optional. Tally leaves the tag out when the field is blank, so a ledger
+without a PAN or contact person has **no key at all** — not an empty string and
+not `null`. Test for the key's presence rather than its value.
+
+You do not need the customer to re-save anything in Tally. Adding the two fields
+changes what the Connector pulls, which triggers the one-time full re-read
+described in [How fresh pulled masters are](#how-fresh-pulled-masters-are), so
+existing ledgers pick them up after the upgrade.
+
+::: tip If these seven are missing
 They are confirmed working on current TallyPrime, but they are read with field
 names an older build may not answer. Where one refuses them, the Connector
 re-reads the ledger without them rather than failing the whole ledger pull — so
-the five are absent and everything else (including `is_billwise` and `gstin`) is
+the seven (the five postal fields, `pan` and `contact_person`) are absent and
+everything else (including `is_billwise` and `gstin`) is
 there as usual. Read them defensively and you are covered either way.
 :::
 
@@ -383,7 +414,7 @@ already-linked company's untouched masters on the next full re-read, not before.
 You do not have to ask for one. The Connector fingerprints the set of fields it
 pulls, and an upgrade that changes that set makes every linked company owe
 exactly one full re-read, which it performs on its next cycle. That is how a new
-field — `state` and `address` on ledgers, say — reaches a company that has been
+field — `state` and `address` on ledgers, or `pan` and `contact_person` from v0.0.55 — reaches a company that has been
 linked for months, and the same mechanism covers a change to how an existing
 field is read.
 

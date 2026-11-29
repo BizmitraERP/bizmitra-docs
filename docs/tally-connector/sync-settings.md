@@ -21,9 +21,21 @@ The Connector separates its own work into two classes, and the settings below tr
 | | What it is | Cost to Tally |
 |---|---|---|
 | **Light** | The regular check for changed vouchers, plus invoices and orders pushed into Tally by a user | Small, frequent |
-| **Heavy** | The first bulk pull of a book, full master scans, and the stock / GST / TDS / cash-flow style report snapshots | Large, occasional |
+| **Heavy** | The first bulk pull of a book, and report snapshots such as stock, financial statements, ledgers and bank reconciliation | Large, occasional |
 
 Light work is what makes the integration feel live. Heavy work is what makes Tally stutter. Business hours mode keeps the first and defers the second.
+
+### Masters refresh during the day too
+
+Ledgers, voucher types, stock items and the other masters are neither fully light nor fully heavy. A voucher type or ledger edited this morning is needed this morning, so masters keep refreshing during business hours on their own slower schedule: at most once an hour by default, more often outside business hours. Pausing still holds them back, and so do the first few quiet minutes after Tally starts.
+
+::: info Upgrading from v0.0.51 or earlier
+On those versions masters counted as heavy work and waited for off-hours. On a computer switched off every evening, off-hours never came, and masters could fall weeks out of date while vouchers kept syncing normally. Updating fixes it.
+:::
+
+### Reports are spread out
+
+Even outside business hours, the Connector runs **at most one heavy report per cycle** and pauses briefly between its requests to Tally, so that no single burst holds Tally for long. Ledger and bank reconciliation reports read only the current period, not the whole book. A sync you start yourself with **Sync now** is not held back by any of this.
 
 ## Sync modes
 
@@ -80,7 +92,7 @@ A six-day office, 09:30 to 19:30, machine clock correct:
 | Time zone | *(blank)* |
 | Run full sync and heavy reports outside business hours | On |
 
-Result: invoices and orders keep flowing all day and changed vouchers are picked up continuously; the bulk pull, master scans and report snapshots run from 19:30 and all day Sunday.
+Result: invoices and orders keep flowing all day, changed vouchers are picked up continuously, and masters refresh about hourly. The bulk pull and report snapshots run from 19:30 and all day Sunday.
 
 ## Check interval
 

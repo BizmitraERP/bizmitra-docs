@@ -34,7 +34,7 @@ Tally does not stop building an export because you stopped waiting for it. Killi
 
 1. **Update the Connector.** Several fixes that materially reduce how long it holds Tally have shipped. An old build is the single most common reason for this complaint. Check for updates in **Settings → Updates**.
 
-2. **Check the sync mode is Business hours.** Settings → Sync schedule. Set the window to your real working day. Heavy work — the bulk pull, master scans, report snapshots — then defers to off-hours while invoices and changed vouchers keep flowing all day. See [Sync settings](/tally-connector/sync-settings).
+2. **Check the sync mode is Business hours.** Settings → Sync schedule. Set the window to your real working day. Heavy work (the bulk pull and report snapshots) then defers to off-hours while invoices and changed vouchers keep flowing all day. See [Sync settings](/tally-connector/sync-settings).
 
 3. **Narrow the sync window** to the current financial year. Syncing the entire book re-reads closed years on every full pass.
 
@@ -103,9 +103,9 @@ The **Sync** screen holds this, split by what you are looking for:
 |---|---|
 | **Now** | What is running at this moment, and what just ran |
 | **History** | Completed cycles — time, status, scope, direction, records, duration |
-| **Vouchers** | Individual vouchers pulled and pushed, with their status |
+| **Vouchers** | Individual vouchers pulled and pushed, with their status. The search box also finds a voucher by date, typed as `01-07-2026`, `01/07/2026`, `010726` or `2026-07-01` |
 | **Needs attention** | Pushes that failed and failed cycles from today — the list to work from |
-| **Reports** | Each report and whether it last ran |
+| **Reports** | Each report, and why it has no data when it has none. See the [FAQ](/tally-connector/faq#a-report-says-waiting-or-last-pull-failed-is-something-broken) |
 
 | Pattern | Usual cause |
 |---|---|

@@ -19,23 +19,19 @@ Syncing only happens while the machine is awake and Tally is open. A server or a
 
 Run the installer your provider gave you and let it finish. It needs no special privileges beyond an ordinary Windows install, and it makes no changes to Tally.
 
-## 2. Check Tally is reachable
+## 2. Follow the first-run setup
 
-Open the Connector and go to **Tally Settings**. It defaults to `localhost` and Tally's usual port.
+The first time it opens, the Connector walks you through everything below in one guided flow. There is no separate settings hunt.
 
-Use the connection check there before pairing. If it fails, fix that first — pairing will succeed but nothing will sync.
+### A short introduction
 
-| Problem | Fix |
-|---|---|
-| Tally is on another machine | Enter that machine's name or IP instead of `localhost` |
-| Connection refused | In Tally, check that the HTTP/XML gateway is enabled and note the port it uses |
-| Port is different | Set the same port in **Tally Settings** |
+Four screens explain what the Connector does, how it keeps Tally responsive during your working day, and what it does and does not read. Skip it if you already know, with **Skip intro**. You can replay it any time from **Help → Getting started → Replay intro**. Replaying it changes nothing, and the computer stays paired.
 
-## 3. Enter the pairing code
+### Step 1 of 3: Pair this computer
 
-Paste the code your provider sent you and confirm.
+Enter the pairing code your provider sent you. The prefix is already filled in. Type or paste the rest, and the Connector capitalises it and groups it into blocks as you go, so it is easy to check against the original. Pasting the whole code, prefix included, works too.
 
-Codes are short-lived by design. If yours is rejected, it has almost certainly expired or already been used — ask for a fresh one rather than retyping it.
+Codes are short-lived by design. If yours is rejected, it has almost certainly expired or already been used. Ask for a fresh one rather than retyping it.
 
 | Message | Meaning |
 |---|---|
@@ -45,19 +41,44 @@ Codes are short-lived by design. If yours is rejected, it has almost certainly e
 
 Once accepted, the machine is registered and holds its own credentials. **You will not need a pairing code again on this machine.**
 
-## 4. Link your first company
+### Step 2 of 3: Find Tally
+
+The Connector looks for Tally at the usual address (`localhost`, port `9000`) straight away. When Tally answers, you see a tick and can continue.
+
+If there is no answer, it shows the address it tried so you can correct it, and **Check again** retries.
+
+| Problem | Fix |
+|---|---|
+| Tally is not open | Open TallyPrime with your company loaded, then **Check again** |
+| Tally's HTTP server is off | In Tally, turn it on under **F1 → Settings → Connectivity** and note the port |
+| Tally is on another machine | Enter that machine's name or IP instead of `localhost` |
+| Port is different | Enter the port Tally uses |
+
+**Skip for now** is there if you need it. You can find Tally later in **Settings → Tally connection**. But until Tally answers, nothing will sync.
+
+### Step 3 of 3: Choose companies
 
 Pairing establishes *who you are*. Linking establishes *which books to sync*.
 
+The Connector lists the companies currently open in Tally. For each one you want synced, choose **Link** and pick the matching company in your account. Only the companies you link are ever read.
+
+The screen also shows your sync schedule (by default, Business hours mode, 09:00 to 19:00, checking every 90 seconds), which you can change later in **Settings → Sync schedule**.
+
+Choose **Finish** once at least one company is linked. If the company you want is not open in Tally yet, open it and choose **Check Tally again**, or choose **Add companies later**.
+
+## 3. Linking companies later
+
+Everything in the setup can be done again from the main screens:
+
 1. Open **Companies → Available**. It lists the Tally companies it can see that are not yet linked.
 2. Choose **Add** on the one you want.
-3. Pick the matching Bizmitra company from the list that appears, and choose **Link company**.
+3. Pick the matching account company from the list that appears, and choose **Link company**.
 
-The company then appears under **Companies → Linked**, and syncing begins.
+The company then appears under **Companies → Linked**, and syncing begins. Tally's address and the connection check stay in **Settings → Tally connection**.
 
-Full detail — including swapping one company for another — is in [Adding and changing companies](/tally-connector/companies).
+Full detail, including swapping one company for another, is in [Adding and changing companies](/tally-connector/companies).
 
-## 5. Confirm it is working
+## 4. Confirm it is working
 
 | Where | What good looks like |
 |---|---|

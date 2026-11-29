@@ -109,9 +109,29 @@ No. Pause and the schedule are separate settings, so unpausing restores your con
 
 ### What counts as "heavy" work?
 
-The first bulk pull of a book, full master scans, and report snapshots — stock, GST, TDS, cash flow and similar.
+The first bulk pull of a book, and report snapshots such as stock, financial statements, ledgers and bank reconciliation.
 
 "Light" work is the regular check for changed vouchers and the invoices and orders pushed into Tally by a user. Light work keeps running during business hours; heavy work is what defers.
+
+### Do ledgers and voucher types refresh during business hours?
+
+Yes, from v0.0.52. Masters refresh during the day on their own slower schedule, at most about once an hour by default, so a ledger or voucher type edited in the morning arrives the same day. Earlier versions deferred them to off-hours, which on a computer switched off at night meant never. If masters look stale, update the Connector first.
+
+### A report says "Waiting" or "Last pull failed". Is something broken?
+
+Usually not. **Sync → Reports** says why a report has no data yet:
+
+| What it says | Meaning |
+|---|---|
+| **Waiting — runs after 19:00** (your business-hours end) | Business hours mode is holding this heavy report until the evening |
+| **Waiting — runs on a later cycle** | Only one heavy report runs per cycle; this one's turn is coming |
+| **Pulled — Tally has nothing for it** | It ran, and Tally had no data for this report in this company |
+| **Last pull failed — retried next cycle** | It failed and will be tried again by itself. **Health → Checks → Reports** shows the cause |
+| **Not enabled for this company** | The report is not switched on for this company. Ask your provider |
+
+### Do I need to request the Balance Sheet, Trial Balance or P&L?
+
+No, from v0.0.53. For companies that have financial statements enabled, they are pulled on the regular report schedule, each head with its parties (Sundry Debtors lists every debtor and what they owe, for example).
 
 ### How often should the Connector sync?
 

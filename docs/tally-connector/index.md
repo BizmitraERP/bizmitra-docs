@@ -30,7 +30,7 @@ The API-level detail is in the [Developer Platform](/developer/) section — [Th
 | **Companies** | **Linked** — what is syncing, with the account company beside it. **Available** — Tally companies you can add |
 | **Sync** | **Now**, **History**, **Vouchers**, **Needs attention**, **Reports** |
 | **Health** | **Checks**, **Activity**, **Logs** |
-| **Help** | Getting started, troubleshooting, shortcuts, contact support, what's new |
+| **Help** | Getting started (including **Replay intro**), troubleshooting, shortcuts, contact support, what's new |
 | **Settings** | General, Tally connection, Sync schedule, Notifications, Updates, Advanced, About |
 
 Press **Ctrl + K** anywhere to search or run a command.
