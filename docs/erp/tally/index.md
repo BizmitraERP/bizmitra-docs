@@ -11,8 +11,9 @@ Pages below that are not published yet open a short placeholder. [Contact Bizmit
 
 | Page | What it answers |
 |---|---|
-| [Connect Bizmitra to Tally](/erp/tally/connect) | Pairing your company with a running Connector. |
-| [Configure company sync](/erp/tally/company-sync) | Choosing which Tally company a Bizmitra company maps to. |
+| [Why use Bizmitra ERP with Tally](/erp/tally/why-bizmitra) | The benefits and purpose of using Bizmitra ERP with Tally. |
+| [How Tally connects with Bizmitra ERP](/erp/tally/connect) | How Tally connects and syncs data with Bizmitra ERP. |
+| [How to sync a Tally company to Bizmitra](/erp/tally/company-sync) | How to sync a company from Tally. |
 | [Sync masters](/erp/tally/sync-masters) | Ledgers, items, and groups moving between the two. |
 | [Sync transactions](/erp/tally/sync-transactions) | Which vouchers sync, in which direction, and when. |
 | [Understanding sync status](/erp/tally/sync-status) | Reading queued, synced, and failed. |

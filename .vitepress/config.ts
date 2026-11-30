@@ -311,8 +311,9 @@ export default withMermaid(defineConfig({
           collapsed: true,
           items: [
             { text: 'Overview', link: '/erp/tally/' },
-            { text: 'Connect Bizmitra to Tally', link: '/erp/tally/connect' },
-            { text: 'Configure company sync', link: '/erp/tally/company-sync' },
+            { text: 'Why use Bizmitra ERP with Tally', link: '/erp/tally/why-bizmitra' },
+            { text: 'How Tally connects with Bizmitra ERP', link: '/erp/tally/connect' },
+            { text: 'How to sync a Tally company to Bizmitra', link: '/erp/tally/company-sync' },
             { text: 'Sync masters', link: '/erp/tally/sync-masters' },
             { text: 'Sync transactions', link: '/erp/tally/sync-transactions' },
             { text: 'Understanding sync status', link: '/erp/tally/sync-status' },
