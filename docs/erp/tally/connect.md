@@ -67,24 +67,37 @@ Open **GetToken** and sign in with your Bizmitra email and password. Your **Admi
 
 ## 5. Sync the company
 
-You can sync the company in either of two ways:
+"Sync company" means **create your company in Bizmitra ERP**. It sends only the company's own details, the ones entered in TallyPrime's company create or alter form: name, address, country, state, mobile number and so on. It also creates the company's first financial year in Bizmitra.
 
-- Press **Alt + 9**, or click **Sync Company** in the button bar on the right.
-- Or open **Sync to Bizmitra** from the Bizmitra Module menu.
+::: warning Sync Company doesn't sync your data
+**Sync Company** doesn't move any masters or transactions. You do that next, in [Sync masters](/erp/tally/sync-masters).
+:::
+
+Sync the company from either place:
+
+- **The main menu:** press **Alt + 9** (**Sync Company**) in the button bar on the right.
+- **The CMP Report:** open **Bizmitra Module → CMP Report**, then press **Alt + 9** (**Sync Company**).
 
 ![The button bar with Sync Company greyed out, alongside Export Group, Import Orders from Bizmitra and Refresh Token](/images/erp/tally/bizmitra-sync-company.png)
 
-This creates your Tally company in Bizmitra ERP, together with its first financial year. Bizmitra then assigns the company its **Company ID**, which you'll see in URL Setup.
+Once the company exists in Bizmitra, the **Sync Company** button in the main menu is greyed out, as in the screenshot above. That's expected. To sync the company again, use the CMP Report, as described [below](#update-the-company-in-bizmitra).
 
-::: warning Sync Company doesn't sync your data
-**Sync Company** only creates the company in Bizmitra. It doesn't move any masters or transactions yet.
-:::
+### Check that it worked
 
-If the company is already synced, the **Sync Company** button is greyed out, as in the screenshot above. That's expected.
+Open **Bizmitra Module → CMP Report**. Your company now shows a **Company ID**, the ID Bizmitra assigned to it. The same Company ID also appears in **URL Setup**.
 
-### Changed the company's name or address?
+![The Company Master Report listing the company with its Company ID, country, state and financial year dates, and Sync Company in the button bar](/images/erp/tally/bizmitra-cmp-report.png)
 
-If you later edit the company in Tally, for example its name or address, sync it again from the **Sync to Bizmitra** menu so Bizmitra has the new details.
+If **Company ID** is empty, the company hasn't been created in Bizmitra yet. Sync it again.
+
+### Update the company in Bizmitra
+
+If you change the company's details in TallyPrime, for example its name or address:
+
+1. Open **Bizmitra Module → CMP Report**.
+2. Press **Alt + 9** (**Sync Company**).
+
+Bizmitra updates the existing company with the new details. It doesn't create a second company.
 
 ## What's next
 

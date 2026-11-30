@@ -1,6 +1,6 @@
 ---
 title: Why use Bizmitra ERP with Tally
-description: Bizmitra ERP is a cloud ERP built for TallyPrime users. Your team works from anywhere on web and mobile, and you choose exactly what syncs with Tally.
+description: Bizmitra ERP is a cloud ERP built for TallyPrime users. Your team works from anywhere on web and mobile, and you choose which voucher types sync with Tally.
 ---
 
 # Why use Bizmitra ERP with Tally
@@ -9,17 +9,9 @@ Bizmitra ERP is cloud-based ERP software that works on top of TallyPrime. It is 
 
 You keep Tally. Bizmitra gives the rest of your team a way to work with it from anywhere.
 
-## Bizmitra in front, Tally behind
+## Your team in Bizmitra, your books in Tally
 
-The simplest way to picture it: **Bizmitra is the front end, Tally is the back end.**
-
-```mermaid
-flowchart LR
-    F["<b>Field staff</b><br/>mobile app"] --> B["<b>Bizmitra ERP</b><br/>in the cloud"]
-    R["<b>Branches and<br/>operations staff</b><br/>desktop or laptop"] --> B
-    B <-->|"you choose what syncs"| T["<b>TallyPrime</b><br/>at your office"]
-    A["<b>Accounts team</b>"] --> T
-```
+Your field team works in Bizmitra ERP while your accounts team keeps the books in TallyPrime.
 
 - **Field staff, remote branches and operations staff** work in Bizmitra from wherever they are, on a desktop, a laptop or a phone.
 - **The accounts team** stays in TallyPrime at the central office, and syncs the data between the two whenever they choose.
@@ -57,14 +49,14 @@ When each person taps **Submit**, Bizmitra checks the next available number in t
 
 ### The accounts team
 
-- **No re-entry.** Invoices and orders raised in Bizmitra don't have to be typed into TallyPrime again.
+- **No re-entry.** Invoices and orders raised in Bizmitra don't have to be typed into TallyPrime again. With the TDL, you bring them into Tally with an import button, whenever you choose.
 - **Sync when it suits you.** The office decides when transactions move between Bizmitra and Tally.
 - **Fewer interruptions.** Field staff no longer call the office to ask about a party's balance or what's in stock.
 
 ### The business owner
 
 - **Decide who sees what.** An authorised user sets roles and rights for each salesperson: what they can open, and how much they can do.
-- **Decide what syncs.** You choose which voucher types and which data go to Bizmitra. See the next section.
+- **Decide what syncs.** You choose which voucher types go to Bizmitra. See the next section.
 
 ## How Bizmitra syncs with Tally
 
@@ -97,21 +89,11 @@ Syncing masters and transactions through the Connector will be rolled out to ERP
 
 ## Sync only what you need
 
-This is what sets Bizmitra apart: **it never forces you to sync all your transactions from Tally.**
-
-Beyond the masters, you choose what moves. For example, a distributor might sync only:
-
-- sales data
-- stock positions
-- godowns
-
-That's enough for their sales team to work. They don't have to bring payments, purchase invoices or the rest of the books into Bizmitra just to make it work.
-
-The business owner decides and controls which voucher types, and which voucher data, sync to Bizmitra ERP.
+In TallyPrime, use **Sync to Bizmitra** to choose which voucher types go to Bizmitra ERP. For example, you can enable sales invoices and keep payment and purchase vouchers in TallyPrime. Master data is synced separately, as a set.
 
 ## Live Tally reports without syncing your books <Badge type="warning" text="Private beta" />
 
-Even a business that syncs only its sales invoices can view Tally reports from a remote computer or the mobile app. The reports come straight from TallyPrime, so they are always up to date.
+Even a business that syncs only its sales invoices can view Tally reports on the Bizmitra website. The mobile apps don't show live reports yet. Live reports are fetched from TallyPrime when requested, and they need TallyPrime and the Windows Connector to be running.
 
 In other words, **you don't have to sync all your data to Bizmitra ERP to see real-time figures from Tally.**
 
@@ -125,5 +107,5 @@ Live reports are still being built. They are available to selected customers onl
 |---|---|
 | Understand how the two connect | [How Tally connects with Bizmitra ERP](/erp/tally/connect) |
 | Choose which Tally company to sync | [How to sync a Tally company to Bizmitra](/erp/tally/company-sync) |
-| Install the Windows Connector | [Tally Connector](/tally-connector/) |
+| Live Tally reports <Badge type="warning" text="Private beta" /> | [Tally Connector](/tally-connector/) |
 | See everything in the ERP | [All ERP docs](/erp/) |
