@@ -1,13 +1,13 @@
 ---
-title: Configure company sync
+title: How to sync a Tally company to Bizmitra
 stub: true
 search: false
 outline: false
 ---
 
-# Configure company sync
+# How to sync a Tally company to Bizmitra
 
-Choosing which Tally company a Bizmitra company maps to.
+How to sync a company from Tally.
 
 <!--@include: ../../_partials/coming-soon.md-->
 
