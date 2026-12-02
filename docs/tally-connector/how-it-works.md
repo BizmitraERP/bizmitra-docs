@@ -33,7 +33,7 @@ This is the distinction that matters.
 | Lives in | TallyPrime, on your machine | Bizmitra, in the cloud |
 | Identified by | Company name, GUID, and **Company #** | A name in your provider's system |
 | Created by | Whoever set up your Tally | Your software provider |
-| Shown in the Connector under | **Companies → Available** | The *"Link to a company in your account"* picker |
+| Shown in the Connector under | **Companies → Available in Tally** | The *"Link to a company in your account"* picker |
 
 Syncing happens only once you **link** the two — you tell the Connector "this Tally company's books belong in that Bizmitra company."
 
@@ -90,7 +90,7 @@ The Connector shows you two separate lists, and they fail for different reasons.
 
 | List | Where it comes from | If a company is missing |
 |---|---|---|
-| Tally companies (**Companies → Available**) | Read live from TallyPrime | The company is not open in Tally, or Tally is not running |
+| Tally companies (**Companies → Available in Tally**) | Read live from TallyPrime | The company is not open in Tally, or Tally is not running |
 | Bizmitra companies (the link picker) | Your provider's records | Your provider has not created it, or not attached it to your customer |
 
 The first is yours to fix. The second is a one-line request to your provider.

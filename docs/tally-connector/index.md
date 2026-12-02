@@ -8,6 +8,18 @@ This section is for the people who **install and run** the Connector: business o
 The API-level detail is in the [Developer Platform](/developer/) section — [The Connector App](/developer/tally/connector-app), [Pairing](/developer/tally/pairing), [Company health](/developer/tally/company-health) and [Managing connectors](/developer/platform-concepts/connectors).
 :::
 
+## Tally is on a private IP. How does Bizmitra reach it?
+
+It doesn't need to. Bizmitra never connects into your network. The Connector, running next to Tally, makes every connection itself:
+
+1. It asks Bizmitra over outbound HTTPS, every 30 seconds by default, whether there is work for your open companies. Any waiting job comes back in the reply.
+2. It carries the job out against TallyPrime on your local network (`localhost:9000` by default).
+3. It posts the result back to Bizmitra, again outbound.
+
+So a normal office router is enough: no port forwarding, no static IP, no inbound firewall rule. A locked-down network needs to allow outbound HTTPS (port 443) to `drushtant.com` and `bizmitra.io`.
+
+The full request sequence, and a walkthrough that proves it end to end with a test company, are in the [Sandbox quickstart](/developer/getting-started/sandbox#how-does-bizmitra-reach-tallyprime-on-a-private-network).
+
 ## Start here
 
 | Page | What it answers |
@@ -27,7 +39,7 @@ The API-level detail is in the [Developer Platform](/developer/) section — [Th
 | Screen | What is on it |
 |---|---|
 | **Home** | One status, and the next step if something needs you |
-| **Companies** | **Linked** — what is syncing, with the account company beside it. **Available** — Tally companies you can add |
+| **Companies** | **Linked** — what is syncing, with the account company beside it. **Available in Tally** — Tally companies you can add |
 | **Sync** | **Now**, **History**, **Vouchers**, **Needs attention**, **Reports** |
 | **Health** | **Checks**, **Activity**, **Logs** |
 | **Help** | Getting started (including **Replay intro**), troubleshooting, shortcuts, contact support, what's new |

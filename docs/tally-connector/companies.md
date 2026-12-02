@@ -10,9 +10,9 @@ Worth reading [How it all fits together](/tally-connector/how-it-works) first if
 
 ## Add a company for sync
 
-The **Companies** screen has two tabs. **Available** lists Tally companies the Connector can see that are **not yet linked**; **Linked** lists the ones it is already syncing.
+The **Companies** screen has two tabs. **Available in Tally** lists Tally companies the Connector can see that are **not yet linked**; **Linked** lists the ones it is already syncing.
 
-1. Open **Companies → Available**. Each row shows the company's name, GUID and Company #.
+1. Open **Companies → Available in Tally**. Each row shows the company's name, GUID and Company #.
 2. If the one you want is not listed, open it in TallyPrime and choose **Refresh from Tally**.
 3. Choose **Add** on its row.
 4. A picker opens listing the Bizmitra companies this machine is authorized for. Search for the right one and choose **Link company**.
@@ -31,7 +31,7 @@ Nothing needs reinstalling. Unlink the first, link the second.
 
 1. Open **Companies → Linked** and select the company you linked by mistake.
 2. Choose **Stop syncing…** and confirm. You can note a reason; it is optional.
-3. Switch to the **Available** tab and choose **Refresh from Tally**. The unlinked company reappears there, and so should the one you actually want.
+3. Switch to the **Available in Tally** tab and choose **Refresh from Tally**. The unlinked company reappears there, and so should the one you actually want.
 4. Choose **Add** on the correct company, and link it to the right Bizmitra company.
 
 **Worked example.** Yesterday you linked Tally company **87001**. Today you want **Example Exports** instead.
@@ -40,8 +40,8 @@ Nothing needs reinstalling. Unlink the first, link the second.
 |---|---|---|
 | 1 | **Companies → Linked** | Select company 87001 → **Stop syncing…** |
 | 2 | TallyPrime | Make sure Example Exports is open |
-| 3 | **Companies → Available** | **Refresh from Tally** |
-| 4 | **Companies → Available** | Example Exports → **Add** |
+| 3 | **Companies → Available in Tally** | **Refresh from Tally** |
+| 4 | **Companies → Available in Tally** | Example Exports → **Add** |
 | 5 | Picker | Choose the matching Bizmitra company → **Link company** |
 
 No new download, no new code, no call to your provider — unless Example Exports is missing from one of the two lists, which is covered below.
@@ -53,7 +53,7 @@ No new download, no new code, no call to your provider — unless Example Export
 | New sync jobs for that company | Stop being sent to Tally |
 | Jobs already pending for it | Stop being processed |
 | Data already synced | Unaffected — nothing is deleted |
-| Re-linking it later | Allowed, from **Companies → Available**, any time |
+| Re-linking it later | Allowed, from **Companies → Available in Tally**, any time |
 
 ## Pause instead of unlinking
 
