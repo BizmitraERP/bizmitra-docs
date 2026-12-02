@@ -164,7 +164,7 @@ Outbound HTTPS, port 443, to:
 | Host | Used for |
 |---|---|
 | `drushtant.com` | Pairing, collecting work, reporting results, status, and support logs you approve |
-| `bizmitra.io` | Checking for Connector updates |
+| `bizmitra.io` | Checking for and downloading Connector updates |
 
 Plus local access from the Connector to TallyPrime's HTTP port, 9000 by default. If a proxy inspects TLS, exempt both hosts.
 

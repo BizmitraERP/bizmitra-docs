@@ -82,7 +82,7 @@ The day is the Indian business day (Asia/Kolkata). Three pushes are enough for t
 | From | To | Port | Why |
 |---|---|---|---|
 | The Connector PC | `drushtant.com` | 443, HTTPS | Pairing, asking for jobs, posting results, heartbeats, support logs |
-| The Connector PC | `bizmitra.io` | 443, HTTPS | Connector update checks |
+| The Connector PC | `bizmitra.io` | 443, HTTPS | Connector update checks and update downloads |
 | The Connector PC | TallyPrime | 9000 by default, HTTP, local network only | Reading and writing vouchers |
 | Your application | `bizmitra.io` | 443, HTTPS | The developer API |
 | Anything on the internet | The Connector PC, or Tally | None | Nothing connects in |
@@ -185,6 +185,8 @@ curl -s -X POST "$BIZ/connectors/pairing-code" \
 In the developer portal, open **Connector Builds**. From an application you can also reach it through **Connector App → Generate a build →**. Choose an application, or **— No application (sandbox) —**, and then **Generate Connector App**. Without white label the build carries Bizmitra's name either way. When the build is ready, choose **Download**.
 
 The download is a `.zip`. Copy it to the Windows PC, extract it, and run the Connector `.exe` inside. It is the same Connector your customers run in production.
+
+A new build carries the latest release. If an **Update available** dialog appears anyway, choose **Update now** and let the Connector restart before you pair.
 
 ### 6. Pair, find Tally, link the company
 
