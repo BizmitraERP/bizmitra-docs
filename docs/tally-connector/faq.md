@@ -6,7 +6,7 @@
 
 No. Pairing registers the **machine**, not a company. Once a machine is paired you can link, unlink and re-link companies as often as you like.
 
-Open **Companies → Linked**, select the wrong company, choose **Stop syncing…**. Then switch to the **Available** tab, choose **Refresh from Tally**, and **Add** the right one.
+Open **Companies → Linked**, select the wrong company, choose **Stop syncing…**. Then switch to the **Available in Tally** tab, choose **Refresh from Tally**, and **Add** the right one.
 
 Step by step in [Adding and changing companies](/tally-connector/companies#replace-one-company-with-another).
 
@@ -18,7 +18,7 @@ No. A pairing code is used once, when the machine is first set up. Adding compan
 
 It reaches your machine automatically — companies created under your customer record are granted to your already-paired machines with no re-pairing.
 
-Open **Companies → Available**, choose **Add** on the Tally company you want, and the new Bizmitra company will be in the picker. If the Connector has been open for a long time, restart it first.
+Open **Companies → Available in Tally**, choose **Add** on the Tally company you want, and the new Bizmitra company will be in the picker. If the Connector has been open for a long time, restart it first.
 
 ### Can one Connector sync several companies?
 
@@ -42,14 +42,14 @@ Which list is missing it tells you who fixes it.
 
 | Missing from | Cause | Fix |
 |---|---|---|
-| **Companies → Available** | Not open in Tally | Open it in Tally, then **Refresh from Tally** |
+| **Companies → Available in Tally** | Not open in Tally | Open it in Tally, then **Refresh from Tally** |
 | The Bizmitra picker | Not created or not attached to your customer | Ask your provider |
 
 Full table in [Adding and changing companies](/tally-connector/companies#when-a-company-does-not-appear).
 
 ### What is the difference between pausing and stopping sync?
 
-**Pause syncing** is temporary and keeps the link — use it for a month-end close or an audit, then **Resume syncing**. **Stop syncing** removes the link entirely; you re-link from **Companies → Available** if you want it back.
+**Pause syncing** is temporary and keeps the link — use it for a month-end close or an audit, then **Resume syncing**. **Stop syncing** removes the link entirely; you re-link from **Companies → Available in Tally** if you want it back.
 
 Neither deletes any data.
 
@@ -147,9 +147,26 @@ The current financial year by default, taken from the company's own *Books begin
 
 On the machine running TallyPrime, or another on the same network that can reach it. If Tally runs on a server, install it there rather than on a workstation someone switches off at the end of the day.
 
+### Tally is on a private IP behind our router. How does Bizmitra reach it?
+
+It doesn't. Bizmitra never connects into your network. The Connector, on the same network as Tally, asks Bizmitra for work over outbound HTTPS, every 30 seconds by default. A waiting job comes back in that reply. The Connector runs it against Tally locally and posts the result back, outbound again.
+
+So a private IP behind an ordinary office router is the normal, supported arrangement. The request sequence and an end-to-end test are in the [Sandbox quickstart](/developer/getting-started/sandbox#how-does-bizmitra-reach-tallyprime-on-a-private-network).
+
 ### Do I need to open a firewall port?
 
 No. The Connector makes outbound connections only. No port forwarding, no static IP, no inbound rule. Bizmitra never connects into your network.
+
+### Which hostnames does a restricted network need to allow?
+
+Outbound HTTPS, port 443, to:
+
+| Host | Used for |
+|---|---|
+| `drushtant.com` | Pairing, collecting work, reporting results, status, and support logs you approve |
+| `bizmitra.io` | Checking for and downloading Connector updates |
+
+Plus local access from the Connector to TallyPrime's HTTP port, 9000 by default. If a proxy inspects TLS, exempt both hosts.
 
 ### Does Tally have to be open?
 

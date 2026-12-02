@@ -30,10 +30,9 @@ The same reasoning applies in reverse. Reading data out of accounting software a
 ```mermaid
 flowchart LR
     A["Your application"] -->|HTTPS, /api/v1| B["Bizmitra API"]
-    B -->|Authorized jobs| C["Connector App<br/>(Windows)"]
+    C["Connector App<br/>(Windows)"] -->|"asks for jobs, posts results<br/>(outbound HTTPS)"| B
     C -->|Local connection| D["TallyPrime"]
     D --> C
-    C --> B
     B -->|Response or webhook| A
 ```
 
@@ -52,6 +51,7 @@ Tally never needs a public address. The Connector reaches out to Bizmitra, not t
 
 | Step | Page |
 |---|---|
+| 0. Go end to end in about an hour: key, test company, Connector, first invoice | [Sandbox quickstart](/developer/getting-started/sandbox) |
 | 1. Get an account, an application, and an API key | [Getting Started](/developer/getting-started/) |
 | 2. Understand applications, customers, companies, and jobs | [Platform Concepts](/developer/platform-concepts/) |
 | 3. Learn how the Tally side actually behaves | [Tally](/developer/tally/) |

@@ -2,6 +2,10 @@
 
 This section takes you from nothing to a verified request against a real Tally company.
 
+::: tip Start with the Sandbox quickstart
+The [Sandbox quickstart](/developer/getting-started/sandbox) is the end-to-end path: sandbox key, Tally test company, Connector install and pairing, ping, health, a first invoice and its confirmation in Tally, with copy-and-paste commands. It also shows how Bizmitra reaches a Tally on a private network.
+:::
+
 Budget about an hour for the first pass. Most of that is not code — it is getting a Windows machine with TallyPrime into a state where it can be paired.
 
 ## What you need
@@ -36,7 +40,7 @@ Steps 1 through 5 can all be done through the API rather than the Bizmitra porta
 ## Pages in this section
 
 - **[Create a developer account](/developer/getting-started/registration)** — registration, applications, and API keys.
-- **[Sandbox and test data](/developer/getting-started/sandbox)** — how to test safely, and why you should use a dedicated Tally company.
+- **[Sandbox quickstart](/developer/getting-started/sandbox)**: installer to first invoice, end to end, plus sandbox limits and the three "job is waiting" states.
 - **[Your first request](/developer/getting-started/first-request)** — ping, health check, and reading real data.
 
 ## Before you write any code
