@@ -1,5 +1,16 @@
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
+import { existsSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+
+// Sidebar groups of the guides managed in the Bizmitra admin portal (#1559),
+// written by scripts/guides/build-guides.mjs before every dev/build run.
+type GuideSidebar = { key: string; base: string; text: string; items: { text: string; link: string }[] }
+const guideSidebarFile = fileURLToPath(new URL('./guides/sidebar.json', import.meta.url))
+const guideSidebars: GuideSidebar[] = existsSync(guideSidebarFile) ? JSON.parse(readFileSync(guideSidebarFile, 'utf8')) : []
+const guideGroups = (prefix: string) => guideSidebars
+  .filter((g) => g.base.startsWith(prefix))
+  .map((g) => ({ text: g.text, collapsed: false, items: g.items }))
 
 // Placeholder pages declare `stub: true` in their frontmatter. They are real
 // routes — the sidebar links to them and a reader can land on one — but they
@@ -79,23 +90,7 @@ export default withMermaid(defineConfig({
             { text: 'Your first request', link: '/developer/getting-started/first-request' },
           ],
         },
-        {
-          text: 'Connector & Portal guide',
-          collapsed: false,
-          items: [
-            { text: 'Overview', link: '/developer/connector-guide/' },
-            { text: 'Client onboarding', link: '/developer/connector-guide/client-onboarding' },
-            { text: 'The Connector app', link: '/developer/connector-guide/connector-app' },
-            { text: 'The Developer Portal', link: '/developer/connector-guide/developer-portal' },
-            { text: 'Sandbox and Production', link: '/developer/connector-guide/sandbox-and-production' },
-            { text: 'Connecting Tally', link: '/developer/connector-guide/tally-connection' },
-            { text: 'Synchronization', link: '/developer/connector-guide/synchronization' },
-            { text: 'Troubleshooting', link: '/developer/connector-guide/troubleshooting' },
-            { text: 'FAQ', link: '/developer/connector-guide/faq' },
-            { text: 'Go-live checklist', link: '/developer/connector-guide/go-live-checklist' },
-            { text: 'Screenshot index', link: '/developer/connector-guide/screenshot-index' },
-          ],
-        },
+        ...guideGroups('/developer/'),
         {
           text: 'Platform Concepts',
           collapsed: false,

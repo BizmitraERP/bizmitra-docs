@@ -1,8 +1,9 @@
-// The screenshot manifest: one entry per genuine screenshot, in guide order.
-// Pages never hard-code an image path or a callout position; they ask for a
-// screenshot by id, so retaking a screenshot (and re-running the manifest
-// script) updates every page that shows it.
-import manifest from '../../docs/developer/connector-guide/shots.json'
+// Screenshot manifests for the portal-managed guides (#1559), keyed by guide.
+// Generated before every build by scripts/guides/build-guides.mjs from the guide
+// snapshot published in the Bizmitra admin portal. Pages ask for a screenshot by
+// id; the guide comes from the page's frontmatter (`guide: <key>`), so numbering
+// and ids are per guide.
+import manifest from '../guides/shots.json'
 
 export interface Callout {
   n: number
@@ -28,9 +29,14 @@ export interface ShotEntry {
   pages: string[]
 }
 
-export const shots = manifest as ShotEntry[]
+const all = manifest as Record<string, ShotEntry[]>
 
-export function shotById(id: string): { shot: ShotEntry; number: number } | null {
-  const i = shots.findIndex((s) => s.id === id)
-  return i === -1 ? null : { shot: shots[i], number: i + 1 }
+export function shotsOf(guide: string | undefined): ShotEntry[] {
+  return (guide && all[guide]) || []
+}
+
+export function shotById(guide: string | undefined, id: string): { shot: ShotEntry; number: number } | null {
+  const list = shotsOf(guide)
+  const i = list.findIndex((s) => s.id === id)
+  return i === -1 ? null : { shot: list[i], number: i + 1 }
 }

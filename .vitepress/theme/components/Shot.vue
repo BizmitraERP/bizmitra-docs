@@ -3,11 +3,12 @@
 // the numbered callouts are drawn on top from the manifest, so the same image
 // can be reused anywhere (demos, slides) without baked-in annotations.
 import { computed, ref } from 'vue'
-import { withBase } from 'vitepress'
+import { useData, withBase } from 'vitepress'
 import { shotById } from '../shots'
 
 const props = defineProps<{ id: string; compact?: boolean }>()
-const found = computed(() => shotById(props.id))
+const { frontmatter } = useData()
+const found = computed(() => shotById(frontmatter.value.guide, props.id))
 const active = ref<number | null>(null)
 const src = computed(() => (found.value ? withBase(found.value.shot.file) : ''))
 </script>

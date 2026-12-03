@@ -2,14 +2,15 @@
 // Every screenshot in the guide, generated from the manifest: number, image,
 // what it shows, which app, and the pages that use it.
 import { computed, ref } from 'vue'
-import { withBase } from 'vitepress'
-import { shots } from '../shots'
+import { useData, withBase } from 'vitepress'
+import { shotsOf } from '../shots'
 
+const { frontmatter } = useData()
 const filter = ref<'all' | 'connector' | 'portal'>('all')
-const rows = computed(() => shots
+const rows = computed(() => shotsOf(frontmatter.value.guide)
   .map((s, i) => ({ ...s, number: i + 1 }))
   .filter((s) => filter.value === 'all' || s.app === filter.value))
-const pageName = (p: string) => p.replace(/^\/developer\/connector-guide\/?/, '').replace(/-/g, ' ') || 'overview'
+const pageName = (p: string) => (p.endsWith('/') ? 'overview' : p.split('/').pop()!.replace(/-/g, ' '))
 </script>
 
 <template>
@@ -28,7 +29,7 @@ const pageName = (p: string) => p.replace(/^\/developer\/connector-guide\/?/, ''
           <td><a :href="withBase(s.file)" target="_blank" rel="noopener"><img :src="withBase(s.file)" :alt="s.title" loading="lazy" /></a></td>
           <td>
             <strong>{{ s.title }}</strong>
-            <div class="cg-index-meta">{{ s.app === 'connector' ? 'Connector app' : 'Developer Portal' }} · {{ s.screen }} · <code>{{ s.file.split('/').pop() }}</code></div>
+            <div class="cg-index-meta">{{ s.app === 'connector' ? 'Connector app' : 'Developer Portal' }} · {{ s.screen }} · <code>{{ s.id }}</code></div>
             <div>{{ s.caption }}</div>
           </td>
           <td><a v-for="p in s.pages" :key="p" class="cg-index-page" :href="withBase(p)">{{ pageName(p) }}</a></td>
