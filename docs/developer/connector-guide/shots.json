@@ -1,0 +1,2857 @@
+[
+  {
+    "id": "p-register-start",
+    "file": "/images/connector-guide/01-p-register-start.webp",
+    "title": "Sign-up: who is this account for?",
+    "caption": "The first sign-up step asks whether you build software that needs Tally integration. Choose Yes to create a developer account; No sends a business owner to Bizmitra ERP instead.",
+    "app": "portal",
+    "screen": "Register",
+    "path": "Developer Portal › Register",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Yes: continue to the developer sign-up form",
+        "x": 35.02,
+        "y": 44.27,
+        "w": 29.97,
+        "h": 3.13
+      },
+      {
+        "n": 2,
+        "label": "No: go to Bizmitra ERP sign-up instead",
+        "x": 35.02,
+        "y": 55.54,
+        "w": 29.97,
+        "h": 3.13
+      },
+      {
+        "n": 3,
+        "label": "Not sure: explains both offerings",
+        "x": 35.02,
+        "y": 70.02,
+        "w": 29.97,
+        "h": 8.66
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding"
+    ]
+  },
+  {
+    "id": "p-register-form",
+    "file": "/images/connector-guide/02-p-register-form.webp",
+    "title": "Create your developer account",
+    "caption": "Company name, your name, developer type, two-letter country code (for example IN), work email and password. Role addresses such as support@ and disposable email addresses are refused.",
+    "app": "portal",
+    "screen": "Register",
+    "path": "Developer Portal › Register",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Company name",
+        "x": 36.61,
+        "y": 36.15,
+        "w": 26.77,
+        "h": 2.8
+      },
+      {
+        "n": 2,
+        "label": "Developer type",
+        "x": 36.61,
+        "y": 53.26,
+        "w": 26.77,
+        "h": 2.8
+      },
+      {
+        "n": 3,
+        "label": "Country: 2-letter ISO code, e.g. IN",
+        "x": 36.61,
+        "y": 62.04,
+        "w": 26.77,
+        "h": 2.8
+      },
+      {
+        "n": 4,
+        "label": "Work email: a named personal address",
+        "x": 36.61,
+        "y": 70.6,
+        "w": 26.77,
+        "h": 2.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding"
+    ]
+  },
+  {
+    "id": "p-login",
+    "file": "/images/connector-guide/03-p-login.webp",
+    "title": "Sign in to the Developer Portal",
+    "caption": "Work email and password. If two-factor authentication is on, the next screen asks for the 6-digit code from your authenticator app.",
+    "app": "portal",
+    "screen": "Sign in",
+    "path": "Developer Portal › Sign in",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Work email",
+        "x": 36.61,
+        "y": 41.68,
+        "w": 26.77,
+        "h": 2.8
+      },
+      {
+        "n": 2,
+        "label": "Password",
+        "x": 36.61,
+        "y": 50.24,
+        "w": 4.75,
+        "h": 2.8
+      },
+      {
+        "n": 3,
+        "label": "Forgot password?: sends a reset link (valid 60 minutes)",
+        "x": 55.45,
+        "y": 50.24,
+        "w": 7.93,
+        "h": 2.8
+      },
+      {
+        "n": 4,
+        "label": "Sign in",
+        "x": 36.61,
+        "y": 62.74,
+        "w": 26.77,
+        "h": 4.58
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding",
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "p-dashboard",
+    "file": "/images/connector-guide/04-p-dashboard.webp",
+    "title": "Dashboard",
+    "caption": "Your integration at a glance: setup progress, applications, Connector builds, API keys, quick actions and the latest API changes.",
+    "app": "portal",
+    "screen": "Dashboard",
+    "path": "Developer Portal › Dashboard",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "The next setup step, one click away",
+        "x": 80.93,
+        "y": 21.07,
+        "w": 15.93,
+        "h": 4.97
+      },
+      {
+        "n": 2,
+        "label": "Try the API: opens the API Reference",
+        "x": 81.43,
+        "y": 8.93,
+        "w": 8.1,
+        "h": 4.97
+      },
+      {
+        "n": 3,
+        "label": "New API key (account owner only)",
+        "x": 89.29,
+        "y": 8.82,
+        "w": 8.89,
+        "h": 5.19
+      },
+      {
+        "n": 4,
+        "label": "Quick actions for the common tasks",
+        "x": 19.81,
+        "y": 51.96,
+        "w": 77.05,
+        "h": 2.97
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding",
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "p-getting-started",
+    "file": "/images/connector-guide/05-p-getting-started.webp",
+    "title": "Getting Started checklist",
+    "caption": "Nine steps from account to go-live. Each step ticks itself when the portal sees it done; Go → opens the page for that step.",
+    "app": "portal",
+    "screen": "Getting Started",
+    "path": "Developer Portal › Getting Started",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Overall progress",
+        "x": 19.81,
+        "y": 30.91,
+        "w": 77.05,
+        "h": 2.97
+      },
+      {
+        "n": 2,
+        "label": "A completed step",
+        "x": 22.73,
+        "y": 40.63,
+        "w": 74.13,
+        "h": 3.3
+      },
+      {
+        "n": 3,
+        "label": "The next step to do",
+        "x": 22.73,
+        "y": 76.63,
+        "w": 74.13,
+        "h": 3.3
+      },
+      {
+        "n": 4,
+        "label": "Go →: opens the page for this step",
+        "x": 22.73,
+        "y": 87.29,
+        "w": 5.66,
+        "h": 4.97
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding",
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "p-sandbox-setup",
+    "file": "/images/connector-guide/06-p-sandbox-setup.webp",
+    "title": "Sandbox setup (100% unlocks sandbox keys)",
+    "caption": "Six items must be done before you can generate sandbox API keys: name and developer type, email, mobile, country and time zone, two-factor (MFA), and the policies.",
+    "app": "portal",
+    "screen": "Sandbox Setup",
+    "path": "Developer Portal › Sandbox Setup",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Setup progress: must reach 100%",
+        "x": 19.81,
+        "y": 21.74,
+        "w": 7.34,
+        "h": 2.97
+      },
+      {
+        "n": 2,
+        "label": "Each item and its weight",
+        "x": 21.09,
+        "y": 36.75,
+        "w": 9.17,
+        "h": 3.13
+      },
+      {
+        "n": 3,
+        "label": "Shown when everything is done",
+        "x": 19.81,
+        "y": 52.47,
+        "w": 48.16,
+        "h": 5.86
+      },
+      {
+        "n": 4,
+        "label": "Your details form",
+        "x": 19.81,
+        "y": 65.08,
+        "w": 48.16,
+        "h": 2.97
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding",
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "p-applications",
+    "file": "/images/connector-guide/07-p-applications.webp",
+    "title": "Applications",
+    "caption": "Each application is one integration with its own sync products, keys and companies. Every application starts in the Sandbox.",
+    "app": "portal",
+    "screen": "Applications",
+    "path": "Developer Portal › Applications",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "New application (owner)",
+        "x": 87.02,
+        "y": 8.82,
+        "w": 11.15,
+        "h": 4.97
+      },
+      {
+        "n": 2,
+        "label": "Open an application",
+        "x": 22.73,
+        "y": 38.79,
+        "w": 12.12,
+        "h": 2.58
+      },
+      {
+        "n": 3,
+        "label": "Environment pill",
+        "x": 41.14,
+        "y": 39.63,
+        "w": 5.96,
+        "h": 3.3
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding",
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "p-application-create",
+    "file": "/images/connector-guide/08-p-application-create.webp",
+    "title": "Create an application",
+    "caption": "Give the application a name (3–100 characters). The URL slug is generated for you and the environment is always Sandbox at first.",
+    "app": "portal",
+    "screen": "Applications › Create",
+    "path": "Developer Portal › Applications › Create",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Application name",
+        "x": 19.81,
+        "y": 26.13,
+        "w": 37.05,
+        "h": 2.8
+      },
+      {
+        "n": 2,
+        "label": "Environment: always Sandbox at creation",
+        "x": 20.71,
+        "y": 41.66,
+        "w": 5.96,
+        "h": 3.3
+      },
+      {
+        "n": 3,
+        "label": "Create application",
+        "x": 19.81,
+        "y": 60.68,
+        "w": 11.26,
+        "h": 5.19
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding",
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "p-app-overview",
+    "file": "/images/connector-guide/09-p-app-overview.webp",
+    "title": "Application overview",
+    "caption": "The application's workspace: companies, API keys, assigned products and Connector builds, with a button for each area.",
+    "app": "portal",
+    "screen": "Applications › Overview",
+    "path": "Developer Portal › Applications › Overview",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Manage application: the full detail page",
+        "x": 86.16,
+        "y": 8.82,
+        "w": 12.02,
+        "h": 5.19
+      },
+      {
+        "n": 2,
+        "label": "Workspace shortcuts",
+        "x": 19.81,
+        "y": 40.14,
+        "w": 19.34,
+        "h": 5.19
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "p-app-products",
+    "file": "/images/connector-guide/10-p-app-products.webp",
+    "title": "Assigned products — sync permissions",
+    "caption": "Tick exactly what this application may push to and pull from Tally. Anything not ticked is refused with 403 capability_not_allowed.",
+    "app": "portal",
+    "screen": "Applications › Detail",
+    "path": "Developer Portal › Applications › Detail",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "The sync permissions panel",
+        "x": 19.81,
+        "y": 9.6,
+        "w": 77.05,
+        "h": 2.97
+      },
+      {
+        "n": 2,
+        "label": "Search capabilities",
+        "x": 19.81,
+        "y": 18.21,
+        "w": 37.15,
+        "h": 4.91
+      },
+      {
+        "n": 3,
+        "label": "Filter by category",
+        "x": 56.71,
+        "y": 18.6,
+        "w": 4.9,
+        "h": 4.13
+      },
+      {
+        "n": 4,
+        "label": "A ticked capability",
+        "x": 58.49,
+        "y": 84.88,
+        "w": 38.37,
+        "h": 5.58
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding",
+      "/developer/connector-guide/developer-portal",
+      "/developer/connector-guide/synchronization"
+    ]
+  },
+  {
+    "id": "p-app-credentials",
+    "file": "/images/connector-guide/11-p-app-credentials.webp",
+    "title": "API credentials and companies on the application page",
+    "caption": "Generate a sandbox key here (it is scoped to this application). Below, the companies registered under the application and their setup state.",
+    "app": "portal",
+    "screen": "Applications › Detail",
+    "path": "Developer Portal › Applications › Detail",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Generate a sandbox key",
+        "x": 83.81,
+        "y": 43.66,
+        "w": 13.05,
+        "h": 4.13
+      },
+      {
+        "n": 2,
+        "label": "Rotate: new secret, old one stops at once",
+        "x": 86.52,
+        "y": 54.1,
+        "w": 4.92,
+        "h": 3.8
+      },
+      {
+        "n": 3,
+        "label": "Revoke: the key stops working for good",
+        "x": 90.9,
+        "y": 54.21,
+        "w": 5.13,
+        "h": 3.58
+      },
+      {
+        "n": 4,
+        "label": "Companies under this application",
+        "x": 19.81,
+        "y": 74.77,
+        "w": 77.05,
+        "h": 2.97
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding",
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "p-api-key-create",
+    "file": "/images/connector-guide/12-p-api-key-create.webp",
+    "title": "Create a new API key",
+    "caption": "Choose the application, add an optional label and, if you want, an IP allowlist. The secret is shown only once after you generate the key.",
+    "app": "portal",
+    "screen": "API Keys › Create",
+    "path": "Developer Portal › API Keys › Create",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Application the key belongs to",
+        "x": 19.81,
+        "y": 26.13,
+        "w": 37.05,
+        "h": 2.8
+      },
+      {
+        "n": 2,
+        "label": "Label (optional)",
+        "x": 19.81,
+        "y": 37.35,
+        "w": 37.05,
+        "h": 2.8
+      },
+      {
+        "n": 3,
+        "label": "IP allowlist (optional)",
+        "x": 19.81,
+        "y": 48.35,
+        "w": 37.05,
+        "h": 2.8
+      },
+      {
+        "n": 4,
+        "label": "Generate key",
+        "x": 19.81,
+        "y": 74.68,
+        "w": 9.08,
+        "h": 5.19
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "p-api-key-created",
+    "file": "/images/connector-guide/13-p-api-key-created.webp",
+    "title": "API key created (one-time view)",
+    "caption": "Copy the secret now: Bizmitra stores only a hash and can never show it again. The secret is hidden in this guide.",
+    "app": "portal",
+    "screen": "API Keys",
+    "path": "Developer Portal › API Keys",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Key id: bmd_sk_… (sandbox) or bmd_pk_… (production)",
+        "x": 19.81,
+        "y": 23.96,
+        "w": 48.16,
+        "h": 2.97
+      },
+      {
+        "n": 2,
+        "label": "Secret: copy it now",
+        "x": 19.81,
+        "y": 34.74,
+        "w": 48.16,
+        "h": 2.97
+      },
+      {
+        "n": 3,
+        "label": "Copy key:secret for the Authorization header",
+        "x": 28.27,
+        "y": 44.85,
+        "w": 10.54,
+        "h": 5.19
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding"
+    ]
+  },
+  {
+    "id": "p-api-keys",
+    "file": "/images/connector-guide/14-p-api-keys.webp",
+    "title": "API Keys",
+    "caption": "Every key across your applications, with its environment, status, last use and IP allowlist. Rotate and Revoke are here too.",
+    "app": "portal",
+    "screen": "API Keys",
+    "path": "Developer Portal › API Keys",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "New key",
+        "x": 90.31,
+        "y": 8.82,
+        "w": 7.87,
+        "h": 4.97
+      },
+      {
+        "n": 2,
+        "label": "Key environment",
+        "x": 41.07,
+        "y": 41.74,
+        "w": 5.96,
+        "h": 3.3
+      },
+      {
+        "n": 3,
+        "label": "Rotate",
+        "x": 87.77,
+        "y": 41.49,
+        "w": 4.92,
+        "h": 3.8
+      },
+      {
+        "n": 4,
+        "label": "Revoke",
+        "x": 92.15,
+        "y": 41.6,
+        "w": 5.13,
+        "h": 3.58
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "p-app-environments",
+    "file": "/images/connector-guide/15-p-app-environments.webp",
+    "title": "API & Environments",
+    "caption": "The application's Sandbox and Production keys side by side. Sandbox is always available; Production shows the application's production status.",
+    "app": "portal",
+    "screen": "Applications › API & Environments",
+    "path": "Developer Portal › Applications › API & Environments",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Sandbox: always available",
+        "x": 46.76,
+        "y": 20.96,
+        "w": 10.1,
+        "h": 3.3
+      },
+      {
+        "n": 2,
+        "label": "Production status of this application",
+        "x": 88.42,
+        "y": 20.96,
+        "w": 8.43,
+        "h": 3.3
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "p-customers",
+    "file": "/images/connector-guide/16-p-customers.webp",
+    "title": "Customers and pairing codes",
+    "caption": "A customer groups the companies of one of your clients. Generate pairing code makes a one-time code (valid 15 minutes) that the client enters in their Connector.",
+    "app": "portal",
+    "screen": "Customers",
+    "path": "Developer Portal › Customers",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Create a customer",
+        "x": 86.28,
+        "y": 54.74,
+        "w": 10.58,
+        "h": 4.58
+      },
+      {
+        "n": 2,
+        "label": "Generate pairing code for this customer",
+        "x": 19.81,
+        "y": 75.13,
+        "w": 12.98,
+        "h": 4.58
+      },
+      {
+        "n": 3,
+        "label": "The customer's companies",
+        "x": 19.81,
+        "y": 80.68,
+        "w": 77.05,
+        "h": 2.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding",
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "p-app-customers-companies",
+    "file": "/images/connector-guide/17-p-app-customers-companies.webp",
+    "title": "Customers & Companies (inside an application)",
+    "caption": "Companies registered under this application, the customer each belongs to and its setup state. Live status needs the sync service; on this demo setup it shows Unavailable.",
+    "app": "portal",
+    "screen": "Applications › Customers & Companies",
+    "path": "Developer Portal › Applications › Customers & Companies",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Allow customer-specific sync scopes",
+        "x": 79.52,
+        "y": 36.64,
+        "w": 17.34,
+        "h": 4.58
+      },
+      {
+        "n": 2,
+        "label": "Setup state: Linked",
+        "x": 52.36,
+        "y": 72.89,
+        "w": 4.92,
+        "h": 3.3
+      },
+      {
+        "n": 3,
+        "label": "Setup state: Not paired",
+        "x": 52.36,
+        "y": 67.22,
+        "w": 6.84,
+        "h": 3.3
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "p-company-detail",
+    "file": "/images/connector-guide/18-p-company-detail.webp",
+    "title": "Company detail",
+    "caption": "Basic information, setup (connector, Tally company, linked since) and live health for one company.",
+    "app": "portal",
+    "screen": "Applications › Company",
+    "path": "Developer Portal › Applications › Company",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Setup: connector and Tally company",
+        "x": 59.81,
+        "y": 23.96,
+        "w": 37.05,
+        "h": 2.97
+      },
+      {
+        "n": 2,
+        "label": "Live health: updates every 15 seconds",
+        "x": 84.78,
+        "y": 57.85,
+        "w": 5.08,
+        "h": 2.47
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding",
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "p-connector-setup",
+    "file": "/images/connector-guide/19-p-connector-setup.webp",
+    "title": "Tally Connector Setup",
+    "caption": "Your paired Connectors and the steps to get connected. The portal has no public download link: Connector builds are generated per application (next screenshot).",
+    "app": "portal",
+    "screen": "Connector Setup",
+    "path": "Developer Portal › Connector Setup",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Your paired Connectors",
+        "x": 19.81,
+        "y": 25.29,
+        "w": 77.05,
+        "h": 2.97
+      },
+      {
+        "n": 2,
+        "label": "How to get connected",
+        "x": 19.81,
+        "y": 78.29,
+        "w": 77.05,
+        "h": 2.97
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "p-connector-builds-form",
+    "file": "/images/connector-guide/20-p-connector-builds-form.webp",
+    "title": "Connector Builds: generate the Connector App",
+    "caption": "Choose the application and press Generate Connector App. Without white label the build carries Bizmitra's name, logo and colours. The download is a .zip with the program inside.",
+    "app": "portal",
+    "screen": "Connector Builds",
+    "path": "Developer Portal › Connector Builds",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Application to build for",
+        "x": 19.81,
+        "y": 35.63,
+        "w": 38.37,
+        "h": 2.8
+      },
+      {
+        "n": 2,
+        "label": "Generate Connector App",
+        "x": 19.81,
+        "y": 44.41,
+        "w": 14.14,
+        "h": 4.58
+      },
+      {
+        "n": 3,
+        "label": "Build history: Download appears here when ready",
+        "x": 19.81,
+        "y": 53.52,
+        "w": 77.05,
+        "h": 2.97
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding",
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "p-app-connector",
+    "file": "/images/connector-guide/21-p-app-connector.webp",
+    "title": "Connector App (inside an application)",
+    "caption": "Builds generated for this application, plus shortcuts to generate a build and to the update channel.",
+    "app": "portal",
+    "screen": "Applications › Connector App",
+    "path": "Developer Portal › Applications › Connector App",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Generate a build",
+        "x": 75.44,
+        "y": 8.93,
+        "w": 11.56,
+        "h": 4.97
+      },
+      {
+        "n": 2,
+        "label": "Update channel",
+        "x": 86.76,
+        "y": 8.82,
+        "w": 11.42,
+        "h": 5.19
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "p-connector-channel",
+    "file": "/images/connector-guide/22-p-connector-channel.webp",
+    "title": "Connector Update Channel",
+    "caption": "Which release track your own test devices follow: Stable, Beta or Release candidate. Customers stay on Stable unless you change them.",
+    "app": "portal",
+    "screen": "Connector Update Channel",
+    "path": "Developer Portal › Connector Update Channel",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Read before enabling Beta or RC",
+        "x": 19.81,
+        "y": 25.29,
+        "w": 77.05,
+        "h": 2.97
+      },
+      {
+        "n": 2,
+        "label": "What each track offers now",
+        "x": 19.81,
+        "y": 38.75,
+        "w": 77.05,
+        "h": 2.97
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "c-intro",
+    "file": "/images/connector-guide/23-c-intro.webp",
+    "title": "First-run intro",
+    "caption": "A four-step introduction shown the first time the Connector opens. Continue moves on; Close or Skip intro jumps to pairing.",
+    "app": "connector",
+    "screen": "Intro",
+    "path": "Bizmitra Connector › Intro",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Continue to the next step",
+        "x": 81.71,
+        "y": 73.72,
+        "w": 7.05,
+        "h": 4.8
+      },
+      {
+        "n": 2,
+        "label": "Skip or close the intro",
+        "x": 90.69,
+        "y": 2.1,
+        "w": 7.83,
+        "h": 4.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding"
+    ]
+  },
+  {
+    "id": "c-pairing",
+    "file": "/images/connector-guide/24-c-pairing.webp",
+    "title": "Pair this PC",
+    "caption": "Enter the 12-character pairing code (it already starts with BM-). Pair this PC stays disabled until all 12 characters are typed.",
+    "app": "connector",
+    "screen": "Pairing",
+    "path": "Bizmitra Connector › Pairing",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Pairing code field",
+        "x": 55.22,
+        "y": 40.6,
+        "w": 17.75,
+        "h": 4.8
+      },
+      {
+        "n": 2,
+        "label": "Pair this PC",
+        "x": 52.41,
+        "y": 51.1,
+        "w": 8.07,
+        "h": 5.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding",
+      "/developer/connector-guide/tally-connection"
+    ]
+  },
+  {
+    "id": "c-pairing-error",
+    "file": "/images/connector-guide/25-c-pairing-error.webp",
+    "title": "Pairing code refused",
+    "caption": "An invalid or expired code is refused with a clear message under the button. Generate a new code and try again.",
+    "app": "connector",
+    "screen": "Pairing",
+    "path": "Bizmitra Connector › Pairing",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "The reason the code was refused",
+        "x": 52.41,
+        "y": 57.1,
+        "w": 36.35,
+        "h": 5.3
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding",
+      "/developer/connector-guide/troubleshooting"
+    ]
+  },
+  {
+    "id": "c-find-tally",
+    "file": "/images/connector-guide/26-c-find-tally.webp",
+    "title": "Set up step 2: Find Tally",
+    "caption": "The Connector looks for Tally's HTTP server on this PC (localhost:9000 by default). Continue unlocks once Tally answers.",
+    "app": "connector",
+    "screen": "Find Tally",
+    "path": "Bizmitra Connector › Find Tally",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Tally answered",
+        "x": 52.41,
+        "y": 39.85,
+        "w": 36.35,
+        "h": 3.18
+      },
+      {
+        "n": 2,
+        "label": "Check again",
+        "x": 73.35,
+        "y": 73.48,
+        "w": 8.53,
+        "h": 4.8
+      },
+      {
+        "n": 3,
+        "label": "Continue",
+        "x": 81.71,
+        "y": 73.48,
+        "w": 7.05,
+        "h": 4.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding"
+    ]
+  },
+  {
+    "id": "c-choose-companies",
+    "file": "/images/connector-guide/27-c-choose-companies.webp",
+    "title": "Set up step 3: Choose companies",
+    "caption": "Link each Tally company you want to sync to a company in your account. Only linked companies are ever read.",
+    "app": "connector",
+    "screen": "Choose companies",
+    "path": "Bizmitra Connector › Choose companies",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Link a company",
+        "x": 84.21,
+        "y": 40.98,
+        "w": 3.85,
+        "h": 4.3
+      },
+      {
+        "n": 2,
+        "label": "Check Tally again",
+        "x": 72.65,
+        "y": 73.48,
+        "w": 10.88,
+        "h": 4.8
+      },
+      {
+        "n": 3,
+        "label": "Add companies later",
+        "x": 52.41,
+        "y": 73.48,
+        "w": 12.6,
+        "h": 4.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding"
+    ]
+  },
+  {
+    "id": "c-home-healthy",
+    "file": "/images/connector-guide/28-c-home-healthy.webp",
+    "title": "Home: everything up to date",
+    "caption": "The state in one sentence, the next step, five health cells (Connector, Network, Tally, Company, Sync), recent activity and voucher counts.",
+    "app": "connector",
+    "screen": "Home",
+    "path": "Bizmitra Connector › Home",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Overall status: click for Health",
+        "x": 55.0,
+        "y": 1.6,
+        "w": 10.0,
+        "h": 3.0
+      },
+      {
+        "n": 2,
+        "label": "The next step (here: nothing to do)",
+        "x": 23.43,
+        "y": 24.48,
+        "w": 73.77,
+        "h": 3.68
+      },
+      {
+        "n": 3,
+        "label": "Five health cells",
+        "x": 51.63,
+        "y": 37.1,
+        "w": 14.0,
+        "h": 2.68
+      },
+      {
+        "n": 4,
+        "label": "Sync now",
+        "x": 73.35,
+        "y": 74.1,
+        "w": 9.08,
+        "h": 4.8
+      },
+      {
+        "n": 5,
+        "label": "Copy diagnostics for support",
+        "x": 82.26,
+        "y": 74.1,
+        "w": 12.75,
+        "h": 4.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding",
+      "/developer/connector-guide/connector-app"
+    ]
+  },
+  {
+    "id": "c-companies-linked",
+    "file": "/images/connector-guide/29-c-companies-linked.webp",
+    "title": "Companies: Linked",
+    "caption": "Tally companies this Connector syncs. Select one to pause, resume or stop syncing it, and to copy its identifiers.",
+    "app": "connector",
+    "screen": "Companies",
+    "path": "Bizmitra Connector › Companies",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Refresh from Tally",
+        "x": 85.46,
+        "y": 9.48,
+        "w": 13.07,
+        "h": 4.8
+      },
+      {
+        "n": 2,
+        "label": "Linked companies",
+        "x": 18.82,
+        "y": 17.72,
+        "w": 6.66,
+        "h": 4.3
+      },
+      {
+        "n": 3,
+        "label": "Pause syncing this company",
+        "x": 78.35,
+        "y": 43.98,
+        "w": 9.39,
+        "h": 4.8
+      },
+      {
+        "n": 4,
+        "label": "Stop syncing this company",
+        "x": 87.57,
+        "y": 43.98,
+        "w": 9.63,
+        "h": 4.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/connector-app"
+    ]
+  },
+  {
+    "id": "c-companies-available",
+    "file": "/images/connector-guide/30-c-companies-available.webp",
+    "title": "Companies: Available in Tally",
+    "caption": "Companies open in Tally that are not linked yet. Add links one to a company in your account.",
+    "app": "connector",
+    "screen": "Companies",
+    "path": "Bizmitra Connector › Companies",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Available in Tally",
+        "x": 24.83,
+        "y": 17.72,
+        "w": 11.19,
+        "h": 4.3
+      },
+      {
+        "n": 2,
+        "label": "Add: link this company",
+        "x": 92.02,
+        "y": 29.35,
+        "w": 4.55,
+        "h": 4.3
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/connector-app",
+      "/developer/connector-guide/tally-connection"
+    ]
+  },
+  {
+    "id": "c-dialog-link-company",
+    "file": "/images/connector-guide/31-c-dialog-link-company.webp",
+    "title": "Link to a company in your account",
+    "caption": "Pick the company in your account that this Tally company syncs into. The company with the same name is preselected.",
+    "app": "connector",
+    "screen": "Companies › Link",
+    "path": "Bizmitra Connector › Companies › Link",
+    "width": 910,
+    "height": 805,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Search",
+        "x": 4.22,
+        "y": 17.43,
+        "w": 91.57,
+        "h": 7.76
+      },
+      {
+        "n": 2,
+        "label": "Link company",
+        "x": 74.02,
+        "y": 87.43,
+        "w": 21.76,
+        "h": 7.76
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding",
+      "/developer/connector-guide/connector-app",
+      "/developer/connector-guide/tally-connection"
+    ]
+  },
+  {
+    "id": "c-dialog-stop-syncing",
+    "file": "/images/connector-guide/32-c-dialog-stop-syncing.webp",
+    "title": "Stop syncing a company",
+    "caption": "Explains what stops and what is kept before anything happens. Nothing already synced is deleted.",
+    "app": "connector",
+    "screen": "Companies › Stop syncing",
+    "path": "Bizmitra Connector › Companies › Stop syncing",
+    "width": 840,
+    "height": 683,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Optional reason",
+        "x": 4.6,
+        "y": 71.91,
+        "w": 90.8,
+        "h": 9.01
+      },
+      {
+        "n": 2,
+        "label": "Keep syncing",
+        "x": 48.77,
+        "y": 85.24,
+        "w": 22.68,
+        "h": 9.01
+      },
+      {
+        "n": 3,
+        "label": "Stop syncing",
+        "x": 73.14,
+        "y": 85.24,
+        "w": 22.26,
+        "h": 9.01
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/connector-app"
+    ]
+  },
+  {
+    "id": "c-settings-tally",
+    "file": "/images/connector-guide/33-c-settings-tally.webp",
+    "title": "Settings: Tally connection",
+    "caption": "Where Tally's HTTP server listens (usually localhost and 9000). Test connection asks Tally for its company list once.",
+    "app": "connector",
+    "screen": "Settings › Tally connection",
+    "path": "Bizmitra Connector › Settings › Tally connection",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Tally host",
+        "x": 68.98,
+        "y": 25.1,
+        "w": 17.99,
+        "h": 4.8
+      },
+      {
+        "n": 2,
+        "label": "Tally port",
+        "x": 87.72,
+        "y": 25.1,
+        "w": 7.83,
+        "h": 4.8
+      },
+      {
+        "n": 3,
+        "label": "Test connection",
+        "x": 68.98,
+        "y": 34.98,
+        "w": 10.18,
+        "h": 4.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/tally-connection"
+    ]
+  },
+  {
+    "id": "c-sync-now",
+    "file": "/images/connector-guide/34-c-sync-now.webp",
+    "title": "Sync: Now (a sync in progress)",
+    "caption": "While syncing: the company, progress, current task and time left, then voucher counts by type.",
+    "app": "connector",
+    "screen": "Sync › Now",
+    "path": "Bizmitra Connector › Sync › Now",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Pause automatic sync",
+        "x": 84.13,
+        "y": 8.6,
+        "w": 5.49,
+        "h": 4.8
+      },
+      {
+        "n": 2,
+        "label": "Vouchers by type",
+        "x": 18.66,
+        "y": 37.98,
+        "w": 10.02,
+        "h": 4.8
+      },
+      {
+        "n": 3,
+        "label": "Period filter",
+        "x": 88.27,
+        "y": 37.98,
+        "w": 10.25,
+        "h": 4.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding"
+    ]
+  },
+  {
+    "id": "c-sync-now-idle",
+    "file": "/images/connector-guide/35-c-sync-now-idle.webp",
+    "title": "Sync: Now (up to date)",
+    "caption": "When nothing is running: when the last check happened and how often the Connector checks Tally.",
+    "app": "connector",
+    "screen": "Sync › Now",
+    "path": "Bizmitra Connector › Sync › Now",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Sync now",
+        "x": 89.44,
+        "y": 8.6,
+        "w": 9.08,
+        "h": 4.8
+      },
+      {
+        "n": 2,
+        "label": "Current state",
+        "x": 19.99,
+        "y": 24.72,
+        "w": 77.21,
+        "h": 3.68
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/connector-app"
+    ]
+  },
+  {
+    "id": "c-sync-history",
+    "file": "/images/connector-guide/36-c-sync-history.webp",
+    "title": "Sync: History",
+    "caption": "Every sync cycle kept on this PC for 30 days, with its status, scope, records and duration. Select a row for details.",
+    "app": "connector",
+    "screen": "Sync › History",
+    "path": "Bizmitra Connector › Sync › History",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "History tab",
+        "x": 23.04,
+        "y": 15.85,
+        "w": 6.03,
+        "h": 4.3
+      },
+      {
+        "n": 2,
+        "label": "Filter: All / Successful / Failed / Partial",
+        "x": 28.82,
+        "y": 22.85,
+        "w": 5.33,
+        "h": 4.3
+      },
+      {
+        "n": 3,
+        "label": "Copy details for support",
+        "x": 89.68,
+        "y": 42.1,
+        "w": 7.52,
+        "h": 4.3
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/connector-app",
+      "/developer/connector-guide/synchronization"
+    ]
+  },
+  {
+    "id": "c-sync-vouchers",
+    "file": "/images/connector-guide/37-c-sync-vouchers.webp",
+    "title": "Sync: Vouchers",
+    "caption": "Each voucher's stage: Found in Tally → Pulled → Collected (or Failed). Switch to To Tally for invoices pushed into Tally.",
+    "app": "connector",
+    "screen": "Sync › Vouchers",
+    "path": "Bizmitra Connector › Sync › Vouchers",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Vouchers tab",
+        "x": 28.43,
+        "y": 15.85,
+        "w": 6.89,
+        "h": 4.3
+      },
+      {
+        "n": 2,
+        "label": "From Tally / To Tally",
+        "x": 18.82,
+        "y": 36.6,
+        "w": 8.85,
+        "h": 4.3
+      },
+      {
+        "n": 3,
+        "label": "Stage tiles: click to filter",
+        "x": 53.58,
+        "y": 28.22,
+        "w": 16.66,
+        "h": 3.05
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding",
+      "/developer/connector-guide/synchronization"
+    ]
+  },
+  {
+    "id": "c-sync-attention",
+    "file": "/images/connector-guide/38-c-sync-attention.webp",
+    "title": "Sync: Needs attention",
+    "caption": "Invoices from your account that failed to import into Tally, with the reason. Select and retry them.",
+    "app": "connector",
+    "screen": "Sync › Needs attention",
+    "path": "Bizmitra Connector › Sync › Needs attention",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Select all",
+        "x": 83.04,
+        "y": 22.85,
+        "w": 5.96,
+        "h": 4.3
+      },
+      {
+        "n": 2,
+        "label": "Retry selected",
+        "x": 89.13,
+        "y": 22.6,
+        "w": 9.39,
+        "h": 4.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/connector-app",
+      "/developer/connector-guide/troubleshooting"
+    ]
+  },
+  {
+    "id": "c-sync-reports",
+    "file": "/images/connector-guide/39-c-sync-reports.webp",
+    "title": "Sync: Reports",
+    "caption": "Each report, whether it is enabled for this company, how many rows it has and when it was last refreshed.",
+    "app": "connector",
+    "screen": "Sync › Reports",
+    "path": "Bizmitra Connector › Sync › Reports",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Reports tab",
+        "x": 45.62,
+        "y": 15.85,
+        "w": 6.27,
+        "h": 4.3
+      },
+      {
+        "n": 2,
+        "label": "A report not enabled for this company",
+        "x": 62.0,
+        "y": 38.2,
+        "w": 15.2,
+        "h": 3.2
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/synchronization"
+    ]
+  },
+  {
+    "id": "c-settings-schedule",
+    "file": "/images/connector-guide/40-c-settings-schedule.webp",
+    "title": "Settings: Sync schedule",
+    "caption": "Sync mode, business hours and days, time zone, heavy reports after hours, check interval and the sync window.",
+    "app": "connector",
+    "screen": "Settings › Sync schedule",
+    "path": "Bizmitra Connector › Settings › Sync schedule",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Sync mode",
+        "x": 68.98,
+        "y": 25.1,
+        "w": 27.52,
+        "h": 4.8
+      },
+      {
+        "n": 2,
+        "label": "Business hours",
+        "x": 68.98,
+        "y": 34.98,
+        "w": 7.83,
+        "h": 4.8
+      },
+      {
+        "n": 3,
+        "label": "Check interval (15–3600 seconds)",
+        "x": 68.98,
+        "y": 73.35,
+        "w": 7.83,
+        "h": 4.8
+      },
+      {
+        "n": 4,
+        "label": "Sync window",
+        "x": 68.98,
+        "y": 82.72,
+        "w": 27.52,
+        "h": 4.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/synchronization"
+    ]
+  },
+  {
+    "id": "c-health-checks",
+    "file": "/images/connector-guide/41-c-health-checks.webp",
+    "title": "Health: Checks (all good)",
+    "caption": "Eight live checks with the evidence behind each one. Check all again re-checks Tally, the server and the network.",
+    "app": "connector",
+    "screen": "Health › Checks",
+    "path": "Bizmitra Connector › Health › Checks",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Copy diagnostics",
+        "x": 76.01,
+        "y": 9.48,
+        "w": 12.75,
+        "h": 4.8
+      },
+      {
+        "n": 2,
+        "label": "Check all again (Ctrl+R)",
+        "x": 88.58,
+        "y": 9.48,
+        "w": 9.94,
+        "h": 4.8
+      },
+      {
+        "n": 3,
+        "label": "One row per check",
+        "x": 19.6,
+        "y": 64.2,
+        "w": 11.5,
+        "h": 4.0
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding",
+      "/developer/connector-guide/connector-app"
+    ]
+  },
+  {
+    "id": "c-health-tally-hung",
+    "file": "/images/connector-guide/42-c-health-tally-hung.webp",
+    "title": "Health: a failing check",
+    "caption": "A failing check opens as a card with the evidence, possible causes, what to do and an error code you can copy.",
+    "app": "connector",
+    "screen": "Health › Checks",
+    "path": "Bizmitra Connector › Health › Checks",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "The problem",
+        "x": 19.99,
+        "y": 26.6,
+        "w": 67.21,
+        "h": 3.3
+      },
+      {
+        "n": 2,
+        "label": "Check again",
+        "x": 19.99,
+        "y": 48.98,
+        "w": 8.53,
+        "h": 4.8
+      },
+      {
+        "n": 3,
+        "label": "Open the matching help article",
+        "x": 28.35,
+        "y": 48.98,
+        "w": 10.57,
+        "h": 4.8
+      },
+      {
+        "n": 4,
+        "label": "Error code for support",
+        "x": 84.05,
+        "y": 49.22,
+        "w": 10.18,
+        "h": 4.3
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding",
+      "/developer/connector-guide/troubleshooting"
+    ]
+  },
+  {
+    "id": "c-health-activity",
+    "file": "/images/connector-guide/43-c-health-activity.webp",
+    "title": "Health: Activity",
+    "caption": "What happened on this computer in the last 30 days: syncs, Tally, companies and the connection.",
+    "app": "connector",
+    "screen": "Health › Activity",
+    "path": "Bizmitra Connector › Health › Activity",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Activity tab",
+        "x": 24.05,
+        "y": 17.72,
+        "w": 6.11,
+        "h": 4.3
+      },
+      {
+        "n": 2,
+        "label": "Filter by kind",
+        "x": 26.24,
+        "y": 24.72,
+        "w": 4.71,
+        "h": 4.3
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/connector-app"
+    ]
+  },
+  {
+    "id": "c-home-business-hours",
+    "file": "/images/connector-guide/44-c-home-business-hours.webp",
+    "title": "Home: business hours",
+    "caption": "Inside business hours only light syncs and GST run; heavy reports wait until after hours. Run now runs them at once.",
+    "app": "connector",
+    "screen": "Home",
+    "path": "Bizmitra Connector › Home",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Business hours message",
+        "x": 23.43,
+        "y": 24.48,
+        "w": 66.74,
+        "h": 3.68
+      },
+      {
+        "n": 2,
+        "label": "Run now",
+        "x": 90.3,
+        "y": 24.22,
+        "w": 6.89,
+        "h": 4.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/synchronization"
+    ]
+  },
+  {
+    "id": "c-home-sync-running",
+    "file": "/images/connector-guide/45-c-home-sync-running.webp",
+    "title": "Home: syncing",
+    "caption": "A sync in progress, with the task, progress and time left. Keep Tally open until it finishes.",
+    "app": "connector",
+    "screen": "Home",
+    "path": "Bizmitra Connector › Home",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Status: Syncing",
+        "x": 18.66,
+        "y": 10.72,
+        "w": 79.86,
+        "h": 4.8
+      },
+      {
+        "n": 2,
+        "label": "Pause",
+        "x": 91.71,
+        "y": 24.22,
+        "w": 5.49,
+        "h": 4.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/synchronization"
+    ]
+  },
+  {
+    "id": "c-home-tally-off",
+    "file": "/images/connector-guide/46-c-home-tally-off.webp",
+    "title": "Home: Tally not running",
+    "caption": "Nothing answers on Tally's address. Start Tally (with its HTTP server on); sync resumes by itself.",
+    "app": "connector",
+    "screen": "Home",
+    "path": "Bizmitra Connector › Home",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "What to do",
+        "x": 23.43,
+        "y": 24.48,
+        "w": 65.1,
+        "h": 3.68
+      },
+      {
+        "n": 2,
+        "label": "Check again",
+        "x": 88.66,
+        "y": 24.22,
+        "w": 8.53,
+        "h": 4.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/tally-connection"
+    ]
+  },
+  {
+    "id": "c-home-tally-hung",
+    "file": "/images/connector-guide/47-c-home-tally-hung.webp",
+    "title": "Home: Tally not responding",
+    "caption": "Tally is running but not answering, usually because a dialog is open or a long report or backup is running.",
+    "app": "connector",
+    "screen": "Home",
+    "path": "Bizmitra Connector › Home",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "The problem",
+        "x": 23.43,
+        "y": 24.48,
+        "w": 56.11,
+        "h": 3.68
+      },
+      {
+        "n": 2,
+        "label": "View details",
+        "x": 79.68,
+        "y": 24.22,
+        "w": 8.38,
+        "h": 4.8
+      },
+      {
+        "n": 3,
+        "label": "Check again",
+        "x": 87.88,
+        "y": 24.22,
+        "w": 8.53,
+        "h": 4.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/troubleshooting"
+    ]
+  },
+  {
+    "id": "c-home-company-closed",
+    "file": "/images/connector-guide/48-c-home-company-closed.webp",
+    "title": "Home: waiting for a company",
+    "caption": "Tally is running but no synced company is open. Open the company in Tally; sync resumes on its own.",
+    "app": "connector",
+    "screen": "Home",
+    "path": "Bizmitra Connector › Home",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "What to do",
+        "x": 23.43,
+        "y": 24.48,
+        "w": 65.1,
+        "h": 3.68
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/tally-connection"
+    ]
+  },
+  {
+    "id": "c-home-not-linked",
+    "file": "/images/connector-guide/49-c-home-not-linked.webp",
+    "title": "Home: no company linked",
+    "caption": "The Connector is paired but no company is linked yet. Go to Companies and add the company from Available in Tally.",
+    "app": "connector",
+    "screen": "Home",
+    "path": "Bizmitra Connector › Home",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "What to do",
+        "x": 23.43,
+        "y": 24.48,
+        "w": 62.6,
+        "h": 3.68
+      },
+      {
+        "n": 2,
+        "label": "Go to Companies",
+        "x": 86.16,
+        "y": 24.22,
+        "w": 11.03,
+        "h": 4.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/troubleshooting"
+    ]
+  },
+  {
+    "id": "c-home-sync-failed",
+    "file": "/images/connector-guide/50-c-home-sync-failed.webp",
+    "title": "Home: the last sync failed",
+    "caption": "The last attempt didn't finish. It retries on the next cycle; Retry runs it now.",
+    "app": "connector",
+    "screen": "Home",
+    "path": "Bizmitra Connector › Home",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "What went wrong",
+        "x": 23.43,
+        "y": 24.48,
+        "w": 60.25,
+        "h": 3.68
+      },
+      {
+        "n": 2,
+        "label": "Retry now",
+        "x": 92.02,
+        "y": 24.22,
+        "w": 5.18,
+        "h": 4.8
+      },
+      {
+        "n": 3,
+        "label": "View details",
+        "x": 83.82,
+        "y": 24.22,
+        "w": 8.38,
+        "h": 4.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/synchronization"
+    ]
+  },
+  {
+    "id": "c-home-sync-paused",
+    "file": "/images/connector-guide/51-c-home-sync-paused.webp",
+    "title": "Home: sync paused",
+    "caption": "Automatic sync is off. Pending work is kept and resumes where it stopped when you press Resume.",
+    "app": "connector",
+    "screen": "Home",
+    "path": "Bizmitra Connector › Home",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Status",
+        "x": 18.66,
+        "y": 10.72,
+        "w": 79.86,
+        "h": 4.8
+      },
+      {
+        "n": 2,
+        "label": "Resume",
+        "x": 90.77,
+        "y": 24.22,
+        "w": 6.42,
+        "h": 4.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/synchronization"
+    ]
+  },
+  {
+    "id": "c-home-auth-rejected",
+    "file": "/images/connector-guide/52-c-home-auth-rejected.webp",
+    "title": "Home: sign-in rejected",
+    "caption": "The server no longer accepts this Connector (for example it was removed from the account). Pair it again with a new code.",
+    "app": "connector",
+    "screen": "Home",
+    "path": "Bizmitra Connector › Home",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "The problem",
+        "x": 23.43,
+        "y": 24.48,
+        "w": 58.07,
+        "h": 3.68
+      },
+      {
+        "n": 2,
+        "label": "Pair again",
+        "x": 81.63,
+        "y": 25.48,
+        "w": 7.36,
+        "h": 4.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/troubleshooting"
+    ]
+  },
+  {
+    "id": "c-home-network-off",
+    "file": "/images/connector-guide/53-c-home-network-off.webp",
+    "title": "Home: this computer is offline",
+    "caption": "Windows reports no network connection. The Connector keeps watching Tally and catches up once the internet is back.",
+    "app": "connector",
+    "screen": "Home",
+    "path": "Bizmitra Connector › Home",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "The problem",
+        "x": 18.66,
+        "y": 10.72,
+        "w": 79.86,
+        "h": 4.8
+      },
+      {
+        "n": 2,
+        "label": "Retry now",
+        "x": 89.68,
+        "y": 25.48,
+        "w": 7.52,
+        "h": 4.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/troubleshooting"
+    ]
+  },
+  {
+    "id": "c-home-consent",
+    "file": "/images/connector-guide/54-c-home-consent.webp",
+    "title": "Home: waiting for the owner's approval",
+    "caption": "The server holds sync until the account owner approves data processing. It starts on its own once they do.",
+    "app": "connector",
+    "screen": "Home",
+    "path": "Bizmitra Connector › Home",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "What is needed",
+        "x": 23.43,
+        "y": 24.48,
+        "w": 65.25,
+        "h": 3.68
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/troubleshooting"
+    ]
+  },
+  {
+    "id": "c-help-getting-started",
+    "file": "/images/connector-guide/55-c-help-getting-started.webp",
+    "title": "Help: Getting started",
+    "caption": "Five setup steps that tick themselves from the live status, and a button to replay the intro.",
+    "app": "connector",
+    "screen": "Help › Getting started",
+    "path": "Bizmitra Connector › Help › Getting started",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "A setup step",
+        "x": 22.8,
+        "y": 29.85,
+        "w": 74.39,
+        "h": 3.18
+      },
+      {
+        "n": 2,
+        "label": "Replay intro",
+        "x": 90.07,
+        "y": 69.35,
+        "w": 8.46,
+        "h": 4.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/connector-app"
+    ]
+  },
+  {
+    "id": "c-help-troubleshooting",
+    "file": "/images/connector-guide/56-c-help-troubleshooting.webp",
+    "title": "Help: Troubleshooting",
+    "caption": "Built-in articles: what you see, why it happens and what to do, with buttons that take you there.",
+    "app": "connector",
+    "screen": "Help › Troubleshooting",
+    "path": "Bizmitra Connector › Help › Troubleshooting",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Search the articles",
+        "x": 18.66,
+        "y": 24.48,
+        "w": 32.05,
+        "h": 4.8
+      },
+      {
+        "n": 2,
+        "label": "An article",
+        "x": 44.99,
+        "y": 32.1,
+        "w": 37.21,
+        "h": 4.8
+      },
+      {
+        "n": 3,
+        "label": "Its error code",
+        "x": 82.96,
+        "y": 32.35,
+        "w": 10.18,
+        "h": 4.3
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/connector-app"
+    ]
+  },
+  {
+    "id": "c-help-contact",
+    "file": "/images/connector-guide/57-c-help-contact.webp",
+    "title": "Help: Contact support",
+    "caption": "Describe the problem and see exactly what will be shared before anything leaves the computer. The log is attached only if you tick it.",
+    "app": "connector",
+    "screen": "Help › Contact support",
+    "path": "Bizmitra Connector › Help › Contact support",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Topic",
+        "x": 19.99,
+        "y": 30.48,
+        "w": 25.8,
+        "h": 4.8
+      },
+      {
+        "n": 2,
+        "label": "What is shared",
+        "x": 19.99,
+        "y": 51.22,
+        "w": 38.07,
+        "h": 2.68
+      },
+      {
+        "n": 3,
+        "label": "What is never shared",
+        "x": 59.13,
+        "y": 51.22,
+        "w": 38.07,
+        "h": 2.68
+      },
+      {
+        "n": 4,
+        "label": "Attach the log (off by default)",
+        "x": 19.99,
+        "y": 66.1,
+        "w": 14.86,
+        "h": 3.18
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/connector-app"
+    ]
+  },
+  {
+    "id": "c-help-whats-new",
+    "file": "/images/connector-guide/58-c-help-whats-new.webp",
+    "title": "Help: What's new",
+    "caption": "Release notes for the installed version. A fresh install shows its notes after its first update.",
+    "app": "connector",
+    "screen": "Help › What's new",
+    "path": "Bizmitra Connector › Help › What's new",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Installed version",
+        "x": 20.3,
+        "y": 26.6,
+        "w": 8.77,
+        "h": 3.55
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/connector-app"
+    ]
+  },
+  {
+    "id": "c-settings-general",
+    "file": "/images/connector-guide/59-c-settings-general.webp",
+    "title": "Settings: General",
+    "caption": "Theme, start with Windows, start minimized and keep running in the tray. Every change saves at once.",
+    "app": "connector",
+    "screen": "Settings › General",
+    "path": "Bizmitra Connector › Settings › General",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Theme",
+        "x": 19.99,
+        "y": 24.35,
+        "w": 47.83,
+        "h": 3.18
+      },
+      {
+        "n": 2,
+        "label": "Start with Windows (installed app)",
+        "x": 19.99,
+        "y": 33.1,
+        "w": 47.83,
+        "h": 3.18
+      },
+      {
+        "n": 3,
+        "label": "Keep running in the tray",
+        "x": 19.99,
+        "y": 53.6,
+        "w": 47.83,
+        "h": 3.18
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/connector-app"
+    ]
+  },
+  {
+    "id": "c-settings-notifications",
+    "file": "/images/connector-guide/60-c-settings-notifications.webp",
+    "title": "Settings: Notifications",
+    "caption": "Windows notifications for problems only, never for routine syncs. Send a test to check they appear.",
+    "app": "connector",
+    "screen": "Settings › Notifications",
+    "path": "Bizmitra Connector › Settings › Notifications",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Send a test",
+        "x": 68.98,
+        "y": 25.1,
+        "w": 7.99,
+        "h": 4.8
+      },
+      {
+        "n": 2,
+        "label": "One switch per kind",
+        "x": 19.99,
+        "y": 33.85,
+        "w": 47.83,
+        "h": 3.18
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/connector-app"
+    ]
+  },
+  {
+    "id": "c-settings-updates",
+    "file": "/images/connector-guide/61-c-settings-updates.webp",
+    "title": "Settings: Updates",
+    "caption": "Automatic download (off by default) and the installed version. Check for updates checks now.",
+    "app": "connector",
+    "screen": "Settings › Updates",
+    "path": "Bizmitra Connector › Settings › Updates",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Automatic download",
+        "x": 19.99,
+        "y": 23.6,
+        "w": 47.83,
+        "h": 3.18
+      },
+      {
+        "n": 2,
+        "label": "Check for updates",
+        "x": 68.98,
+        "y": 32.72,
+        "w": 11.42,
+        "h": 4.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/connector-app"
+    ]
+  },
+  {
+    "id": "c-settings-advanced",
+    "file": "/images/connector-guide/62-c-settings-advanced.webp",
+    "title": "Settings: Advanced",
+    "caption": "Advanced details, crash reports, support log requests, customer profiles, the installation folder and Unpair this computer.",
+    "app": "connector",
+    "screen": "Settings › Advanced",
+    "path": "Bizmitra Connector › Settings › Advanced",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Customer profiles",
+        "x": 19.99,
+        "y": 52.1,
+        "w": 47.83,
+        "h": 3.18
+      },
+      {
+        "n": 2,
+        "label": "Unpair this computer",
+        "x": 68.98,
+        "y": 73.22,
+        "w": 13.69,
+        "h": 4.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/connector-app"
+    ]
+  },
+  {
+    "id": "c-settings-about",
+    "file": "/images/connector-guide/63-c-settings-about.webp",
+    "title": "Settings: About",
+    "caption": "Product, version, environment and the identifiers support may ask for (hidden in this guide).",
+    "app": "connector",
+    "screen": "Settings › About",
+    "path": "Bizmitra Connector › Settings › About",
+    "width": 2240,
+    "height": 1400,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Installed version",
+        "x": 19.99,
+        "y": 28.1,
+        "w": 12.52,
+        "h": 4.3
+      },
+      {
+        "n": 2,
+        "label": "Environment",
+        "x": 19.99,
+        "y": 32.72,
+        "w": 12.52,
+        "h": 4.18
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/connector-app"
+    ]
+  },
+  {
+    "id": "c-dialog-update",
+    "file": "/images/connector-guide/64-c-dialog-update.webp",
+    "title": "Update available",
+    "caption": "Shown when a new version is ready. Update now downloads it; the app restarts only when you say so.",
+    "app": "connector",
+    "screen": "Update dialog",
+    "path": "Bizmitra Connector › Update dialog",
+    "width": 840,
+    "height": 320,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Later",
+        "x": 62.52,
+        "y": 71.18,
+        "w": 12.26,
+        "h": 18.29
+      },
+      {
+        "n": 2,
+        "label": "Update now",
+        "x": 73.98,
+        "y": 71.18,
+        "w": 21.42,
+        "h": 18.29
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/connector-app"
+    ]
+  },
+  {
+    "id": "p-apis",
+    "file": "/images/connector-guide/65-p-apis.webp",
+    "title": "API Reference and Postman collection",
+    "caption": "Download the whole API as a Postman collection (with your key id filled in, never your secret), or browse every endpoint.",
+    "app": "portal",
+    "screen": "API Tools",
+    "path": "Developer Portal › API Tools",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Postman collection for this application",
+        "x": 19.81,
+        "y": 41.52,
+        "w": 21.57,
+        "h": 4.97
+      },
+      {
+        "n": 2,
+        "label": "Template with placeholders",
+        "x": 41.28,
+        "y": 41.41,
+        "w": 11.86,
+        "h": 5.19
+      },
+      {
+        "n": 3,
+        "label": "Search endpoints",
+        "x": 19.81,
+        "y": 55.96,
+        "w": 22.47,
+        "h": 4.24
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "p-apis-endpoint",
+    "file": "/images/connector-guide/66-p-apis-endpoint.webp",
+    "title": "An endpoint's reference",
+    "caption": "Each endpoint shows its method and path, the capability it needs (and whether your application has it), and examples.",
+    "app": "portal",
+    "screen": "API Tools",
+    "path": "Developer Portal › API Tools",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "The endpoint",
+        "x": 45.23,
+        "y": 59.29,
+        "w": 51.63,
+        "h": 3.63
+      },
+      {
+        "n": 2,
+        "label": "Capability check for your application",
+        "x": 45.23,
+        "y": 69.99,
+        "w": 21.22,
+        "h": 3.54
+      },
+      {
+        "n": 3,
+        "label": "Try it (sandbox)",
+        "x": 51.05,
+        "y": 74.29,
+        "w": 10.35,
+        "h": 4.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "p-apis-tryit",
+    "file": "/images/connector-guide/67-p-apis-tryit.webp",
+    "title": "Try it in the sandbox",
+    "caption": "Pick your sandbox key, paste the secret you copied when you created it, choose a company and send the request.",
+    "app": "portal",
+    "screen": "API Tools › Try it",
+    "path": "Developer Portal › API Tools › Try it",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Sandbox key",
+        "x": 45.23,
+        "y": 83.07,
+        "w": 51.63,
+        "h": 2.8
+      },
+      {
+        "n": 2,
+        "label": "Secret (never stored by the portal)",
+        "x": 45.23,
+        "y": 94.51,
+        "w": 51.63,
+        "h": 4.91
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding",
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "p-sandbox-playground",
+    "file": "/images/connector-guide/68-p-sandbox-playground.webp",
+    "title": "Sandbox playground",
+    "caption": "Generate clearly flagged sample companies and invoices so a first API call returns data without a real Tally. Reset removes only the samples.",
+    "app": "portal",
+    "screen": "Sandbox Playground",
+    "path": "Developer Portal › Sandbox Playground",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Generate sample data",
+        "x": 85.33,
+        "y": 8.82,
+        "w": 12.85,
+        "h": 4.58
+      },
+      {
+        "n": 2,
+        "label": "Your sandbox key status",
+        "x": 76.15,
+        "y": 23.35,
+        "w": 5.97,
+        "h": 2.47
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "p-monitor",
+    "file": "/images/connector-guide/69-p-monitor.webp",
+    "title": "Monitor",
+    "caption": "What this application's API calls did, what its connectors synced, what failed and why, and connector health.",
+    "app": "portal",
+    "screen": "Applications › Monitor",
+    "path": "Developer Portal › Applications › Monitor",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Connector errors",
+        "x": 86.14,
+        "y": 8.82,
+        "w": 12.04,
+        "h": 5.19
+      },
+      {
+        "n": 2,
+        "label": "Tabs: API Activity, Sync Operations, Failures, Connector Health, Diagnostics",
+        "x": 34.97,
+        "y": 37.19,
+        "w": 6.17,
+        "h": 5.19
+      },
+      {
+        "n": 3,
+        "label": "Filter the activity",
+        "x": 19.81,
+        "y": 55.36,
+        "w": 5.52,
+        "h": 4.58
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/developer-portal",
+      "/developer/connector-guide/go-live-checklist"
+    ]
+  },
+  {
+    "id": "p-app-production",
+    "file": "/images/connector-guide/70-p-app-production.webp",
+    "title": "Production access for an application",
+    "caption": "The readiness checklist, then the request form. Production access is reviewed by Bizmitra per application.",
+    "app": "portal",
+    "screen": "Applications › Detail",
+    "path": "Developer Portal › Applications › Detail",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Readiness checklist",
+        "x": 20.85,
+        "y": 17.77,
+        "w": 74.97,
+        "h": 2.97
+      },
+      {
+        "n": 2,
+        "label": "What you will ship",
+        "x": 19.81,
+        "y": 42.54,
+        "w": 77.05,
+        "h": 8.69
+      },
+      {
+        "n": 3,
+        "label": "Request Production access",
+        "x": 19.81,
+        "y": 68.32,
+        "w": 15.2,
+        "h": 4.58
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding",
+      "/developer/connector-guide/sandbox-and-production"
+    ]
+  },
+  {
+    "id": "p-developer-profile",
+    "file": "/images/connector-guide/71-p-developer-profile.webp",
+    "title": "Developer profile (verification)",
+    "caption": "Your identity and business details with their documents. Once verified, you can request Production access per application.",
+    "app": "portal",
+    "screen": "Developer Profile",
+    "path": "Developer Portal › Developer Profile",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Verification status",
+        "x": 19.81,
+        "y": 34.85,
+        "w": 62.05,
+        "h": 5.86
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding",
+      "/developer/connector-guide/developer-portal",
+      "/developer/connector-guide/sandbox-and-production"
+    ]
+  },
+  {
+    "id": "p-app-b-credentials",
+    "file": "/images/connector-guide/72-p-app-b-credentials.webp",
+    "title": "Keys on a Production-approved application",
+    "caption": "After approval, the key form gets a Sandbox / Production choice. Production keys start with bmd_pk_ and need a verified email.",
+    "app": "portal",
+    "screen": "Applications › Detail",
+    "path": "Developer Portal › Applications › Detail",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Choose Sandbox or Production",
+        "x": 79.17,
+        "y": 59.77,
+        "w": 11.46,
+        "h": 7.47
+      },
+      {
+        "n": 2,
+        "label": "Generate key",
+        "x": 90.38,
+        "y": 59.77,
+        "w": 6.47,
+        "h": 7.47
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/client-onboarding",
+      "/developer/connector-guide/sandbox-and-production"
+    ]
+  },
+  {
+    "id": "p-two-factor",
+    "file": "/images/connector-guide/73-p-two-factor.webp",
+    "title": "Security & 2FA",
+    "caption": "Turn on an authenticator app (required to generate or rotate keys once your grace period ends), manage recovery codes and change your login email.",
+    "app": "portal",
+    "screen": "Security & 2FA",
+    "path": "Developer Portal › Security & 2FA",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Two-factor status",
+        "x": 19.81,
+        "y": 68.24,
+        "w": 5.73,
+        "h": 3.3
+      },
+      {
+        "n": 2,
+        "label": "Regenerate recovery codes",
+        "x": 19.81,
+        "y": 75.41,
+        "w": 15.45,
+        "h": 4.8
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "p-plan-usage",
+    "file": "/images/connector-guide/74-p-plan-usage.webp",
+    "title": "Plan & Usage",
+    "caption": "How much of each resource you have used in Sandbox and Production, against your plan's limits.",
+    "app": "portal",
+    "screen": "Plan & Usage",
+    "path": "Developer Portal › Plan & Usage",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Resource usage by environment",
+        "x": 19.81,
+        "y": 36.57,
+        "w": 77.05,
+        "h": 2.97
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/developer-portal",
+      "/developer/connector-guide/sandbox-and-production"
+    ]
+  },
+  {
+    "id": "p-legal",
+    "file": "/images/connector-guide/75-p-legal.webp",
+    "title": "Legal & Policies",
+    "caption": "The agreements you accepted and the policies for reference, with PDF copies and your acceptance history.",
+    "app": "portal",
+    "screen": "Legal & Policies",
+    "path": "Developer Portal › Legal & Policies",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Acceptance history",
+        "x": 84.74,
+        "y": 8.82,
+        "w": 13.43,
+        "h": 5.19
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/developer-portal"
+    ]
+  },
+  {
+    "id": "p-diagnostic-codes",
+    "file": "/images/connector-guide/76-p-diagnostic-codes.webp",
+    "title": "Diagnostic Codes",
+    "caption": "Every code an API response can carry: what it means, what to do and whether to retry. Download JSON for your own tools.",
+    "app": "portal",
+    "screen": "Diagnostic Codes",
+    "path": "Developer Portal › Diagnostic Codes",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "Search codes",
+        "x": 19.81,
+        "y": 25.43,
+        "w": 56.07,
+        "h": 4.91
+      },
+      {
+        "n": 2,
+        "label": "Download JSON",
+        "x": 86.33,
+        "y": 25.29,
+        "w": 10.53,
+        "h": 5.19
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/developer-portal",
+      "/developer/connector-guide/troubleshooting"
+    ]
+  },
+  {
+    "id": "p-releases",
+    "file": "/images/connector-guide/77-p-releases.webp",
+    "title": "API Change Log",
+    "caption": "Changes to the API, what they affect and what to do, plus deprecation notices.",
+    "app": "portal",
+    "screen": "API Change Log",
+    "path": "Developer Portal › API Change Log",
+    "width": 2160,
+    "height": 1350,
+    "callouts": [
+      {
+        "n": 1,
+        "label": "API changes",
+        "x": 19.81,
+        "y": 33.13,
+        "w": 77.05,
+        "h": 2.97
+      },
+      {
+        "n": 2,
+        "label": "Deprecation notices",
+        "x": 19.81,
+        "y": 57.74,
+        "w": 77.05,
+        "h": 2.97
+      }
+    ],
+    "pages": [
+      "/developer/connector-guide/developer-portal"
+    ]
+  }
+]

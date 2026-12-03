@@ -80,6 +80,23 @@ export default withMermaid(defineConfig({
           ],
         },
         {
+          text: 'Connector & Portal guide',
+          collapsed: false,
+          items: [
+            { text: 'Overview', link: '/developer/connector-guide/' },
+            { text: 'Client onboarding', link: '/developer/connector-guide/client-onboarding' },
+            { text: 'The Connector app', link: '/developer/connector-guide/connector-app' },
+            { text: 'The Developer Portal', link: '/developer/connector-guide/developer-portal' },
+            { text: 'Sandbox and Production', link: '/developer/connector-guide/sandbox-and-production' },
+            { text: 'Connecting Tally', link: '/developer/connector-guide/tally-connection' },
+            { text: 'Synchronization', link: '/developer/connector-guide/synchronization' },
+            { text: 'Troubleshooting', link: '/developer/connector-guide/troubleshooting' },
+            { text: 'FAQ', link: '/developer/connector-guide/faq' },
+            { text: 'Go-live checklist', link: '/developer/connector-guide/go-live-checklist' },
+            { text: 'Screenshot index', link: '/developer/connector-guide/screenshot-index' },
+          ],
+        },
+        {
           text: 'Platform Concepts',
           collapsed: false,
           items: [
