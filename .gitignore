@@ -5,3 +5,8 @@ node_modules/
 .DS_Store
 .env
 .env.*
+
+# Generated before every build from the admin-portal guides (#1559): scripts/guides/build-guides.mjs
+.vitepress/guides/
+docs/public/images/guides/
+docs/developer/connector-guide/

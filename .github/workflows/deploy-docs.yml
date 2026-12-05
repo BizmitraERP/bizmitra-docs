@@ -4,7 +4,14 @@ on:
   push:
     branches: [main]
 
+  # Also started by the Bizmitra admin portal when a docs guide is published
+  # (#1559); `reason` says which guide and version.
   workflow_dispatch:
+    inputs:
+      reason:
+        description: Why the docs are being rebuilt
+        required: false
+        default: manual
 
 permissions:
   contents: read
@@ -38,7 +45,12 @@ jobs:
         run: npm ci
 
       - name: Build VitePress documentation
+        # Guides edited in the admin portal are pulled from the ERP's public feed
+        # (repository variable BIZMITRA_GUIDES_FEED, e.g.
+        # https://bizmitra.io/api/public/docs-guides). Unset = the committed bundles.
         run: npm run docs:build
+        env:
+          BIZMITRA_GUIDES_FEED: ${{ vars.BIZMITRA_GUIDES_FEED }}
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
