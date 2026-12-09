@@ -55,6 +55,24 @@ flowchart TD
 
 Wait for master creation to complete before submitting the voucher that depends on it. Submitting both at once and hoping the ordering works out is a race, and it will resolve differently under load.
 
+## Updating a master
+
+```http
+PUT /api/v1/masters/{type}/{guid}
+Authorization: Bearer {key_id}:{secret}
+X-Bizmitra-Company: {company_id}
+Idempotency-Key: ledger-acme-rev-2
+Content-Type: application/json
+
+{ "master": { "name": "Acme Pvt Ltd", "parent": "Sundry Debtors" } }
+```
+
+`{guid}` is the master's `tally_master_guid` — from your push's completed job, or from [`pulled-masters`](#reading-masters-back-from-tally) for a master the customer created in Tally. Send the master's full definition, as for a create. Like every write it is a job: poll it with `GET /api/v1/masters/{type}/{job}`.
+
+An update only ever changes an existing master. If no master with that GUID exists in the customer's company — it was deleted, or the GUID belongs to another company — the job fails with `MASTER_NOT_FOUND` and nothing is created. A customer whose Bizmitra Connector is older than 0.0.57 gets `409 CONNECTOR_UPDATE_REQUIRED`.
+
+`POST /api/v1/masters/{type}` with `"event_type": "master_alter"` and no GUID still matches by **name**: if the name is not found, Tally creates a new master. Use `PUT` with the GUID when you mean "change this one".
+
 ## Reading masters back from Tally
 
 `GET /api/v1/masters/{type}` reports **your pushes**. To answer "does this master exist, and how is it configured?" you want the other direction — the masters the Connector has read out of the customer's company:

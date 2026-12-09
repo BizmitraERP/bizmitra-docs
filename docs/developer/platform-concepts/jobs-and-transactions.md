@@ -140,7 +140,7 @@ been offline for a week.
 | `tally_master_id` | Tally | The Tally master ID |
 | `tally_alter_id` | Tally | Detecting that a voucher changed in Tally |
 
-Store `transaction_id` and `tally_voucher_guid` on your own record. The GUID is how you recognise the voucher again in the pulled feed, and how a future update will target it — note that pushing an edit is [not supported yet](/developer/tally/voucher-kinds#updating-and-deleting-vouchers), so re-sending a corrected voucher today creates a second one.
+Store `transaction_id` and `tally_voucher_guid` on your own record. The `transaction_id` is what you send to [update the voucher](/developer/tally/voucher-kinds#updating-and-deleting-vouchers) (`PUT /api/v1/<kind>/{transaction_id}`); the GUID is how you recognise it again in the pulled feed. Re-sending a corrected voucher with `POST` and a new key still creates a second one — use the update instead.
 
 `tally_alter_id` increments when a voucher is edited in Tally. If you are syncing bidirectionally, it is how you notice someone changed the books underneath you.
 
@@ -160,7 +160,7 @@ Retries are normal. Networks time out, processes restart, queues redeliver. Assu
 - Keep that key on your own record too, so a retry after a crash reuses it rather than minting a new one.
 - Before submitting, check whether the record already has a `transaction_id`. If it does, poll that transaction instead of submitting again.
 - On an ambiguous failure — timeout, connection reset — poll before retrying, unless you sent a key, in which case re-sending the identical request is safe.
-- Corrections cannot be pushed as edits yet — see [Updating and deleting vouchers](/developer/tally/voucher-kinds#updating-and-deleting-vouchers). Keep the `tally_voucher_guid` regardless.
+- Push corrections as updates (`PUT` with the original `transaction_id`), never as a fresh `POST` — see [Updating and deleting vouchers](/developer/tally/voucher-kinds#updating-and-deleting-vouchers).
 
 **Reading from Tally**
 

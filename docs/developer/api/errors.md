@@ -29,6 +29,7 @@ An integration that only handles the first kind will appear to work and will sil
 | `401` | Unauthenticated | Wrong or malformed credential |
 | `403` | Unauthorized | Key valid, but not for this company |
 | `404` | Not found | Wrong identifier, or a resource outside your scope |
+| `409` | Conflict | An update can't be applied in the current state (see [Update refusals](#update-refusals)) |
 | `422` | Validation failed | Payload well-formed but semantically invalid |
 | `429` | Too many requests | Back off |
 | `5xx` | Server error | Retry with backoff |
@@ -71,6 +72,20 @@ Capability denials are also the reason a `403` can appear *after* a working
 integration test: the products a new application starts with are not the ones a
 live application ends up with.
 :::
+
+## Update refusals
+
+`PUT` on a voucher or master is checked before anything is queued. A refusal means nothing was sent to Tally.
+
+| HTTP | `error` | What to do |
+|---|---|---|
+| `404` | `VOUCHER_NOT_FOUND` | Check the `transaction_id`, the company and the kind: it must be a voucher **you** pushed to **this** company with the same endpoint |
+| `409` | `VOUCHER_NOT_SYNCED` | The original push has not completed. Wait for it; if it failed, fix and re-push it instead |
+| `409` | `VOUCHER_NOT_UPDATABLE` | The original carries no id Tally can match. Post a correcting voucher |
+| `409` | `UPDATE_IN_PROGRESS` | Wait for the earlier update of this voucher to finish, then retry |
+| `409` | `CONNECTOR_UPDATE_REQUIRED` | The customer must update the Bizmitra Connector to 0.0.57 or later |
+
+Once queued, an update can still fail at the Connector with `VOUCHER_NOT_FOUND` / `MASTER_NOT_FOUND` on the transaction when the record no longer exists in Tally. An update never creates a record.
 
 ## Failed transactions
 
