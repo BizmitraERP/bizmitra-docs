@@ -110,6 +110,10 @@ The update is a job of its own: poll its `transaction_id` exactly as for a push.
 Send an idempotency key per revision; re-sending the same key returns the same
 update job instead of queueing another.
 
+Send updates of one voucher one at a time: while one is queued the next is
+refused with `UPDATE_IN_PROGRESS`. If two arrive at the same moment, both may be
+accepted; they are applied in the order received, so the last one wins.
+
 Updates are limited to 60 a minute per application and company (`429`
 `too_many_requests` beyond that).
 

@@ -69,6 +69,8 @@ Content-Type: application/json
 
 `{guid}` is the master's `tally_master_guid` — from your push's completed job, or from [`pulled-masters`](#reading-masters-back-from-tally) for a master the customer created in Tally. Send the master's full definition, as for a create. Like every write it is a job: poll it with `GET /api/v1/masters/{type}/{job}`.
 
+Renaming a master through the API is not supported yet: an update whose `name` differs from the master's current name in Tally fails with `MASTER_RENAME_UNSUPPORTED` and nothing is sent. Rename it in Tally, then send updates with the new name.
+
 An update only ever changes an existing master. If no master with that GUID exists in the customer's company — it was deleted, or the GUID belongs to another company — the job fails with `MASTER_NOT_FOUND` and nothing is created. A customer whose Bizmitra Connector is older than 0.0.57 gets `409 CONNECTOR_UPDATE_REQUIRED`.
 
 `POST /api/v1/masters/{type}` with `"event_type": "master_alter"` and no GUID still matches by **name**: if the name is not found, Tally creates a new master. Use `PUT` with the GUID when you mean "change this one".

@@ -85,7 +85,7 @@ live application ends up with.
 | `409` | `UPDATE_IN_PROGRESS` | Wait for the earlier update of this voucher to finish, then retry |
 | `409` | `CONNECTOR_UPDATE_REQUIRED` | The customer must update the Bizmitra Connector to 0.0.57 or later |
 
-Once queued, an update can still fail at the Connector with `VOUCHER_NOT_FOUND` / `MASTER_NOT_FOUND` on the transaction when the record no longer exists in Tally. An update never creates a record.
+Once queued, an update can still fail at the Connector with `VOUCHER_NOT_FOUND` / `MASTER_NOT_FOUND` on the transaction when the record no longer exists in Tally. Two more transaction-level codes: `MASTER_RENAME_UNSUPPORTED` (the update changed a master's name; nothing sent) and `ALTER_NOT_APPLIED` (Tally created a new record instead of updating the target — the message names it so it can be removed in Tally). An update never creates a record.
 
 ## Failed transactions
 
