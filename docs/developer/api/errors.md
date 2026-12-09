@@ -79,11 +79,14 @@ live application ends up with.
 
 | HTTP | `error` | What to do |
 |---|---|---|
+| `403` | `update_not_enabled` | Updates are in a limited pilot and this company has not been added to it yet. Ask Bizmitra support to add it |
 | `404` | `VOUCHER_NOT_FOUND` | Check the `transaction_id`, the company and the kind: it must be a voucher **you** pushed to **this** company with the same endpoint |
 | `409` | `VOUCHER_NOT_SYNCED` | The original push has not completed. Wait for it; if it failed, fix and re-push it instead |
 | `409` | `VOUCHER_NOT_UPDATABLE` | The original carries no id Tally can match. Post a correcting voucher |
 | `409` | `UPDATE_IN_PROGRESS` | Wait for the earlier update of this voucher to finish, then retry |
 | `409` | `CONNECTOR_UPDATE_REQUIRED` | The customer must update the Bizmitra Connector to 0.0.57 or later |
+
+If a person retries an older update from the Connector after a newer update of the same voucher was sent, the older one is not sent again; its transaction shows `UPDATE_SUPERSEDED`.
 
 Once queued, an update can still fail at the Connector with `VOUCHER_NOT_FOUND` / `MASTER_NOT_FOUND` on the transaction when the record no longer exists in Tally. Two more transaction-level codes: `MASTER_RENAME_UNSUPPORTED` (the update changed a master's name; nothing sent) and `ALTER_NOT_APPLIED` (Tally created a new record instead of updating the target — the message names it so it can be removed in Tally). An update never creates a record.
 

@@ -122,6 +122,7 @@ An update is refused, and nothing changes in Tally, when (the body is
 
 | HTTP | `error` | Why |
 |---|---|---|
+| `403` | `update_not_enabled` | Updates are in a limited pilot and this company has not been added to it yet. Ask Bizmitra support |
 | `404` | `VOUCHER_NOT_FOUND` | No voucher you pushed for this company and kind has that `transaction_id` |
 | `409` | `VOUCHER_NOT_SYNCED` | The original push has not completed yet (or failed). Wait for it, or fix and re-push it |
 | `409` | `VOUCHER_NOT_UPDATABLE` | The original was pushed without an id Tally can match. Post a correcting voucher instead |
