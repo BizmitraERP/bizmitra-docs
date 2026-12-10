@@ -1,3 +1,7 @@
+---
+description: Install the Bizmitra Connector app on the computer where TallyPrime runs, pair it using the code from your software provider, and check that it is working.
+---
+
 # Install and pair
 
 You do this once per machine. Adding companies later does not repeat any of it.

@@ -1,3 +1,7 @@
+---
+description: How Bizmitra API errors work, with HTTP status codes, 401 versus 403, failed Tally transactions, the order to diagnose them in, retry policy and what to log.
+---
+
 # Errors
 
 ## Two places things fail

@@ -44,21 +44,29 @@
   width: auto;
 }
 
-/* Home task cards: icon in a soft brand tile, whole card lifts on hover. */
-.VPHome .VPFeature .icon {
-  background-color: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
+/* Home hero, right-hand side: the default theme sizes this box for a square
+ * logo image. It holds the search + starting-points panel (HomeHeroPanel)
+ * instead, so let it size to the panel, and on small screens put it after the
+ * heading rather than above it. */
+.VPHero .image {
+  order: 2;
+  margin: 32px 0 0;
 }
-.VPHome .VPFeature.link {
-  transition: border-color 0.2s, transform 0.2s;
+.VPHero .image .image-container {
+  width: 100%;
+  height: auto;
+  transform: none;
 }
-.VPHome .VPFeature.link:hover {
-  transform: translateY(-2px);
+.VPHero .image .image-bg {
+  display: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  .VPHome .VPFeature.link,
-  .VPHome .VPFeature.link:hover {
-    transition: none;
-    transform: none;
+@media (min-width: 960px) {
+  .VPHero .image {
+    display: flex;
+    align-items: center;
+    margin: 0;
+  }
+  .VPHero .image .image-container {
+    justify-content: flex-end;
   }
 }
