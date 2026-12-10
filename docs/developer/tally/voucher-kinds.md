@@ -153,6 +153,8 @@ The body is
 | `409` | `IDEMPOTENCY_KEY_REUSED` | This idempotency key was already used for a different voucher or push. Send each update with its own key |
 | `409` | `CONNECTOR_UPDATE_REQUIRED` | The customer's Bizmitra Connector is older than 0.0.58. Ask them to update it |
 
+Compare `error` exactly, case included: the first checks return lower-case codes (`expected_alter_id_required`, `update_not_enabled`, and `too_many_requests` with `429`), and every other update code is upper-case.
+
 #### Refused at the Connector (on the transaction; nothing written to Tally)
 
 | `error` | Why |
