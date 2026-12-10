@@ -5,7 +5,7 @@
 // published as a frozen snapshot. Before every docs build this script:
 //   1. fetches the guide's published snapshot from the ERP's public feed
 //      ("feed" in guides/guides.json, #1736; the BIZMITRA_GUIDES_FEED env var
-//      overrides it, and an empty value turns the feed off), or, when the guide
+//      overrides it, and BIZMITRA_GUIDES_FEED=off turns the feed off), or, when the guide
 //      isn't published there yet, reads the committed bundle in guides/<key>/bundle.json;
 //   2. writes its images to docs/public/images/guides/<key>/;
 //   3. generates its pages as Markdown under docs/<base_path>/ and the screenshot
@@ -18,6 +18,10 @@
 // If the feed is configured but unreachable (network error / 5xx), the build FAILS
 // so GitHub Pages keeps serving the last good site, instead of silently publishing
 // stale content. Set GUIDES_ALLOW_BUNDLE_FALLBACK=1 to fall back to the bundle.
+// Outside CI (no CI env var, e.g. `npm run docs:dev` on a laptop) the fallback is on
+// by default, so local work never depends on bizmitra.io being reachable; set
+// GUIDES_ALLOW_BUNDLE_FALLBACK=0 to make a local run strict. Every feed request
+// times out after FEED_TIMEOUT_MS so a hung server can't stall the deploy.
 
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
@@ -27,7 +31,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const DOCS = path.join(ROOT, 'docs')
 const GEN_META = path.join(ROOT, '.vitepress', 'guides')
 let FEED = '' // set in main(): BIZMITRA_GUIDES_FEED, else guides.json "feed"
-const ALLOW_FALLBACK = process.env.GUIDES_ALLOW_BUNDLE_FALLBACK === '1'
+const FALLBACK_ENV = process.env.GUIDES_ALLOW_BUNDLE_FALLBACK
+const ALLOW_FALLBACK = FALLBACK_ENV === '1' || (FALLBACK_ENV === undefined && !process.env.CI)
+const FEED_TIMEOUT_MS = 30000
 const KEY_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const FILE_RE = /^[a-f0-9]{64}\.(webp|png)$/
 const SAFE_HREF = /^(https?:\/\/[^\s<>"']+|\/(?!\/)[^\s<>"']*|#[A-Za-z0-9_-]+)$/
@@ -101,7 +107,7 @@ async function fromFeed(key) {
   if (!FEED) return null
   let res
   try {
-    res = await fetch(`${FEED}/${key}`, { headers: { Accept: 'application/json', 'User-Agent': 'bizmitra-docs-build' } })
+    res = await fetch(`${FEED}/${key}`, { headers: { Accept: 'application/json', 'User-Agent': 'bizmitra-docs-build' }, signal: AbortSignal.timeout(FEED_TIMEOUT_MS) })
   } catch (e) {
     if (ALLOW_FALLBACK) { warn(`feed unreachable for ${key} (${e.message}); using the committed bundle`); return null }
     throw new Error(`The guides feed is unreachable for "${key}" (${e.message}). Failing so the last good site stays live.`)
@@ -122,7 +128,7 @@ async function fromFeed(key) {
     await Promise.all(files.slice(i, i + 6).map(async (f) => {
       if (!FILE_RE.test(f)) throw new Error(`Bad asset name "${f}" in "${key}".`)
       const target = path.join(outDir, f)
-      const r = await fetch(`${FEED}/${key}/assets/${f}`, { headers: { 'User-Agent': 'bizmitra-docs-build' } })
+      const r = await fetch(`${FEED}/${key}/assets/${f}`, { headers: { 'User-Agent': 'bizmitra-docs-build' }, signal: AbortSignal.timeout(FEED_TIMEOUT_MS) })
       if (!r.ok) throw new Error(`Image ${f} of "${key}" could not be downloaded (HTTP ${r.status}).`)
       await fs.writeFile(target, Buffer.from(await r.arrayBuffer()))
     }))
