@@ -199,8 +199,8 @@ export default withMermaid(defineConfig({
 
         // ---------------------------------------------------------------
         // Deferred sections. Uncomment a block when its pages are written.
-        // Keep the order: Connectors and Integrations sit after Tally,
-        // Migrations sits before Webhooks.
+        // Keep the order: Connectors and Integrations sit after
+        // "Data sources: TallyPrime", Migrations sits before Webhooks.
         // ---------------------------------------------------------------
         //
         // {

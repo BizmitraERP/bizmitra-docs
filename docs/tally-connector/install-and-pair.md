@@ -31,7 +31,7 @@ Four screens explain what the Connector does, how it keeps Tally responsive duri
 
 Enter the pairing code your provider sent you. The prefix is already filled in. Type or paste the rest, and the Connector capitalises it and groups it into blocks as you go, so it is easy to check against the original. Pasting the whole code, prefix included, works too.
 
-The code is 12 characters after `BM-`. Press **Pair this PC**. A code works once and expires 15 minutes after it was generated, so if yours is rejected it has almost certainly expired or already been used. Ask for a fresh one rather than retyping it. Your provider generates it in the Developer Portal (**Customers › Generate pairing code**); a Bizmitra ERP owner gets one from their ERP account instead.
+The code is 12 characters after `BM-`. Press **Pair this PC**. A code works once and expires 15 minutes after it was generated, so if yours is rejected it has almost certainly expired or already been used. Ask for a fresh one rather than retyping it. Your provider generates it in the Developer Portal (**Customers › Generate pairing code**); a Bizmitra ERP owner gets one from their ERP account instead. For ERP users the Connector is in private beta; see [ERP › Tally](/erp/tally/).
 
 On success the Connector shows "Paired — this computer is linked to your account". If the computer is already paired with another account, it asks before switching. Switching stops sync for that account on this computer, and nothing already synced is deleted.
 
@@ -99,7 +99,7 @@ Pairing establishes *who you are*. Linking establishes *which books to sync*.
 
 The Connector lists the companies currently open in Tally. For each one you want synced, choose **Link** and pick the matching company in your account. Only the companies you link are ever read.
 
-The company must already exist in your account. For a developer integration, the developer creates it through the API (`POST /api/v1/companies`) under the customer whose pairing code you used. If the list in the dialog is empty, the developer has not created the company yet. Bizmitra ERP owners see **Approve** instead of a company list: the company is approved on this PC and the account owner maps it to a company in Bizmitra ERP, and until then it shows **Awaiting owner**. After linking you see "{name} is linked. It syncs from the next check." More in [Adding and changing companies](/tally-connector/companies#linking-a-company-the-dialog).
+The company must already exist in your account. For a developer integration, the developer creates it through the API (`POST /api/v1/companies`) under the customer whose pairing code you used. If the list in the dialog is empty, the developer has not created the company yet. Bizmitra ERP owners (private beta) see **Approve** instead of a company list: the company is approved on this PC and the account owner maps it to a company in Bizmitra ERP, and until then it shows **Awaiting owner**. After linking you see "{name} is linked. It syncs from the next check." More in [Adding and changing companies](/tally-connector/companies#linking-a-company-the-dialog).
 
 The screen also shows your sync schedule (by default, Business hours mode, 09:00 to 19:00, checking every 90 seconds), which you can change later in **Settings → Sync schedule**.
 

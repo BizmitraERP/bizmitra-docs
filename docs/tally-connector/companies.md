@@ -24,7 +24,7 @@ It now appears under **Linked**, and syncing starts. That tab shows the Tally co
 You choose the company in your account that the Tally company syncs into, then **Link company**. The Connector confirms with "{name} is linked. It syncs from the next check." Only linked companies are ever read, and only while they are open in Tally.
 
 - **The company must exist in your account first.** For a developer integration, the developer creates the company through the API (`POST /api/v1/companies`), grouped under the customer whose pairing code was used. If the list in the dialog is empty, the developer has not created the company yet.
-- **Bizmitra ERP owners** see **Approve** instead of a company list. The company is approved on this PC, and the account owner maps it to a company in Bizmitra ERP. Until then it shows **Awaiting owner**.
+- **Bizmitra ERP owners** <Badge type="warning" text="Private beta" /> see **Approve** instead of a company list. The company is approved on this PC, and the account owner maps it to a company in Bizmitra ERP. Until then it shows **Awaiting owner**. For what the Connector does for ERP users today, see [ERP › Tally](/erp/tally/).
 
 ### What the Companies columns say
 
