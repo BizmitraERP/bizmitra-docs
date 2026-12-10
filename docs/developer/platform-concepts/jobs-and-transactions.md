@@ -139,6 +139,9 @@ been offline for a week.
 | `tally_voucher_guid` | Tally | Pointing at the actual voucher, for later updates |
 | `tally_master_id` | Tally | The Tally master ID |
 | `tally_alter_id` | Tally | Detecting that a voucher changed in Tally |
+| `remote_id` (pulled feed) | You | For a voucher you pushed with your own id, that id, unchanged. Otherwise the id Tally holds |
+| `bizmitra_transaction_id` (pulled feed) | Bizmitra | The `transaction_id` of the push that created this voucher, or `null` if it was not pushed through the API |
+| `tally_remote_id` (pulled feed) | Tally | The raw REMOTEID stored in Tally. For vouchers pushed since 10 December 2026 this is Bizmitra's `transaction_id`, not your id |
 
 Store `transaction_id` and `tally_voucher_guid` on your own record. The `transaction_id` is what you send to [update the voucher](/developer/tally/voucher-kinds#updating-and-deleting-vouchers) (`PUT /api/v1/<kind>/{transaction_id}`); the GUID is how you recognise it again in the pulled feed. Re-sending a corrected voucher with `POST` and a new key still creates a second one — use the update instead.
 

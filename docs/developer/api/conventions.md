@@ -150,6 +150,26 @@ so your keys cannot collide with another developer's, and reusing one key for
 both a receipt and an invoice stays two operations rather than silently becoming
 one.
 
+### No key? Your voucher's own id is used instead
+
+If you send no key, but the voucher object carries your own id (`transaction_id`,
+or else `id`, inside `invoice` / `order` / `voucher`), that id is used as the key.
+It is scoped exactly like an explicit key: your developer account, the company
+and the voucher family.
+
+| You send the same id again with… | Result |
+|---|---|
+| the same voucher (identical apart from the id fields) | `200` with the **original** `transaction_id`; nothing new is queued |
+| a different voucher | `409 IDEMPOTENCY_CONFLICT`, with the original `transaction_id`; nothing is queued or overwritten. To change the voucher, [update it](/developer/tally/voucher-kinds#updating-a-voucher-you-pushed) |
+
+An id that is not 1–191 visible ASCII characters is refused with
+`422 invalid_client_voucher_id`. An explicit key always takes precedence and
+behaves exactly as described above.
+
+Your own id is also kept separately from Bizmitra's `transaction_id`, and is what
+the pulled-voucher feed reports as `remote_id` for vouchers you pushed. See
+[Identifiers](/developer/platform-concepts/jobs-and-transactions#identifiers-and-which-one-to-keep).
+
 ::: tip The safe retry
 Without a key, a push that times out leaves you unable to tell "not sent" from
 "queued", and the only safe move is to poll `GET /api/v1/transactions/{id}`
