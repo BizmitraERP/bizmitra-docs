@@ -1,5 +1,6 @@
 {
-  "_doc": "Guides managed in the Bizmitra admin portal (#1559). Each key is fetched from BIZMITRA_GUIDES_FEED at build time (falls back to guides/<key>/bundle.json when no feed is set or the guide is not published there yet). See scripts/guides/build-guides.mjs.",
+  "_doc": "Guides managed in the Bizmitra admin portal (#1559, #1736). At build time each key is fetched from \"feed\" (the ERP's public docs-guides feed); until a guide is published there, guides/<key>/bundle.json is used. The env var BIZMITRA_GUIDES_FEED overrides \"feed\" (\"off\" = bundles only). See scripts/guides/build-guides.mjs.",
+  "feed": "https://bizmitra.io/api/public/docs-guides",
   "guides": [
     "connector-guide"
   ]

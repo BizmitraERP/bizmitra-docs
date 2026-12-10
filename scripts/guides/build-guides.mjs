@@ -4,9 +4,9 @@
 // Each guide listed in guides/guides.json is edited in the Bizmitra admin portal and
 // published as a frozen snapshot. Before every docs build this script:
 //   1. fetches the guide's published snapshot from the ERP's public feed
-//      (BIZMITRA_GUIDES_FEED, e.g. https://bizmitra.io/api/public/docs-guides),
-//      or, when no feed is configured or the guide isn't published there yet,
-//      reads the committed bundle in guides/<key>/bundle.json;
+//      ("feed" in guides/guides.json, #1736; the BIZMITRA_GUIDES_FEED env var
+//      overrides it, and an empty value turns the feed off), or, when the guide
+//      isn't published there yet, reads the committed bundle in guides/<key>/bundle.json;
 //   2. writes its images to docs/public/images/guides/<key>/;
 //   3. generates its pages as Markdown under docs/<base_path>/ and the screenshot
 //      manifest + sidebar under .vitepress/guides/ (all git-ignored).
@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const DOCS = path.join(ROOT, 'docs')
 const GEN_META = path.join(ROOT, '.vitepress', 'guides')
-const FEED = (process.env.BIZMITRA_GUIDES_FEED || '').replace(/\/+$/, '')
+let FEED = '' // set in main(): BIZMITRA_GUIDES_FEED, else guides.json "feed"
 const ALLOW_FALLBACK = process.env.GUIDES_ALLOW_BUNDLE_FALLBACK === '1'
 const KEY_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const FILE_RE = /^[a-f0-9]{64}\.(webp|png)$/
@@ -256,6 +256,14 @@ function pageMarkdown(g, page, key) {
 
 async function main() {
   const config = JSON.parse(await fs.readFile(path.join(ROOT, 'guides', 'guides.json'), 'utf8'))
+  // #1736: the feed address is committed here, so no repository variable is needed.
+  // A non-empty BIZMITRA_GUIDES_FEED overrides it; BIZMITRA_GUIDES_FEED=off turns it off.
+  const envFeed = (process.env.BIZMITRA_GUIDES_FEED || '').trim()
+  FEED = (envFeed === 'off' ? '' : envFeed || String(config.feed || '')).replace(/\/+$/, '')
+  if (FEED && !/^https:\/\/[a-z0-9.-]+(:\d+)?\/[^\s?#]*$/i.test(FEED) && !/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//.test(FEED)) {
+    throw new Error(`Bad guides feed address "${FEED}": use https://<host>/api/public/docs-guides.`)
+  }
+  log(FEED ? `feed: ${FEED}` : 'feed: off (committed bundles only)')
   const manifest = {}
   const sidebar = []
   const loaded = []

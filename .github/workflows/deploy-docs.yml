@@ -45,9 +45,9 @@ jobs:
         run: npm ci
 
       - name: Build VitePress documentation
-        # Guides edited in the admin portal are pulled from the ERP's public feed
-        # (repository variable BIZMITRA_GUIDES_FEED, e.g.
-        # https://bizmitra.io/api/public/docs-guides). Unset = the committed bundles.
+        # Guides edited in the admin portal are pulled from the ERP's public feed,
+        # whose address is "feed" in guides/guides.json (#1736). The optional
+        # repository variable BIZMITRA_GUIDES_FEED overrides it ("off" = bundles only).
         run: npm run docs:build
         env:
           BIZMITRA_GUIDES_FEED: ${{ vars.BIZMITRA_GUIDES_FEED }}
