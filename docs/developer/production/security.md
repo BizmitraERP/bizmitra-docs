@@ -1,3 +1,7 @@
+---
+description: Handle Bizmitra API credentials, webhook endpoints, logs and customer accounting data safely, and what to do if a secret leaks.
+---
+
 # Security
 
 You are handling other people's financial records. Treat the material accordingly.

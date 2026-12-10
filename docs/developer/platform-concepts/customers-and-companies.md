@@ -1,3 +1,7 @@
+---
+description: The Bizmitra tenancy model of customers, Tally companies, how they are linked, and how API authorization resolves against them.
+---
+
 # Customers and companies
 
 This is the tenancy model. Nearly every authorization question resolves to it.
