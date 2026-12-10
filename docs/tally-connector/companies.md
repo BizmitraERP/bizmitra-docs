@@ -34,17 +34,17 @@ Nothing needs reinstalling. Unlink the first, link the second.
 3. Switch to the **Available** tab and choose **Refresh from Tally**. The unlinked company reappears there, and so should the one you actually want.
 4. Choose **Add** on the correct company, and link it to the right Bizmitra company.
 
-**Worked example.** Yesterday you linked Tally company **87001**. Today you want **Example Exports** instead.
+**Worked example.** Yesterday you linked Tally company **87001**. Today you want **Bizmitra Sandbox Company** instead.
 
 | Step | Where | Action |
 |---|---|---|
 | 1 | **Companies → Linked** | Select company 87001 → **Stop syncing…** |
-| 2 | TallyPrime | Make sure Example Exports is open |
+| 2 | TallyPrime | Make sure Bizmitra Sandbox Company is open |
 | 3 | **Companies → Available** | **Refresh from Tally** |
-| 4 | **Companies → Available** | Example Exports → **Add** |
+| 4 | **Companies → Available** | Bizmitra Sandbox Company → **Add** |
 | 5 | Picker | Choose the matching Bizmitra company → **Link company** |
 
-No new download, no new code, no call to your provider — unless Example Exports is missing from one of the two lists, which is covered below.
+No new download, no new code, no call to your provider — unless Bizmitra Sandbox Company is missing from one of the two lists, which is covered below.
 
 ### What "Stop syncing" does
 

@@ -73,7 +73,7 @@ The single highest-value thing you can build on top of health is a plain-languag
 | Ready | "Connected to Tally" |
 | Connector offline | "The Tally computer appears to be offline. Check that it is switched on." |
 | Tally unavailable | "TallyPrime is not running. Open it to resume syncing." |
-| Company not open | "Open the *Acme Ltd* company in TallyPrime." |
+| Company not open | "Open the *Bizmitra Demo Company* company in TallyPrime." |
 | Not paired | "Finish setup to connect your accounting data." |
 
 Every one of these is a message the customer can act on without contacting anybody. Compare with "Sync failed", which generates a support ticket.

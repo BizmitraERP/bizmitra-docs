@@ -45,7 +45,7 @@ Content-Type: application/json
     "voucher_number": "INV-DEMO-002",
     "date": "2026-06-01",
     "reference": "PO-DEMO-001",
-    "party_ledger": "Example Customer",
+    "party_ledger": "Bizmitra Demo Customer",
     "gst": {
       "registration_type": "Regular",
       "place_of_supply": "Gujarat",
@@ -72,7 +72,7 @@ Content-Type: application/json
       }
     ],
     "ledger_entries": [
-      { "ledger_name": "Example Customer", "amount": -1416, "is_party": true },
+      { "ledger_name": "Bizmitra Demo Customer", "amount": -1416, "is_party": true },
       { "ledger_name": "CGST", "amount": 108, "is_tax": true },
       { "ledger_name": "SGST", "amount": 108, "is_tax": true }
     ]
@@ -88,7 +88,7 @@ Content-Type: application/json
 
 **`gst`** — the statutory context. `place_of_supply` against the company's own state decides whether tax splits into CGST + SGST or becomes a single IGST line. Same goods, same value, different ledgers.
 
-**Every name must exist.** `Example Customer`, `Example Item`, `Nos`, `Main Location`, `Sales`, `CGST`, `SGST` must all exist in the target company, matching exactly. This is the most common cause of a first write failing. See [Masters](/developer/tally/masters).
+**Every name must exist.** `Bizmitra Demo Customer`, `Example Item`, `Nos`, `Main Location`, `Sales`, `CGST`, `SGST` must all exist in the target company, matching exactly. This is the most common cause of a first write failing. See [Masters](/developer/tally/masters).
 
 ### The voucher reference
 
@@ -128,7 +128,7 @@ Three optional blocks — `buyer`, `consignee` and `dispatch` — carry who is b
 ```json
 {
   "invoice": {
-    "party_ledger": "Example Customer",
+    "party_ledger": "Bizmitra Demo Customer",
     "gst": {
       "registration_type": "Regular",
       "place_of_supply": "Rajasthan",
@@ -136,8 +136,8 @@ Three optional blocks — `buyer`, `consignee` and `dispatch` — carry who is b
       "party_gstin": "24AAAAA0000A1Z5"
     },
     "buyer": {
-      "name": "Example Customer",
-      "mailing_name": "Example Customer Pvt Ltd",
+      "name": "Bizmitra Demo Customer",
+      "mailing_name": "Bizmitra Demo Customer Pvt Ltd",
       "address": ["1st Road", "2nd Road"],
       "pincode": "444444",
       "country": "India"
@@ -208,7 +208,7 @@ A consultancy fee, room revenue, an expense bill booked straight to a ledger —
     "voucher_type": "Sales",
     "voucher_number": "INV-SRV-001",
     "date": "2026-06-01",
-    "party_ledger": "Example Customer",
+    "party_ledger": "Bizmitra Demo Customer",
     "gst": {
       "registration_type": "Regular",
       "place_of_supply": "Gujarat",
@@ -216,7 +216,7 @@ A consultancy fee, room revenue, an expense bill booked straight to a ledger —
       "party_gstin": "24AAAAA0000A1Z5"
     },
     "ledger_entries": [
-      { "ledger_name": "Example Customer",   "amount": -29500, "is_party": true },
+      { "ledger_name": "Bizmitra Demo Customer",   "amount": -29500, "is_party": true },
       { "ledger_name": "Consultancy Income", "amount":  25000 },
       { "ledger_name": "CGST",               "amount":   2250, "is_tax": true },
       { "ledger_name": "SGST",               "amount":   2250, "is_tax": true }

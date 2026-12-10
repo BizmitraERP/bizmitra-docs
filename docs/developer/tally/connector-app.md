@@ -55,7 +55,7 @@ Once paired, a Connector is manageable through the API — list, inspect, review
 
 Two habits worth adopting from the first customer:
 
-**Rename every connector during onboarding.** `DESKTOP-4F9J2K1` is useless in a support ticket. `Acme Ltd — Accounts PC` answers the question immediately.
+**Rename every connector during onboarding.** `DESKTOP-4F9J2K1` is useless in a support ticket. `Bizmitra Demo Company — Accounts PC` answers the question immediately.
 
 **Expose job history to your support team.** `GET /api/v1/connectors/{machine}/jobs` usually contains the answer to "it stopped working" before anyone has to contact the customer.
 

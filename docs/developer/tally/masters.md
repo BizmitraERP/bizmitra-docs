@@ -8,7 +8,7 @@ A voucher payload references masters by name:
 
 ```json
 {
-  "party_ledger": "Example Customer",
+  "party_ledger": "Bizmitra Demo Customer",
   "inventory_entries": [
     { "stock_item": "Example Item", "unit": "Nos", "godown": "Main Location" }
   ],
@@ -174,7 +174,7 @@ A ledger also carries the address block Tally holds for that party:
 
 ```json
 {
-  "name": "Example Party Ltd",
+  "name": "Bizmitra Demo Customer",
   "fields": {
     "mailing_name": "Example Party Limited",
     "address": ["201, Second Floor", "Example Complex", "Ahmedabad"],
@@ -207,7 +207,7 @@ From Connector v0.0.55 a ledger also carries:
 
 ```json
 {
-  "name": "Example Party Ltd",
+  "name": "Bizmitra Demo Customer",
   "fields": {
     "mobile": "9800000000",
     "email": "accounts@example.com",
@@ -331,7 +331,7 @@ Pulled masters refresh on the Connector's normal sync cycle, not on demand. A ma
 
 ## Naming
 
-Master names are the customer's data. Bizmitra does not normalize, trim, or case-fold them, and should not — quietly matching `example customer` to `Example Customer` would eventually post a transaction into the wrong ledger.
+Master names are the customer's data. Bizmitra does not normalize, trim, or case-fold them, and should not — quietly matching `example customer` to `Bizmitra Demo Customer` would eventually post a transaction into the wrong ledger.
 
 Practical consequences:
 
@@ -341,18 +341,18 @@ Practical consequences:
 
 ### Aliases
 
-A Tally master can answer to more than one name. The customer sets an alias so they can type `EC` instead of `Example Customer` during voucher entry, and it is genuinely how many of them work day to day — which means the name your user gives you is quite often an alias, not the master name.
+A Tally master can answer to more than one name. The customer sets an alias so they can type `EC` instead of `Bizmitra Demo Customer` during voucher entry, and it is genuinely how many of them work day to day — which means the name your user gives you is quite often an alias, not the master name.
 
 `aliases` comes back on every pulled master:
 
 ```json
 {
   "master_type": "ledger",
-  "master_name": "Example Customer",
+  "master_name": "Bizmitra Demo Customer",
   "payload": {
     "kind": "master",
     "master_type": "ledger",
-    "name": "Example Customer",
+    "name": "Bizmitra Demo Customer",
     "fields": {
       "aliases": ["EC", "EXC"],
       "parent": "Sundry Debtors",
@@ -363,7 +363,7 @@ A Tally master can answer to more than one name. The customer sets an alias so t
 }
 ```
 
-**It is a list, and a master can hold several.** The ledger above answers to `Example Customer`, `EC` and `EXC`, and all three work in Tally's voucher entry. Code that reads `aliases[0]` and stops will match one customer's shorthand and miss another's.
+**It is a list, and a master can hold several.** The ledger above answers to `Bizmitra Demo Customer`, `EC` and `EXC`, and all three work in Tally's voucher entry. Code that reads `aliases[0]` and stops will match one customer's shorthand and miss another's.
 
 **Every master type carries it**, and it is `[]` — never `null` and never absent — when the master has no alias. Tally's own built-in groups ship with aliases already set (`Indirect Expenses` also answers to `Expenses (Indirect)`), so you will see populated lists in a company nobody has customized.
 

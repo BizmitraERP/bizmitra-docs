@@ -123,7 +123,7 @@ stateDiagram-v2
 PATCH /api/v1/connectors/{machine}
 ```
 
-Default machine names are not useful at scale. `DESKTOP-4F9J2K1` tells you nothing when a support ticket arrives; `Acme Ltd — Accounts PC` tells you everything. Rename connectors as part of onboarding.
+Default machine names are not useful at scale. `DESKTOP-4F9J2K1` tells you nothing when a support ticket arrives; `Bizmitra Demo Company — Accounts PC` tells you everything. Rename connectors as part of onboarding.
 
 ## Pairing codes
 

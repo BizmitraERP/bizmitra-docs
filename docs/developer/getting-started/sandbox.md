@@ -11,7 +11,7 @@ There is no simulated Tally. Bizmitra talks to a real TallyPrime instance throug
 
 ## Why masters matter more than you expect
 
-Bizmitra resolves the names in your payload against the masters that actually exist in the target company. A payload naming `"Example Customer"` requires a ledger called exactly that.
+Bizmitra resolves the names in your payload against the masters that actually exist in the target company. A payload naming `"Bizmitra Demo Customer"` requires a ledger called exactly that.
 
 This is the single most common cause of a first integration failing. The request is well-formed, the API accepts it, and the job fails at the Tally boundary because a ledger name has a trailing space or the stock item was never created.
 
@@ -39,7 +39,7 @@ Use a **separate API key** for development. Not a separate account — a separat
 
 Use obviously fictional values. Real GSTINs, real party names, and real invoice numbers have a way of ending up in a screenshot, a support ticket, or a committed Postman example.
 
-The examples in these docs use placeholders like `INV-DEMO-001`, `Example Customer`, and `24AAAAA0000A1Z5` for exactly this reason.
+The examples in these docs use placeholders like `INV-DEMO-001`, `Bizmitra Demo Customer`, and `24AAAAA0000A1Z5` for exactly this reason.
 
 ## What to verify before you trust the setup
 

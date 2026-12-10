@@ -9,8 +9,8 @@ Five minutes here saves a lot of support calls.
 ```mermaid
 flowchart TD
     A["<b>Application</b><br/>the product you signed up with"] --> CU["<b>Customer</b><br/>your business"]
-    CU --> CO1["<b>Bizmitra company</b><br/>Example Traders"]
-    CU --> CO2["<b>Bizmitra company</b><br/>Example Exports"]
+    CU --> CO1["<b>Bizmitra company</b><br/>Bizmitra Demo Company"]
+    CU --> CO2["<b>Bizmitra company</b><br/>Bizmitra Sandbox Company"]
     CU -.->|"pairing code"| M["<b>Connector</b><br/>one Windows machine"]
     CO1 -.->|"linked"| M
     CO2 -.->|"linked"| M
