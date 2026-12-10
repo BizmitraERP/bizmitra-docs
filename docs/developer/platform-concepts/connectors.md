@@ -127,17 +127,7 @@ Default machine names are not useful at scale. `DESKTOP-4F9J2K1` tells you nothi
 
 ## Pairing codes
 
-Pairing is code-based rather than credential-based, so a customer never handles your API secret:
-
-```http
-POST /api/v1/connectors/pairing-code               # generate
-GET  /api/v1/connectors/pairing-codes              # list outstanding
-POST /api/v1/connectors/pairing-codes/{id}/revoke  # revoke
-```
-
-Codes are short-lived and single-purpose. Revoke any that were issued and not used — an unredeemed code sitting in an old email is a loose end.
-
-Walkthrough in [Pairing a company](/developer/tally/pairing).
+Pairing is code-based, so a customer never handles your API secret. Codes are short-lived and single-purpose; generate, list and revoke them as described in [Pairing a company](/developer/tally/pairing).
 
 ## Branded builds
 

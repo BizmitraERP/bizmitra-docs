@@ -3,51 +3,48 @@ layout: home
 
 hero:
   name: Bizmitra Documentation
-  tagline: Everything you need to build, integrate, configure, and use Bizmitra — from developer APIs and the Tally Connector to ERP and ready-made integrations.
+  tagline: How to use Bizmitra ERP, run the Bizmitra Connector beside TallyPrime, and build on the Bizmitra developer platform.
   actions:
     - theme: brand
-      text: Developer Platform
-      link: /developer/
+      text: Start here
+      link: /overview/
     - theme: alt
-      text: Tally Connector
-      link: /tally-connector/
+      text: Products
+      link: /overview/products
 
 features:
-  - title: Developer Platform
-    details: Build applications and integrations using Bizmitra APIs and infrastructure.
+  - title: Bizmitra ERP
+    details: Billing, inventory, accounting and GST in the cloud. Guides for the people who use it every day.
+    link: /erp/
+    linkText: ERP guides
+  - title: Tally Connector
+    details: For the business that runs TallyPrime. Install the Connector app, pair it, choose what syncs, and fix problems.
+    link: /tally-connector/
+    linkText: Connector guides
+  - title: Developers
+    details: Connect your software to your customers' TallyPrime through the Bizmitra API, webhooks and Developer Portal.
     link: /developer/
     linkText: Start building
-  - title: Tally Connector
-    details: Install, configure, manage, and troubleshoot connectivity with TallyPrime.
-    link: /tally-connector/
-    linkText: Learn more
   - title: Integrations
-    details: Configure ready-made integrations between Bizmitra and third-party applications.
+    details: Ready-made connections that Bizmitra builds and maintains, such as Shopify.
     link: /integrations/
     linkText: Browse integrations
-  - title: Bizmitra ERP
-    details: Learn how to configure and use Bizmitra ERP.
-    link: /erp/
-    linkText: Open ERP docs
 ---
 
-## Which section do I need?
-
-Bizmitra is documented in four sections, split by what you are trying to do rather than by product internals.
+## Which part do I need?
 
 | I want to&nbsp;… | Go to |
 |---|---|
-| Connect my SaaS, ERP, mobile app, or AI product to a customer's accounting data | [Developer Platform](/developer/) |
-| Install, pair, or troubleshoot the Windows Connector on a customer machine | [Tally Connector](/tally-connector/) |
-| Switch on a ready-made connection such as Shopify, with no code | [Integrations](/integrations/) |
-| Use the Bizmitra ERP application | [ERP](/erp/) |
+| Understand what Bizmitra offers and how the products relate | [Overview](/overview/) |
+| Use Bizmitra ERP | [ERP](/erp/) |
+| Install, pair or fix the Bizmitra Connector app on the computer where TallyPrime runs | [Tally Connector](/tally-connector/) |
+| Connect my SaaS, ERP, mobile app or AI product to a customer's TallyPrime | [Developers](/developer/) |
+| Switch on a ready-made connection, such as Shopify, with no code | [Integrations](/integrations/) |
 
-### Two layers, two audiences
+Bizmitra CX, Bizmitra Notify, CRM, HRM & Payroll and the other products are listed, with links, on [Products](/overview/products).
 
-The distinction between **Integrations** and the **Developer Platform** matters, because they are different products rather than one product described twice.
+### Developers and Integrations are different things
 
 **Integrations** are finished. Bizmitra builds and maintains the connection to a specific third-party service, and a business owner switches it on. The audience is the person running the business.
 
-**The Developer Platform** is a foundation. You build the connection, and Bizmitra supplies the parts that are genuinely hard — normalized accounting semantics, statutory handling, and a safe path into software that was never designed to be reached over the internet. The audience is an engineer, usually at a SaaS company, integrating on behalf of many customers at once.
-
-If you are integrating two systems that both belong to somebody else, or migrating a customer between them, you want the Developer Platform.
+**The developer platform** is a foundation. You build the connection, and Bizmitra supplies the parts that are genuinely hard — normalized accounting semantics, statutory handling, and a safe path into software that was never designed to be reached over the internet. The audience is an engineer, usually at a SaaS company, integrating on behalf of many customers at once. Today the platform's data source is TallyPrime, through the Bizmitra Connector app.

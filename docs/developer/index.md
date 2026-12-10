@@ -2,6 +2,18 @@
 
 Bizmitra gives your application a single, normalized way to read and write a customer's business data — starting with TallyPrime — without asking that customer to expose their accounting software to the internet.
 
+## What the platform covers today
+
+| | |
+|---|---|
+| **Data source** | TallyPrime, reached through the Bizmitra Connector app on your customer's computer. This is the only data source today |
+| **What you use** | The [Developer Portal](https://bizmitra.io/developer-portal/register) (applications, API keys, customers, sandbox and production), the REST API under `/api/v1`, and webhooks |
+| **Not covered** | The API does not read or write records in Bizmitra ERP, CRM, HRM & Payroll or Bizmitra CX. Those products are used through their own apps |
+
+The Tally-specific pages sit under **Data sources: TallyPrime** in the sidebar. Everything else (concepts, authentication, webhooks, going live) applies to the platform as a whole.
+
+Not a developer? If you run the Connector app beside TallyPrime, see [Tally Connector](/tally-connector/). For ready-made connections, see [Integrations](/integrations/).
+
 ::: info Public preview
 The platform is in public preview. Endpoints under `/api/v1` are stable in shape, but some response fields are still being finalized. Pages that describe a provisional contract say so explicitly.
 :::

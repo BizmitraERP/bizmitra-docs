@@ -1,21 +1,17 @@
 <!-- scaffold:index -->
 # Users & Security
 
-Access in Bizmitra is a role plus a scope: the role decides what someone can do, the scope decides which company and branch they can do it in.
-
-::: info These guides are being written
-Pages below that are not published yet open a short placeholder. [Contact Bizmitra](https://bizmitra.io/contact) if you need one of them now — asking also tells us what to write next.
-:::
+Access in Bizmitra is a role plus a scope: the role decides what someone can do, the scope decides which company they can do it in.
 
 ## Pages
 
 | Page | What it answers |
 |---|---|
-| [Invite users](/erp/users/invite) | Inviting a colleague and getting them signed in. |
-| [Roles](/erp/users/roles) | What each role can do out of the box. |
-| [Permissions](/erp/users/permissions) | Tightening or loosening what a role may do. |
-| [Branch access](/erp/users/branch-access) | Limiting a user to one branch or location. |
 | [Audit history](/erp/users/audit-history) | Who changed what, and when. |
+
+::: info More guides are being written
+Guides for inviting users, roles and permissions are being written. [Contact Bizmitra](https://bizmitra.io/contact) if you need one of them now — asking also tells us what to write next.
+:::
 
 ## Looking for something else?
 

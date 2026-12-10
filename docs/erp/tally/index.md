@@ -7,21 +7,17 @@ The Bizmitra side of a Tally connection: what you switch on, what moves, and how
 
 **Live Tally reports** <Badge type="warning" text="Private beta" /> use the Windows Connector, covered in [Tally Connector](/tally-connector/).
 
-::: info These guides are being written
-Pages marked **Coming soon** open a short placeholder. [Contact Bizmitra](https://bizmitra.io/contact) if you need one of them now — asking also tells us what to write next.
-:::
-
 ## Pages
 
 | Page | What it answers |
 |---|---|
 | [Why use Bizmitra ERP with Tally](/erp/tally/why-bizmitra) | The benefits and purpose of using Bizmitra ERP with Tally. |
 | [How Tally connects with Bizmitra ERP](/erp/tally/connect) | How Tally connects and syncs data with Bizmitra ERP. |
-| [How to sync a Tally company to Bizmitra](/erp/tally/company-sync) <Badge type="info" text="Coming soon" /> | How to sync a company from Tally. |
-| [Sync masters](/erp/tally/sync-masters) <Badge type="info" text="Coming soon" /> | Ledgers, items, and groups moving between the two. |
-| [Sync transactions](/erp/tally/sync-transactions) <Badge type="info" text="Coming soon" /> | Which vouchers sync, in which direction, and when. |
-| [Understanding sync status](/erp/tally/sync-status) <Badge type="info" text="Coming soon" /> | Reading queued, synced, and failed. |
 | [Troubleshooting](/tally-connector/troubleshooting) <Badge type="info" text="Tally Connector" /> | Tally freezing, nothing syncing, wrong data. |
+
+::: info More guides are being written
+Step-by-step guides for syncing masters and transactions, and for reading sync status, are being written. [Contact Bizmitra](https://bizmitra.io/contact) if you need help with one of them now — asking also tells us what to write next.
+:::
 
 ## Looking for something else?
 

@@ -14,7 +14,9 @@ The Connector keeps a log on the computer it runs on. Some problems — a sync t
 | **Shared only if you tick it** | The Connector log, for the period you choose |
 | **Never shared** | Passwords, tokens and keys. And nothing at all until you press send |
 
-You see the assembled request before it goes. If you would rather send it through your own email, you can copy it out instead.
+You see the assembled request before it goes. If you would rather send it through your own email, you can copy it out instead. The log is attached only if you tick **Attach the Connector log**, and you choose the period: the last 2 hours, 24 hours or 3 days. **Send to support** (installed Connector only) returns a reference to quote; **Copy report** copies everything so you can paste it into a message instead.
+
+See it on screen: [Help › Contact support](/developer/connector-guide/connector-app#help).
 
 ::: tip Attach the log if you were asked to, or if the problem is intermittent
 For "it failed once yesterday afternoon", the log is usually the only record of what happened. For "it has never worked", the checks alone are normally enough.
@@ -30,7 +32,7 @@ Three options:
 |---|---|
 | **Preview what's sent** | Opens the exact content, so you can read it before deciding. The card also tells you how many log lines fall in the period |
 | **Send log** | Uploads it to support |
-| **Decline** | Tells support you would rather not. The request closes |
+| **Decline** | Tells support you would rather not, and sends nothing. The request closes |
 
 Declining is a legitimate answer and it is recorded as your answer, not as a failure. If a period contains no log lines at all, sending simply tells support that.
 

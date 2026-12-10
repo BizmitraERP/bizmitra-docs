@@ -150,7 +150,7 @@ Nothing is required of your integration to support this. The implication worth d
 An unnamed profile is one somebody switches into by mistake. The Connector lets them rename each one, and it is worth saying so during onboarding.
 :::
 
-The customer-facing side of this is [Several customers on one computer](/tally-connector/customer-profiles).
+The customer-facing side of this is [Several customers on one computer](/tally-connector/companies#several-customers-on-one-computer).
 
 ## Re-pairing
 

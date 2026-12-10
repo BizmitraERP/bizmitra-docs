@@ -15,7 +15,8 @@ The API-level detail is in the [Developer Platform](/developer/) section — [Th
 | [How it all fits together](/tally-connector/how-it-works) | The app, the pairing code, and the two kinds of "company" |
 | [Install and pair](/tally-connector/install-and-pair) | Getting it running the first time |
 | [Adding and changing companies](/tally-connector/companies) | Add a company, swap one for another, stop syncing one |
-| [Several customers on one computer](/tally-connector/customer-profiles) | Running more than one client's books from one install |
+| [Several customers on one computer](/tally-connector/companies#several-customers-on-one-computer) | Running more than one client's books from one install |
+| [The app, screen by screen](/tally-connector/app-screens) | Home, Companies, Sync, Health, Help and Settings, button by button |
 | [Sync settings](/tally-connector/sync-settings) | Business hours, Paused, and how hard the Connector works Tally |
 | [Health checks](/tally-connector/health) | What the Connector says about its own state |
 | [Troubleshooting](/tally-connector/troubleshooting) | Tally freezing, nothing syncing, wrong data |

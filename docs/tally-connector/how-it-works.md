@@ -97,7 +97,7 @@ The first is yours to fix. The second is a one-line request to your provider.
 
 ## When one computer serves several businesses
 
-Everything above describes one customer — one business, with as many companies as it has books. A computer can also hold **more than one customer's pairing** and switch between them, which is how an accountant's office runs several unrelated clients from a single install. The arrangement and its limits are in [Several customers on one computer](/tally-connector/customer-profiles).
+Everything above describes one customer — one business, with as many companies as it has books. A computer can also hold **more than one customer's pairing** and switch between them, which is how an accountant's office runs several unrelated clients from a single install. The arrangement and its limits are in [Several customers on one computer](/tally-connector/companies#several-customers-on-one-computer).
 
 ## Next
 

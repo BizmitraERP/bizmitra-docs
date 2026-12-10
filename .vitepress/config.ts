@@ -18,6 +18,30 @@ const guideGroups = (prefix: string) => guideSidebars
 // Removing the flag from a page's frontmatter is all it takes to publish it.
 const stubRoutes = new Set<string>()
 
+// Placeholder pages are also kept OUT OF THE SIDEBAR (docs IA decision D4,
+// 10 Dec 2026): a reader should never browse into "coming soon". The page files
+// stay, so their URLs keep working; once a page is written and its `stub: true`
+// line removed, it shows up in the sidebar again with no config change.
+// A group left with no published page disappears with it.
+type SidebarItem = { text: string; link?: string; items?: SidebarItem[]; collapsed?: boolean }
+const docsDir = fileURLToPath(new URL('../docs/', import.meta.url))
+const isStubPage = (link: string): boolean => {
+  if (!link.startsWith('/')) return false
+  const route = link.replace(/[#?].*$/, '').replace(/^\//, '')
+  const file = docsDir + (route === '' || route.endsWith('/') ? route + 'index' : route) + '.md'
+  if (!existsSync(file)) return false
+  const front = readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)
+  return !!front && /^stub:\s*true\s*$/m.test(front[1])
+}
+const withoutStubs = (items: SidebarItem[]): SidebarItem[] => items.flatMap((item) => {
+  if (item.link && isStubPage(item.link)) return []
+  if (!item.items) return [item]
+  const kept = withoutStubs(item.items)
+  return kept.length || item.link ? [{ ...item, items: kept }] : []
+})
+const publishedSidebar = (sidebar: Record<string, SidebarItem[]>) =>
+  Object.fromEntries(Object.entries(sidebar).map(([base, groups]) => [base, withoutStubs(groups)]))
+
 export default withMermaid(defineConfig({
   title: 'Bizmitra Docs',
   titleTemplate: ':title | Bizmitra Docs',
@@ -60,10 +84,12 @@ export default withMermaid(defineConfig({
     siteTitle: 'Bizmitra Docs',
 
     nav: [
-      { text: 'Developer', link: '/developer/', activeMatch: '/developer/' },
-      { text: 'Tally Connector', link: '/tally-connector/', activeMatch: '/tally-connector/' },
-      { text: 'Integrations', link: '/integrations/', activeMatch: '/integrations/' },
+      // Docs IA decision D2 (10 Dec 2026): products first, then audiences.
+      { text: 'Overview', link: '/overview/', activeMatch: '/overview/' },
       { text: 'ERP', link: '/erp/', activeMatch: '/erp/' },
+      { text: 'Tally Connector', link: '/tally-connector/', activeMatch: '/tally-connector/' },
+      { text: 'Developers', link: '/developer/', activeMatch: '/developer/' },
+      { text: 'Integrations', link: '/integrations/', activeMatch: '/integrations/' },
       {
         text: 'Bizmitra',
         items: [
@@ -74,7 +100,19 @@ export default withMermaid(defineConfig({
       },
     ],
 
-    sidebar: {
+    sidebar: publishedSidebar({
+      '/overview/': [
+        {
+          text: 'Overview',
+          collapsed: false,
+          items: [
+            { text: 'What is Bizmitra?', link: '/overview/' },
+            { text: 'Products', link: '/overview/products' },
+            { text: 'How the products fit together', link: '/overview/how-it-fits' },
+          ],
+        },
+      ],
+
       '/developer/': [
         {
           text: 'Developer Platform',
@@ -92,7 +130,7 @@ export default withMermaid(defineConfig({
         },
         ...guideGroups('/developer/'),
         {
-          text: 'Platform Concepts',
+          text: 'Concepts',
           collapsed: false,
           items: [
             { text: 'Overview', link: '/developer/platform-concepts/' },
@@ -101,18 +139,6 @@ export default withMermaid(defineConfig({
             { text: 'Connectors', link: '/developer/platform-concepts/connectors' },
             { text: 'Jobs and transactions', link: '/developer/platform-concepts/jobs-and-transactions' },
             { text: 'Data model', link: '/developer/platform-concepts/data-model' },
-          ],
-        },
-        {
-          text: 'Tally',
-          collapsed: false,
-          items: [
-            { text: 'Overview', link: '/developer/tally/' },
-            { text: 'The Connector App', link: '/developer/tally/connector-app' },
-            { text: 'Pairing a company', link: '/developer/tally/pairing' },
-            { text: 'Company health', link: '/developer/tally/company-health' },
-            { text: 'Voucher kinds and types', link: '/developer/tally/voucher-kinds' },
-            { text: 'Masters', link: '/developer/tally/masters' },
           ],
         },
         {
@@ -138,7 +164,19 @@ export default withMermaid(defineConfig({
           ],
         },
         {
-          text: 'Production',
+          text: 'Data sources: TallyPrime',
+          collapsed: false,
+          items: [
+            { text: 'Overview', link: '/developer/tally/' },
+            { text: 'The Connector App', link: '/developer/tally/connector-app' },
+            { text: 'Pairing a company', link: '/developer/tally/pairing' },
+            { text: 'Company health', link: '/developer/tally/company-health' },
+            { text: 'Voucher kinds and types', link: '/developer/tally/voucher-kinds' },
+            { text: 'Masters', link: '/developer/tally/masters' },
+          ],
+        },
+        {
+          text: 'Going live',
           collapsed: false,
           items: [
             { text: 'Overview', link: '/developer/production/' },
@@ -147,7 +185,7 @@ export default withMermaid(defineConfig({
           ],
         },
         {
-          text: 'Examples',
+          text: 'Examples (TallyPrime)',
           collapsed: false,
           items: [
             { text: 'Overview', link: '/developer/examples/' },
@@ -161,8 +199,8 @@ export default withMermaid(defineConfig({
 
         // ---------------------------------------------------------------
         // Deferred sections. Uncomment a block when its pages are written.
-        // Keep the order: Connectors and Integrations sit after Tally,
-        // Migrations sits before Webhooks.
+        // Keep the order: Connectors and Integrations sit after
+        // "Data sources: TallyPrime", Migrations sits before Webhooks.
         // ---------------------------------------------------------------
         //
         // {
@@ -197,7 +235,7 @@ export default withMermaid(defineConfig({
             { text: 'How it all fits together', link: '/tally-connector/how-it-works' },
             { text: 'Install and pair', link: '/tally-connector/install-and-pair' },
             { text: 'Adding and changing companies', link: '/tally-connector/companies' },
-            { text: 'Several customers on one computer', link: '/tally-connector/customer-profiles' },
+            { text: 'The app, screen by screen', link: '/tally-connector/app-screens' },
             { text: 'Sync settings', link: '/tally-connector/sync-settings' },
             { text: 'Health checks', link: '/tally-connector/health' },
             { text: 'Troubleshooting', link: '/tally-connector/troubleshooting' },
@@ -385,7 +423,7 @@ export default withMermaid(defineConfig({
           ],
         },
       ],
-    },
+    }),
 
     outline: { level: [2, 3] },
 

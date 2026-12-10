@@ -1,3 +1,7 @@
+---
+stub: true
+search: false
+---
 <!-- scaffold:index -->
 # Banking
 

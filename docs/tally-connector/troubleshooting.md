@@ -12,7 +12,136 @@ Start with **Home**. It shows one status and, when something needs you, the next
 | Data going to the wrong place | Wrong link | [Wrong company](#data-in-the-wrong-company) |
 | Company missing from a list | Depends which list | [Adding and changing companies](/tally-connector/companies#when-a-company-does-not-appear) |
 | Vouchers showing as failed | Usually a missing master in Tally | [Failed vouchers](#vouchers-are-failing) |
-| A message you cannot interpret | — | [Health checks](/tally-connector/health) |
+| A message you cannot interpret | — | [Health checks](/tally-connector/health), or the tables below |
+| Home shows a state you don't recognise | — | [Home screen states](#home-screen-states) |
+| The Connector does not open | Already running in the tray, or it crashed last time | [The Connector does not open](#the-connector-does-not-open) |
+| The pairing code is refused | Expired, used or mistyped | [Pairing](#pairing) |
+| Tally shows Not running, Not responding or Unreachable | Tally closed, a dialog is open, or the port is shared | [Tally and company problems](#tally-and-company-problems) |
+| "Sync failed — …" messages | See the code | [Sync](#sync) |
+
+First, in the Connector: open **Health** and press **Check all again** (Ctrl+R). A failing check shows the evidence, the likely cause and what to do. **Help → Troubleshooting** has the same articles, with buttons that take you to the fix.
+
+## Home screen states
+
+The Home screen always shows one state and what to do next. They are listed in the order the Connector checks them.
+
+| Home says | Cause | What to do |
+|---|---|---|
+| **Pair this computer to start syncing** | Not paired | Enter a pairing code ([Install and pair](/tally-connector/install-and-pair#step-1-of-3-pair-this-computer)) |
+| **Pair this Connector again to keep syncing** | Paired with a different server address than the one in use now | Unpair (Settings › Advanced) and pair with a new code |
+| **The server no longer accepts this Connector** | The sign-in was refused, for example the computer was removed from the account | Get a new pairing code, **Pair again** |
+| **This computer is offline** | Windows reports no network | Reconnect. Nothing is lost, it catches up |
+| **The server can't be reached** | Network is fine but Bizmitra isn't answering | Nothing: it retries on its own. After an hour, contact support |
+| **Sync is paused** | Paused in the app or by support | **Resume** |
+| **Start Tally to continue** | Tally closed or HTTP server off | Open Tally, turn on the HTTP server |
+| **Tally is running but not answering on …** | A dialog or long task in Tally | Close the dialog, **Check again** |
+| **Link a company to start syncing** | No company linked | **Go to Companies** › Available in Tally › Add |
+| **Open {company} in Tally** | The linked company isn't open | Open it in Tally |
+| **Sync is waiting for the account owner's approval** | Data-processing consent not given | The account owner approves in their account. Sync starts on its own |
+| **Sync failed — …** | The last sync didn't finish | **Retry**; see [Sync](#sync) |
+| **Sync looks delayed — …** | No success for a while although everything is up | **Sync now**, then **View details** |
+| **No action required** | Everything works | Nothing |
+
+See it on screen: [Home states](/developer/connector-guide/troubleshooting#home-screen-states).
+
+## The Connector does not open
+
+| You see | Possible cause | Resolution | Verify |
+|---|---|---|---|
+| Nothing appears, or it opens and the old window comes to the front | The Connector is already running, perhaps in the system tray | Click the tray icon (or start it again: it brings the running window forward) | The window shows Home |
+| "The application had an unexpected problem" at start | It crashed last time | **Send report** (no business data or passwords), **Not now** or **Don't send** | Home loads |
+| Windows blocks or quarantines the program | *Unverified:* antivirus or Windows SmartScreen | Allow the program, or ask your IT team. Keep all files from the .zip together | It starts |
+
+Contact support if it still won't start: describe what you see and your Windows version.
+
+## Pairing
+
+The messages are listed in [Install and pair](/tally-connector/install-and-pair#step-1-of-3-pair-this-computer). The ones that need a fix from your provider:
+
+- "This pairing code is invalid or has expired…": ask the developer for a new code (a code works once and lasts 15 minutes).
+- "Add at least one company to this customer before generating a pairing code." (developer side): the customer has no companies. Add them in **Customers**.
+- "Could not generate a pairing code — the sync bridge is unavailable." (developer side): Bizmitra's sync service didn't answer. Try again.
+
+## Tally and company problems
+
+| You see | Cause | How to confirm | Resolution |
+|---|---|---|---|
+| Tally **Not running** | Tally closed, or its HTTP server is off | Health › Tally: "Nothing is answering on …" | Open Tally. F1 › Settings › Connectivity: acts as **Both**, ODBC **Yes**, port **9000**. Then **Check again** |
+| Tally **Not responding** | A dialog (Import › Exceptions, backup prompt) or long report holds Tally | Health card "Tally could not be reached", code `TALLY_UNREACHABLE` | Bring Tally to the front, close the dialog, wait. If it happens daily, move heavy reports after hours |
+| "Something other than Tally answers on …" | Another program uses the port | Code `TALLY_UNAVAILABLE` | Use a free port in both Tally and Settings › Tally connection (the same number) |
+| Tally **Unknown** | Not checked recently (sleep, busy PC) | Code `TALLY_STATUS_UNKNOWN` | **Check again**. Reopen the Connector if it stays |
+
+Messages on the Settings › Tally connection screen:
+
+| You see | Likely cause | Fix |
+|---|---|---|
+| "No answer from localhost:9000" | Tally closed or HTTP server off | Open Tally, turn on the HTTP server, **Check again** |
+| "Tally is running but not answering on …" | A dialog or long task in Tally | Close the dialog (Import › Exceptions, backup prompt), wait for reports, **Check again** |
+| "Something other than Tally answers on …" | Another program uses the port | Change Tally's port and the Connector's port to the same free number |
+| "A different company is open in Tally" | The open company isn't linked | Open the linked company, or link the open one |
+| "Tally's companies can't be read right now" | Tally busy or showing a dialog | Wait, then **Try again** |
+
+Company messages:
+
+| You see | Cause | Resolution |
+|---|---|---|
+| "No company is linked yet" (`COMPANY_NOT_LINKED`) | Nothing linked | Open it in Tally, then Companies › Available in Tally › **Add** |
+| "{company} isn't open in Tally" (`TALLY_COMPANY_NOT_OPEN`) | Closed in Tally | Open it (Select Company) and keep it open |
+| "A different company is open in Tally" (`WRONG_COMPANY_OPEN`) | Another company is open | Open the synced one too (several can be open), or link the open one |
+| The link dialog lists no companies | The company doesn't exist in the account yet | The developer creates it with `POST /api/v1/companies` for this customer |
+| Company shows **Not syncing: …** | It failed this cycle; the reason is shown | Follow the reason. It retries on its own |
+
+See it on screen: [Tally problems](/developer/connector-guide/troubleshooting#tally).
+
+## Network and server
+
+| You see | Cause | Resolution |
+|---|---|---|
+| Header "No internet connection", Health "This computer is offline" | Windows offline | Reconnect. The Connector catches up |
+| "The server's address can't be looked up" | DNS problem on the network | Check the network or ask IT |
+| "The secure connection to the server fails" | An antivirus or proxy inspecting connections, or a wrong date and time | Set the clock to automatic. Ask IT to allow the Connector |
+| "The connection to the server is blocked" | Firewall or proxy | Ask IT to allow the Connector out to the internet |
+| "The server can't be reached", HTTP 5xx | Bizmitra is having trouble | Wait: it retries automatically. Contact support after an hour |
+
+## Sign-in rejected
+
+"The server rejected this Connector's sign-in" (`AUTH_FAILED`) or "This Connector is paired with a different server".
+
+1. Get a new pairing code.
+2. Go to **Settings → Advanced → Unpair this computer…**.
+3. Pair again.
+
+Linked companies and synced data stay in the account.
+
+## Sync
+
+| You see | Code | Resolution |
+|---|---|---|
+| "Sync failed — Tally stopped answering" | `tally_unreachable` | Make Tally responsive, **Retry** |
+| "Sync failed — the server could not be reached" | `broker_unreachable` | Check the internet, **Retry** |
+| "Sync failed — the server no longer accepts this connector's sign-in" | `auth_rejected` | Pair again |
+| "Part of the sync failed" | `section_failed` | **Retry now**. The rest went through |
+| "Sync failed — it stopped on an unexpected error" | `cycle_exception` | **Retry**. If repeated, **Copy diagnostics** for support |
+| "Sync looks delayed" | `DATA_STALE` | **Sync now**. Keep Tally open |
+| "The sync worker isn't running" | `CONNECTOR_EXECUTION_ERROR` | Restart the Connector. Contact support if it stops again |
+| Invoices in **Needs attention** | Tally refused the import | Fix the cause shown (for example the voucher type or ledger doesn't exist), then **Retry selected** |
+
+**Missing data?**
+
+- Check that the voucher type or report is ticked in the application's sync products.
+- Check the **Sync window** (Settings › Sync schedule).
+- Check whether it is a heavy report that waits until after business hours.
+
+Reports tab messages:
+
+| Reports tab says | Resolution |
+|---|---|
+| Not enabled for this company | The developer ticks the report in the application's sync products. It starts within the hour |
+| Waiting — runs after {time} | Normal in Business hours mode. **Run now** on Home runs it at once |
+| Last pull failed — retried next cycle | Nothing. **Sync now** retries at once |
+| "{Report} is out of date" | Older than 48 hours (Business hours mode) or 6 hours (Around the clock). Keep Tally open after hours, **Sync now** |
+
+See it on screen: [Sync problems and Needs attention](/developer/connector-guide/troubleshooting#sync).
 
 ## Tally hangs or feels slow
 
@@ -149,6 +278,8 @@ If you are writing to support yourself instead, have these ready:
 Support may also ask for the Connector's log, or ask you to switch on detailed logging for a few hours. Both arrive as a card you approve or decline, and both are covered in [Sharing logs with support](/tally-connector/support-logs).
 
 ## Still stuck
+
+Contact support when a problem lasts more than an hour after the steps above, when the server stays unreachable, or when a sync keeps failing on an unexpected error. Production decisions, white label and a Connector download link come from your provider or Bizmitra, not from the Connector. From the Connector, use **Help → Contact support**: you see exactly what is shared, the log is attached only if you tick it, and you get a reference to quote.
 
 Contact whoever provided your Bizmitra connection. They can see your Connector's status and its full job history, which is more than the app shows you.
 
