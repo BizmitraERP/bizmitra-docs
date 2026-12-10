@@ -221,7 +221,7 @@ export default withMermaid(defineConfig({
             { text: 'How it all fits together', link: '/tally-connector/how-it-works' },
             { text: 'Install and pair', link: '/tally-connector/install-and-pair' },
             { text: 'Adding and changing companies', link: '/tally-connector/companies' },
-            { text: 'Several customers on one computer', link: '/tally-connector/customer-profiles' },
+            { text: 'The app, screen by screen', link: '/tally-connector/app-screens' },
             { text: 'Sync settings', link: '/tally-connector/sync-settings' },
             { text: 'Health checks', link: '/tally-connector/health' },
             { text: 'Troubleshooting', link: '/tally-connector/troubleshooting' },

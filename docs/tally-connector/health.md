@@ -10,7 +10,9 @@ Open it when **Home** says something needs attention, or when you are about to c
 |---|---|
 | **Checks** | Live tests of each part, worst first. Start here |
 | **Activity** | What has happened, filterable by **Sync**, **Tally**, **Company** and **Connection**. It survives restarts |
-| **Logs** | The Connector's own log, on this computer. Used when support asks for it |
+| **Logs** | The Connector's own log, on this computer, with tokens and passwords removed. Used when support asks for it. This tab appears only when **Settings → Advanced → Show advanced details** is on |
+
+**Activity** lists the last 30 days on this computer. **Check all again** (Ctrl+R) re-checks Tally, the server and the network now, and **Copy diagnostics** copies a safe summary with no passwords, tokens or voucher data. See it on screen: [the Health checks and Activity](/developer/connector-guide/connector-app#health).
 
 ## The eight checks
 
@@ -32,6 +34,23 @@ Anything failing is expanded at the top with what it means, what usually causes 
 ::: tip "Reports" is the check worth reading even when nothing is broken
 A report that is switched on but never running looks exactly like a report with nothing to say. This check distinguishes them, which is why it is listed separately from the sync queue.
 :::
+
+## Tally and company status
+
+Home and Health show Tally and the linked company with these words. Status words use the same colours everywhere, and each also has a symbol, so colour is never the only signal.
+
+| Shown as | Meaning | What to do |
+|---|---|---|
+| **Running** | Tally answers on its address | Nothing |
+| **Not running** | Nothing answers on Tally's address: Tally is closed, or its HTTP server is off | Open Tally and turn on the HTTP server |
+| **Not responding** | Tally is running but not answering: a dialog is open, or a report or backup is running | Bring Tally to the front and close the dialog, or wait |
+| **Unreachable** | Something other than Tally answers on the address, or the address is wrong | Check host and port; another program may use the port |
+| **Unknown** | Tally hasn't been checked for over a minute (the PC was asleep or busy) | Check again |
+| **Loaded** | A linked company is open in Tally | Nothing |
+| **Not open in Tally** | No linked company is open | Open it in Tally (several can be open) |
+| **None linked** | No company is linked yet | Companies › Available in Tally › Add |
+
+Home also shows five parts that must work: **Connector** (can sign in to Bizmitra), **Network** (this computer reaches the server), **Tally** (answers on its address, usually localhost:9000), **Company** (a linked company is open in Tally) and **Sync** (the last sync succeeded). Every Home message and its fix is in [Troubleshooting](/tally-connector/troubleshooting#home-screen-states). See it on screen: [Tally and company states](/developer/connector-guide/tally-connection#tally-and-company-status).
 
 ## Buttons a check can offer
 

@@ -74,7 +74,7 @@ These fields become editable once the mode is **Business hours**.
 | **Business hours** | `09:00` – `19:00` | 24-hour clock. A window that crosses midnight (e.g. `22:00`–`06:00`) is handled correctly |
 | **Business days** | Mon – Sat | Days the window applies to. A day left unticked is treated as entirely off-hours |
 | **Time zone** | Blank | Blank means the machine's own clock — right for a Connector sitting in your office. Set an IANA name such as `Asia/Kolkata` when the machine's clock is not in your business's timezone |
-| **Run full sync and heavy reports outside business hours** | On | Leave it on. Turning it off means heavy work only ever runs when someone triggers it |
+| **Run full sync and heavy reports outside business hours** | On | Leave it on. Turning it off means heavy work only ever runs when someone triggers it. Stock summary, cash flow, ledgers, financial statements and other large reports wait until after hours; GST still refreshes hourly |
 
 ::: tip Set the window wider than your working day
 If people occasionally work until 20:00, set the window to 20:00. Heavy work starting while one person is still in Tally is exactly what this mode exists to prevent.
@@ -94,9 +94,11 @@ A six-day office, 09:30 to 19:30, machine clock correct:
 
 Result: invoices and orders keep flowing all day, changed vouchers are picked up continuously, and masters refresh about hourly. The bulk pull and report snapshots run from 19:30 and all day Sunday.
 
+The schedule is also shown on **Home** (for example "Business hours mode (09:00–19:00)"). See it on screen: [the schedule settings](/developer/connector-guide/synchronization#when-sync-runs-the-schedule).
+
 ## Check interval
 
-**Settings → Sync schedule → Check interval**, in seconds. Default 90; permitted range 15 to 3600.
+**Settings → Sync schedule → Check interval**, in seconds: how often the Connector looks for new vouchers. Default 90; permitted range 15 to 3600. Under 30 seconds can slow Tally on a busy book.
 
 This is how often the light cycle runs. Shorter is not better — each cycle takes a turn at Tally's single request slot.
 
@@ -121,6 +123,64 @@ This is how often the light cycle runs. Shorter is not better — each cycle tak
 ::: warning "Entire book" scales with your history, not your needs
 On one production book this meant 21,000 vouchers from a closed prior year being re-read on every full pass, on top of the 19,000 anyone cared about. Choose the narrowest window that covers what you actually need.
 :::
+
+## What can sync, and who decides
+
+| Direction | What | Examples |
+|---|---|---|
+| **Pulled from Tally** | Read from the linked companies and delivered to Bizmitra, where your provider's software collects them through the API | Vouchers (sales, purchase, receipt, payment, contra, journal, notes, orders…), masters (ledgers, groups, stock items, units, godowns…), reports (stock, TDS, GST, bank reconciliation, cash flow, bills…) |
+| **Pushed into Tally** | Your provider's software sends them to the API; the Connector imports them into Tally and reports back | Invoices and vouchers created by their software; masters, when allowed |
+
+Two settings together decide what syncs:
+
+1. **The application's sync products** in the Developer Portal (Applications › your application › **Assigned products — sync permissions**). Only ticked products sync. A customer can be given fewer with customer-specific scopes. Changes reach the Connector within about a minute. The portal's labels look like **Push: Sales invoice**, **Pull: Purchase**, **Push: Masters**, **Report: Stock summary**, **Report: GST (GSTR-1 + GSTR-3B)**. On the Connector, a voucher type that isn't granted appears in **Sync** as "(Not granted)". If something you expect is missing, ask your provider to check these products.
+2. **The linked companies** on the Connector (**Companies**). Only linked, open companies are read.
+
+See it on screen: [Who decides what syncs](/developer/connector-guide/synchronization#who-decides-what-syncs).
+
+## Start, pause and resume
+
+| Action | Where | What happens |
+|---|---|---|
+| **Sync now** | Home, the Sync header, Ctrl+Shift+S | Runs a sync at once, even when paused or outside business hours |
+| **Pause** / **Resume** | The Sync header, Home, Settings › Sync mode | Automatic sync off and on. Pending work is kept |
+| **Pause syncing** / **Resume syncing** | Companies › a company | Just that company |
+| **Stop syncing…** | Companies › a company | The company stops syncing. Nothing synced is deleted |
+
+## Checking that it worked
+
+**Sync → Vouchers** shows each voucher's stage:
+
+- **From Tally:** Found in Tally → Pulled → **Collected** (your provider's software has read it) or **Failed**.
+- **To Tally:** Sent to Tally → **In Tally**, or **Failed** (with the reason and **Retry**).
+
+**Vouchers by type** counts each type as In Tally, Pulled, Still to pull, Collected and Failed, for the period you pick (Today, Yesterday, Last 7 days, This month, All scanned).
+
+**Sync → Reports** shows each report's status:
+
+| Status | Meaning |
+|---|---|
+| Available | The report has data |
+| Not enabled for this company | Ask your provider to tick it in the application's sync products |
+| Waiting | Runs after business hours |
+| Last pull failed | Retried next cycle |
+| Not pulled yet | It has not run yet |
+
+**Sync → History** keeps every sync cycle on this PC for 30 days, with Completed, Partial or Failed and the error code when something went wrong. Filter by **All / Successful / Failed / Partial**; select a cycle to see what went wrong, and **Copy details** for support. Your provider sees the same picture in the portal's **Monitor › Sync Operations** and on each company's live health.
+
+See it on screen: [Checking that it worked](/developer/connector-guide/synchronization#checking-that-it-worked).
+
+## When a sync fails
+
+| You see | Meaning | What to do |
+|---|---|---|
+| "Sync failed — Tally stopped answering" | Tally stopped responding mid-sync | Make sure Tally is responsive, then **Retry** |
+| "Sync failed — the server could not be reached" | No connection to Bizmitra | Check the internet, then **Retry** |
+| "Part of the sync failed" | One part failed; the rest went through | **Retry now** |
+| "Sync failed — it stopped on an unexpected error" | An error inside the Connector | **Retry**; if it repeats, **Copy diagnostics** for support |
+| Invoices in **Needs attention** | Tally refused an invoice (for example a missing voucher type or ledger) | Fix it in Tally, then **Retry selected** |
+
+A failed cycle is retried on the next cycle on its own. Codes and the full list are in [Troubleshooting](/tally-connector/troubleshooting#sync).
 
 ## If Tally still feels slow
 

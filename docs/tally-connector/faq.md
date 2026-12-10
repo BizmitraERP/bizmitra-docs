@@ -28,7 +28,11 @@ They all share one TallyPrime, though, so more linked companies means more work 
 
 ### Can one computer serve several unrelated businesses?
 
-Yes. Each business is a separate **customer profile** — its own pairing, its own linked companies, its own history — and you switch between them in **Settings → Advanced**. Only one profile is active at a time. See [Several customers on one computer](/tally-connector/customer-profiles).
+Yes. Each business is a separate **customer profile** — its own pairing, its own linked companies, its own history — and you switch between them in **Settings → Advanced**. Only one profile is active at a time. See [Several customers on one computer](/tally-connector/companies#several-customers-on-one-computer).
+
+### Which companies does the Connector read?
+
+Only the companies you **link** under **Companies**, and only while they are open in Tally. Other companies in the same Tally are never read.
 
 ### What is "Company Number"?
 
@@ -46,6 +50,10 @@ Which list is missing it tells you who fixes it.
 | The Bizmitra picker | Not created or not attached to your customer | Ask your provider |
 
 Full table in [Adding and changing companies](/tally-connector/companies#when-a-company-does-not-appear).
+
+### Can I pause syncing?
+
+Yes: **Pause** on Home or the Sync header, or **Settings → Sync schedule → Sync mode → Paused**. One company can be paused from **Companies**. Pending work is kept, and **Resume** carries on.
 
 ### What is the difference between pausing and stopping sync?
 
@@ -109,7 +117,7 @@ No. Pause and the schedule are separate settings, so unpausing restores your con
 
 ### What counts as "heavy" work?
 
-The first bulk pull of a book, and report snapshots such as stock, financial statements, ledgers and bank reconciliation.
+The first bulk pull of a book, and report snapshots such as stock, financial statements, cash flow, ledgers and bank reconciliation. GST still refreshes hourly, even in Business hours mode.
 
 "Light" work is the regular check for changed vouchers and the invoices and orders pushed into Tally by a user. Light work keeps running during business hours; heavy work is what defers.
 
@@ -153,7 +161,19 @@ No. The Connector makes outbound connections only. No port forwarding, no static
 
 ### Does Tally have to be open?
 
-Yes. The Connector reads from and writes to a running TallyPrime, with the relevant company open. If Tally closes, syncing pauses and resumes by itself when it comes back.
+Yes. The Connector reads from and writes to a running TallyPrime, with the relevant company open. Several companies can be open at once. If Tally closes, syncing pauses and resumes by itself when it comes back. Nothing is lost: the Connector catches up when Tally opens again.
+
+### What happens if the internet goes down?
+
+The Connector shows "This computer is offline", keeps working with Tally locally, and catches up when the connection returns.
+
+### Where do I get the pairing code?
+
+From your provider, the developer whose software you use. They generate it in the Developer Portal under **Customers**. It is 12 characters after `BM-`, works once, and expires 15 minutes after it is generated. A Bizmitra ERP owner gets the code from their ERP account.
+
+### I lost the pairing code or it expired. What now?
+
+Ask your provider for a new one. Old codes can't be reused.
 
 ### Can I install it on more than one machine?
 
@@ -161,7 +181,7 @@ Yes — each machine pairs with its own code. Link each company to one machine; 
 
 ### What if I change the machine?
 
-Install on the new one, pair it with a fresh code from your provider, and link the companies again. Ask your provider to remove the old machine. Your data and history are unaffected.
+Unpair the old computer (**Settings → Advanced → Unpair this computer…**), install on the new one, pair it with a fresh code from your provider, and link the companies again. Ask your provider to remove the old machine. Linked companies, your data and history stay in the account. *Unverified:* moving a live installation has not been tested.
 
 ### My pairing code was rejected
 
@@ -174,6 +194,8 @@ No — it is one universal program. Even a build carrying your provider's brandi
 ### Should I let it update automatically?
 
 Yes. Updates regularly include fixes that reduce the load the Connector puts on Tally, and an out-of-date build is the first thing support will ask about.
+
+Note that **Settings → Updates → Automatically download updates** is off by default. When an update is available the Connector tells you, and you choose when to install it. It never restarts on its own, and a device is never downgraded.
 
 ## Data and security
 
@@ -199,7 +221,11 @@ It makes the log on your computer record routine steps and the start of Tally's 
 
 ### Does it change anything in Tally on its own?
 
-It performs only the work it has been authorized and asked to do — writing vouchers your product sent, and reading what has been granted. It makes no unprompted changes to your books or your Tally configuration.
+It reads the companies you link. It performs only the work it has been authorized and asked to do — it writes into Tally only when the developer's application is allowed to push (for example **Push: Sales invoice**) and their software sends a record. It makes no unprompted changes to your books or your Tally configuration. Every write shows in **Sync → Vouchers** under **To Tally**. See [Sync settings](/tally-connector/sync-settings#what-can-sync-and-who-decides).
+
+### What is sent when I contact support from the Connector?
+
+**Help → Contact support** shows exactly what is shared before you send it. The log file is attached only if you tick it. **Copy diagnostics** gives a summary without passwords, tokens or voucher data. See [Sharing logs with support](/tally-connector/support-logs).
 
 ## Getting help
 

@@ -1039,6 +1039,14 @@
       },
       "blocks": [
         {
+          "type": "note",
+          "data": {
+            "tone": "info",
+            "title": "The owner pages are the main reference",
+            "markdown": "This page is a screenshot walkthrough. The step-by-step reference for the people who run the Connector is [The Connector app, screen by screen](/tally-connector/app-screens), with [Install and pair](/tally-connector/install-and-pair) and [Sync settings](/tally-connector/sync-settings)."
+          }
+        },
+        {
           "type": "heading",
           "data": {
             "text": "Finding your way around",
@@ -2468,6 +2476,14 @@
       },
       "blocks": [
         {
+          "type": "note",
+          "data": {
+            "tone": "info",
+            "title": "The owner pages are the main reference",
+            "markdown": "This page is a screenshot walkthrough. The authoritative steps are in [Install and pair](/tally-connector/install-and-pair) and [Adding and changing companies](/tally-connector/companies); status words are explained in [Health checks](/tally-connector/health#tally-and-company-status)."
+          }
+        },
+        {
           "type": "heading",
           "data": {
             "text": "How the Connector talks to Tally",
@@ -2780,6 +2796,14 @@
         "aside_shot": ""
       },
       "blocks": [
+        {
+          "type": "note",
+          "data": {
+            "tone": "info",
+            "title": "The owner pages are the main reference",
+            "markdown": "This page is a screenshot walkthrough. The authoritative reference is [Sync settings](/tally-connector/sync-settings): the schedule, who decides what syncs, how to check it worked and what to do when a sync fails."
+          }
+        },
         {
           "type": "heading",
           "data": {
@@ -3112,6 +3136,14 @@
         "aside_shot": ""
       },
       "blocks": [
+        {
+          "type": "note",
+          "data": {
+            "tone": "info",
+            "title": "The owner pages are the main reference",
+            "markdown": "The authoritative, message-by-message troubleshooting for the Connector is [Troubleshooting](/tally-connector/troubleshooting). This page keeps the screenshots of each state and the Developer Portal and API errors that only developers see."
+          }
+        },
         {
           "type": "note",
           "data": {
@@ -3746,6 +3778,14 @@
       },
       "blocks": [
         {
+          "type": "note",
+          "data": {
+            "tone": "info",
+            "title": "The owner FAQ lives with the Connector",
+            "markdown": "Questions from the people who run the Connector are answered in the [Connector FAQ](/tally-connector/faq). This page keeps the developer questions."
+          }
+        },
+        {
           "type": "heading",
           "data": {
             "text": "For business users",
@@ -3753,80 +3793,9 @@
           }
         },
         {
-          "type": "faq",
+          "type": "text",
           "data": {
-            "question": "Does Tally have to stay open?",
-            "answer": "Yes. The Connector reads Tally through Tally's HTTP server, so Tally must be running with the linked company open. Several companies can be open at once. If Tally is closed, nothing is lost: the Connector catches up when Tally opens again. See [Connecting Tally](/developer/connector-guide/tally-connection)."
-          }
-        },
-        {
-          "type": "faq",
-          "data": {
-            "question": "Does the Connector change my Tally data?",
-            "answer": "It reads the companies you link. It writes into Tally only when the developer's application is allowed to push (for example **Push: Sales invoice**) and their software sends a record. Every write shows in **Sync › Vouchers** under **To Tally**. See [Who decides what syncs](/developer/connector-guide/synchronization#who-decides-what-syncs)."
-          }
-        },
-        {
-          "type": "faq",
-          "data": {
-            "question": "Which companies does it read?",
-            "answer": "Only the companies you **link** under **Companies**, and only while they are open in Tally. Other companies in the same Tally are never read."
-          }
-        },
-        {
-          "type": "faq",
-          "data": {
-            "question": "Where do I get the pairing code?",
-            "answer": "From the developer whose software you use. They generate it in the Developer Portal under **Customers**. It is 12 characters after `BM-`, works once, and expires 15 minutes after it is generated."
-          }
-        },
-        {
-          "type": "faq",
-          "data": {
-            "question": "I lost the pairing code or it expired. What now?",
-            "answer": "Ask the developer for a new one. Old codes can't be reused."
-          }
-        },
-        {
-          "type": "faq",
-          "data": {
-            "question": "Can I pause syncing?",
-            "answer": "Yes: **Pause** on Home or the Sync header, or **Settings › Sync schedule › Sync mode › Paused**. One company can be paused from **Companies**. Pending work is kept, and **Resume** carries on."
-          }
-        },
-        {
-          "type": "faq",
-          "data": {
-            "question": "Will sync slow down Tally during the day?",
-            "answer": "In **Business hours** mode (the default), light syncs and GST run during the day and the full sync and heavy reports wait until after hours. A check interval under 30 seconds can slow Tally on a busy book. See [the schedule](/developer/connector-guide/synchronization#when-sync-runs-the-schedule)."
-          }
-        },
-        {
-          "type": "faq",
-          "data": {
-            "question": "What happens if the internet goes down?",
-            "answer": "The Connector shows \"This computer is offline\", keeps working with Tally locally, and catches up when the connection returns."
-          }
-        },
-        {
-          "type": "faq",
-          "data": {
-            "question": "What is sent when I contact support from the Connector?",
-            "answer": "**Help › Contact support** shows exactly what is shared before you send it. The log file is attached only if you tick it. **Copy diagnostics** gives a summary without passwords, tokens or voucher data."
-          }
-        },
-        {
-          "type": "faq",
-          "data": {
-            "question": "Does the Connector update itself?",
-            "answer": "**Settings › Updates** controls it. Automatic download is off by default; when an update is available the Connector tells you and you choose when to install it. A device is never downgraded."
-          }
-        },
-        {
-          "type": "faq",
-          "data": {
-            "question": "Can I move the Connector to another computer?",
-            "answer": "Unpair on the old computer (**Settings › Advanced › Unpair this computer…**), then pair the new computer with a new code. Linked companies and synced data stay in the account. *Unverified:* we did not test moving a live installation."
+            "markdown": "The questions business users ask are answered in the [Connector FAQ](/tally-connector/faq): whether Tally has to stay open, which companies the Connector reads, where the pairing code comes from and what to do if it expires, pausing sync, internet outages, what support receives, updates, and moving to another computer. See also [Install and pair](/tally-connector/install-and-pair) and [Troubleshooting](/tally-connector/troubleshooting)."
           }
         },
         {

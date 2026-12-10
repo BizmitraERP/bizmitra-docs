@@ -81,4 +81,4 @@ The end-user documentation for all of this is in the [Tally Connector](/tally-co
 
 ## Installation and troubleshooting for end users
 
-Customer-facing installation steps live in the [Tally Connector](/tally-connector/) section, written for the person doing the installing rather than for you. Link your customers there rather than reproducing the steps in your own documentation — that way they stay current.
+Install, pairing, companies, sync settings, health, troubleshooting and the FAQ live in the [Tally Connector](/tally-connector/) section, written for the person doing the installing: [Install and pair](/tally-connector/install-and-pair), [Troubleshooting](/tally-connector/troubleshooting) and the [FAQ](/tally-connector/faq). Link your customers there rather than reproducing the steps in your own documentation, so they stay current.
