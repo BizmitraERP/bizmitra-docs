@@ -1,0 +1,64 @@
+/* Bizmitra brand layer for the whole docs site.
+ *
+ * Colours come from the Bizmitra web app's design tokens (--bz-primary #185FA5,
+ * --bz-primary-dark #0F4577, --bz-ink #0F172A) and the logo's light blue, mapped
+ * onto VitePress's own variables so every default-theme part (links, buttons,
+ * badges, sidebar, search) picks them up. Nothing here changes layout.
+ *
+ * Contrast (WCAG 2.x, checked 10 Dec 2026):
+ *   light: link #185FA5 on white 6.5:1 · hover #0F4577 9.8:1 · button text 6.5:1
+ *   dark:  link #5CB8EA on #1b1b1f 7.8:1 · hover #8FD0F2 10.2:1 · button text 5.4:1
+ */
+:root {
+  --vp-c-brand-1: #185fa5;
+  --vp-c-brand-2: #0f4577;
+  --vp-c-brand-3: #185fa5;
+  --vp-c-brand-soft: rgba(24, 95, 165, 0.1);
+
+  --vp-button-brand-bg: #185fa5;
+  --vp-button-brand-hover-bg: #0f4577;
+  --vp-button-brand-active-bg: #0f4577;
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #0f4577 10%, #1f8fd0 90%);
+  --vp-home-hero-image-background-image: linear-gradient(135deg, rgba(42, 179, 224, 0.28), rgba(61, 75, 158, 0.18));
+  --vp-home-hero-image-filter: blur(56px);
+}
+
+.dark {
+  --vp-c-brand-1: #5cb8ea;
+  --vp-c-brand-2: #8fd0f2;
+  --vp-c-brand-3: #1e6db5;
+  --vp-c-brand-soft: rgba(92, 184, 234, 0.16);
+
+  --vp-button-brand-bg: #1e6db5;
+  --vp-button-brand-hover-bg: #185fa5;
+  --vp-button-brand-active-bg: #185fa5;
+
+  --vp-home-hero-name-background: linear-gradient(120deg, #8fd0f2 10%, #5cb8ea 90%);
+}
+
+/* Nav logo: the mark only; "Bizmitra Docs" stays as text beside it. */
+.VPNavBarTitle .logo {
+  height: 28px;
+  width: auto;
+}
+
+/* Home task cards: icon in a soft brand tile, whole card lifts on hover. */
+.VPHome .VPFeature .icon {
+  background-color: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+.VPHome .VPFeature.link {
+  transition: border-color 0.2s, transform 0.2s;
+}
+.VPHome .VPFeature.link:hover {
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .VPHome .VPFeature.link,
+  .VPHome .VPFeature.link:hover {
+    transition: none;
+    transform: none;
+  }
+}

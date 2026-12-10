@@ -57,8 +57,10 @@ export default withMermaid(defineConfig({
   ignoreDeadLinks: false,
 
   head: [
-    ['link', { rel: 'icon', href: '/images/favicon.svg', type: 'image/svg+xml' }],
-    ['meta', { name: 'theme-color', content: '#0f766e' }],
+    // Brand assets are cut from the Bizmitra logo (images/brand/, 10 Dec 2026).
+    ['link', { rel: 'icon', href: '/images/brand/favicon-32.png', type: 'image/png', sizes: '32x32' }],
+    ['link', { rel: 'apple-touch-icon', href: '/images/brand/apple-touch-icon.png' }],
+    ['meta', { name: 'theme-color', content: '#185fa5' }],
   ],
 
   sitemap: {
@@ -82,6 +84,7 @@ export default withMermaid(defineConfig({
 
   themeConfig: {
     siteTitle: 'Bizmitra Docs',
+    logo: { src: '/images/brand/logo-mark.png', alt: 'Bizmitra' },
 
     nav: [
       // Docs IA decision D2 (10 Dec 2026): products first, then audiences.

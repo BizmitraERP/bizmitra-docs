@@ -1,10 +1,11 @@
-// Bizmitra Docs theme: the default VitePress theme plus the components used by
-// the Connector & Developer Portal guide (/developer/connector-guide/).
-// Everything guide-specific is scoped to pages with `pageClass: connector-guide`,
-// so the rest of the site looks exactly as before.
+// Bizmitra Docs theme: the default VitePress theme with the Bizmitra brand
+// colours (brand.css, site-wide), plus the components used by the Connector &
+// Developer Portal guide (/developer/connector-guide/). Everything guide-specific
+// is scoped to pages with `pageClass: connector-guide`.
 import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 
+import './brand.css'
 import './connector-guide.css'
 import GuideHero from './components/GuideHero.vue'
 import Shot from './components/Shot.vue'

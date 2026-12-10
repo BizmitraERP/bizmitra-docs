@@ -2,49 +2,62 @@
 layout: home
 
 hero:
-  name: Bizmitra Documentation
-  tagline: How to use Bizmitra ERP, run the Bizmitra Connector beside TallyPrime, and build on the Bizmitra developer platform.
+  name: Bizmitra Docs
+  text: Find the steps for what you need to do
+  tagline: Guides for Bizmitra ERP, for keeping TallyPrime (the desktop accounting software) in sync with Bizmitra, and for developers building on the Bizmitra API.
+  image:
+    src: /images/brand/logo-full.png
+    alt: Bizmitra
   actions:
     - theme: brand
       text: Start here
       link: /overview/
     - theme: alt
-      text: Products
+      text: See all products
       link: /overview/products
 
 features:
-  - title: Bizmitra ERP
-    details: Billing, inventory, accounting and GST in the cloud. Guides for the people who use it every day.
-    link: /erp/
-    linkText: ERP guides
-  - title: Tally Connector
-    details: For the business that runs TallyPrime. Install the Connector app, pair it, choose what syncs, and fix problems.
-    link: /tally-connector/
-    linkText: Connector guides
-  - title: Developers
-    details: Connect your software to your customers' TallyPrime through the Bizmitra API, webhooks and Developer Portal.
-    link: /developer/
-    linkText: Start building
-  - title: Integrations
-    details: Ready-made connections that Bizmitra builds and maintains, such as Shopify.
-    link: /integrations/
-    linkText: Browse integrations
+  - icon: { light: /images/brand/icons/link-light.svg, dark: /images/brand/icons/link-dark.svg }
+    title: Connect Tally to Bizmitra ERP
+    details: Add the Bizmitra TDL to TallyPrime, connect it to your Bizmitra account, and create your Tally company in Bizmitra ERP.
+    link: /erp/tally/connect
+    linkText: Connect Tally
+  - icon: { light: /images/brand/icons/download-light.svg, dark: /images/brand/icons/download-dark.svg }
+    title: Install the Connector app
+    details: Set up the Bizmitra Connector app on the computer where TallyPrime runs, using the pairing code from your software provider. Private beta.
+    link: /tally-connector/install-and-pair
+    linkText: Install and pair
+  - icon: { light: /images/brand/icons/wrench-light.svg, dark: /images/brand/icons/wrench-dark.svg }
+    title: Fix a sync problem
+    details: Data not showing up, or the Connector app reports a problem? Common causes and what to do about each.
+    link: /tally-connector/troubleshooting
+    linkText: Troubleshooting
+  - icon: { light: /images/brand/icons/shield-light.svg, dark: /images/brand/icons/shield-dark.svg }
+    title: Control who can do what
+    details: How roles and company access work in Bizmitra ERP, and the history of who changed what.
+    link: /erp/users/
+    linkText: Users & Security
+  - icon: { light: /images/brand/icons/terminal-light.svg, dark: /images/brand/icons/terminal-dark.svg }
+    title: Make your first API request
+    details: For developers. Three calls, in order, starting with a ping that checks your API key works.
+    link: /developer/getting-started/first-request
+    linkText: First request
+  - icon: { light: /images/brand/icons/bell-light.svg, dark: /images/brand/icons/bell-dark.svg }
+    title: Know when a connection changes
+    details: For developers. Bizmitra sends a signed message to your address when a customer's Connector or Tally goes online or offline, or a company is linked or unlinked.
+    link: /developer/webhooks/
+    linkText: Webhooks
 ---
 
-## Which part do I need?
+## Browse by area
 
-| I want to&nbsp;… | Go to |
-|---|---|
-| Understand what Bizmitra offers and how the products relate | [Overview](/overview/) |
-| Use Bizmitra ERP | [ERP](/erp/) |
-| Install, pair or fix the Bizmitra Connector app on the computer where TallyPrime runs | [Tally Connector](/tally-connector/) |
-| Connect my SaaS, ERP, mobile app or AI product to a customer's TallyPrime | [Developers](/developer/) |
-| Switch on a ready-made connection, such as Shopify, with no code | [Integrations](/integrations/) |
+- **[Bizmitra ERP](/erp/)**: billing, inventory, accounting and GST in the cloud, for the people who use it every day.
+- **[Tally Connector](/tally-connector/)**: the app that keeps a business's TallyPrime in sync with Bizmitra.
+- **[Developers](/developer/)**: connect your own software to your customers' TallyPrime through the Bizmitra API and webhooks.
+- **[Integrations](/integrations/)**: ready-made connections that Bizmitra builds and maintains, such as Shopify.
 
-Bizmitra CX, Bizmitra Notify, CRM, HRM & Payroll and the other products are listed, with links, on [Products](/overview/products).
+Other Bizmitra products, such as Bizmitra CX and Bizmitra Notify, are listed with links on [Products](/overview/products).
 
-### Developers and Integrations are different things
-
-**Integrations** are finished. Bizmitra builds and maintains the connection to a specific third-party service, and a business owner switches it on. The audience is the person running the business.
-
-**The developer platform** is a foundation. You build the connection, and Bizmitra supplies the parts that are genuinely hard — normalized accounting semantics, statutory handling, and a safe path into software that was never designed to be reached over the internet. The audience is an engineer, usually at a SaaS company, integrating on behalf of many customers at once. Today the platform's data source is TallyPrime, through the Bizmitra Connector app.
+::: tip Developers or Integrations?
+An **integration** is finished: Bizmitra builds and maintains the connection, and the business owner switches it on. The **developer platform** is for engineers who build the connection themselves, with Bizmitra handling the hard parts of reaching TallyPrime safely.
+:::
