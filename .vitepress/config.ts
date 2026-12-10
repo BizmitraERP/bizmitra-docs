@@ -84,10 +84,12 @@ export default withMermaid(defineConfig({
     siteTitle: 'Bizmitra Docs',
 
     nav: [
-      { text: 'Developer', link: '/developer/', activeMatch: '/developer/' },
-      { text: 'Tally Connector', link: '/tally-connector/', activeMatch: '/tally-connector/' },
-      { text: 'Integrations', link: '/integrations/', activeMatch: '/integrations/' },
+      // Docs IA decision D2 (10 Dec 2026): products first, then audiences.
+      { text: 'Overview', link: '/overview/', activeMatch: '/overview/' },
       { text: 'ERP', link: '/erp/', activeMatch: '/erp/' },
+      { text: 'Tally Connector', link: '/tally-connector/', activeMatch: '/tally-connector/' },
+      { text: 'Developers', link: '/developer/', activeMatch: '/developer/' },
+      { text: 'Integrations', link: '/integrations/', activeMatch: '/integrations/' },
       {
         text: 'Bizmitra',
         items: [
@@ -99,6 +101,18 @@ export default withMermaid(defineConfig({
     ],
 
     sidebar: publishedSidebar({
+      '/overview/': [
+        {
+          text: 'Overview',
+          collapsed: false,
+          items: [
+            { text: 'What is Bizmitra?', link: '/overview/' },
+            { text: 'Products', link: '/overview/products' },
+            { text: 'How the products fit together', link: '/overview/how-it-fits' },
+          ],
+        },
+      ],
+
       '/developer/': [
         {
           text: 'Developer Platform',
@@ -116,7 +130,7 @@ export default withMermaid(defineConfig({
         },
         ...guideGroups('/developer/'),
         {
-          text: 'Platform Concepts',
+          text: 'Concepts',
           collapsed: false,
           items: [
             { text: 'Overview', link: '/developer/platform-concepts/' },
@@ -125,18 +139,6 @@ export default withMermaid(defineConfig({
             { text: 'Connectors', link: '/developer/platform-concepts/connectors' },
             { text: 'Jobs and transactions', link: '/developer/platform-concepts/jobs-and-transactions' },
             { text: 'Data model', link: '/developer/platform-concepts/data-model' },
-          ],
-        },
-        {
-          text: 'Tally',
-          collapsed: false,
-          items: [
-            { text: 'Overview', link: '/developer/tally/' },
-            { text: 'The Connector App', link: '/developer/tally/connector-app' },
-            { text: 'Pairing a company', link: '/developer/tally/pairing' },
-            { text: 'Company health', link: '/developer/tally/company-health' },
-            { text: 'Voucher kinds and types', link: '/developer/tally/voucher-kinds' },
-            { text: 'Masters', link: '/developer/tally/masters' },
           ],
         },
         {
@@ -162,7 +164,19 @@ export default withMermaid(defineConfig({
           ],
         },
         {
-          text: 'Production',
+          text: 'Data sources: TallyPrime',
+          collapsed: false,
+          items: [
+            { text: 'Overview', link: '/developer/tally/' },
+            { text: 'The Connector App', link: '/developer/tally/connector-app' },
+            { text: 'Pairing a company', link: '/developer/tally/pairing' },
+            { text: 'Company health', link: '/developer/tally/company-health' },
+            { text: 'Voucher kinds and types', link: '/developer/tally/voucher-kinds' },
+            { text: 'Masters', link: '/developer/tally/masters' },
+          ],
+        },
+        {
+          text: 'Going live',
           collapsed: false,
           items: [
             { text: 'Overview', link: '/developer/production/' },
@@ -171,7 +185,7 @@ export default withMermaid(defineConfig({
           ],
         },
         {
-          text: 'Examples',
+          text: 'Examples (TallyPrime)',
           collapsed: false,
           items: [
             { text: 'Overview', link: '/developer/examples/' },
