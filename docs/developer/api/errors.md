@@ -79,16 +79,31 @@ live application ends up with.
 
 | HTTP | `error` | What to do |
 |---|---|---|
+| `422` | `expected_alter_id_required` | Send `expected_alter_id`: the voucher's `tally_alter_id` from its last transaction status or the pulled-voucher feed |
 | `403` | `update_not_enabled` | Updates are in a limited pilot and this company has not been added to it yet. Ask Bizmitra support to add it |
 | `404` | `VOUCHER_NOT_FOUND` | Check the `transaction_id`, the company and the kind: it must be a voucher **you** pushed to **this** company with the same endpoint |
 | `409` | `VOUCHER_NOT_SYNCED` | The original push has not completed. Wait for it; if it failed, fix and re-push it instead |
-| `409` | `VOUCHER_NOT_UPDATABLE` | The original carries no id Tally can match. Post a correcting voucher |
+| `409` | `VOUCHER_NOT_UPDATABLE` | Tally's identity for the original is not known, so it cannot be matched safely. Post a correcting voucher |
 | `409` | `UPDATE_IN_PROGRESS` | Wait for the earlier update of this voucher to finish, then retry |
 | `409` | `CONNECTOR_UPDATE_REQUIRED` | The customer must update the Bizmitra Connector to 0.0.57 or later |
 
 If a person retries an older update from the Connector after a newer update of the same voucher was sent, the older one is not sent again; its transaction shows `UPDATE_SUPERSEDED`.
 
-Once queued, an update can still fail at the Connector with `VOUCHER_NOT_FOUND` / `MASTER_NOT_FOUND` on the transaction when the record no longer exists in Tally. Two more transaction-level codes: `MASTER_RENAME_UNSUPPORTED` (the update changed a master's name; nothing sent) and `ALTER_NOT_APPLIED` (Tally created a new record instead of updating the target — the message names it so it can be removed in Tally). An update never creates a record.
+Once queued, an update can still fail at the Connector, on the transaction, with nothing written:
+- `VOUCHER_NOT_FOUND` / `MASTER_NOT_FOUND`: the record is no longer in Tally;
+- `VOUCHER_CHANGED_IN_TALLY`: its ALTERID is not your `expected_alter_id`;
+- `VOUCHER_AMBIGUOUS`: more than one voucher carries its id;
+- `VOUCHER_STATE_UNSUPPORTED`: e-invoiced, bank-reconciled, settled, optional, post-dated or with cost centres;
+- `VOUCHER_STATE_UNKNOWN`: its state could not be determined;
+- `MASTER_RENAME_UNSUPPORTED`;
+- `BILL_REFERENCE_NOT_FOUND` / `DUPLICATE_BILL_REFERENCE`.
+
+Three codes mean Tally **was** written to and a person must check. They are never re-sent automatically:
+- `ALTER_VERIFICATION_FAILED`: the voucher read back does not match;
+- `ALTER_UNVERIFIED`: it could not be read back;
+- `ALTER_NOT_APPLIED`: Tally created a new record; remove it.
+
+An update never creates a record.
 
 ## Failed transactions
 
