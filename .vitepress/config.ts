@@ -18,6 +18,30 @@ const guideGroups = (prefix: string) => guideSidebars
 // Removing the flag from a page's frontmatter is all it takes to publish it.
 const stubRoutes = new Set<string>()
 
+// Placeholder pages are also kept OUT OF THE SIDEBAR (docs IA decision D4,
+// 10 Dec 2026): a reader should never browse into "coming soon". The page files
+// stay, so their URLs keep working; once a page is written and its `stub: true`
+// line removed, it shows up in the sidebar again with no config change.
+// A group left with no published page disappears with it.
+type SidebarItem = { text: string; link?: string; items?: SidebarItem[]; collapsed?: boolean }
+const docsDir = fileURLToPath(new URL('../docs/', import.meta.url))
+const isStubPage = (link: string): boolean => {
+  if (!link.startsWith('/')) return false
+  const route = link.replace(/[#?].*$/, '').replace(/^\//, '')
+  const file = docsDir + (route === '' || route.endsWith('/') ? route + 'index' : route) + '.md'
+  if (!existsSync(file)) return false
+  const front = readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)
+  return !!front && /^stub:\s*true\s*$/m.test(front[1])
+}
+const withoutStubs = (items: SidebarItem[]): SidebarItem[] => items.flatMap((item) => {
+  if (item.link && isStubPage(item.link)) return []
+  if (!item.items) return [item]
+  const kept = withoutStubs(item.items)
+  return kept.length || item.link ? [{ ...item, items: kept }] : []
+})
+const publishedSidebar = (sidebar: Record<string, SidebarItem[]>) =>
+  Object.fromEntries(Object.entries(sidebar).map(([base, groups]) => [base, withoutStubs(groups)]))
+
 export default withMermaid(defineConfig({
   title: 'Bizmitra Docs',
   titleTemplate: ':title | Bizmitra Docs',
@@ -74,7 +98,7 @@ export default withMermaid(defineConfig({
       },
     ],
 
-    sidebar: {
+    sidebar: publishedSidebar({
       '/developer/': [
         {
           text: 'Developer Platform',
@@ -385,7 +409,7 @@ export default withMermaid(defineConfig({
           ],
         },
       ],
-    },
+    }),
 
     outline: { level: [2, 3] },
 

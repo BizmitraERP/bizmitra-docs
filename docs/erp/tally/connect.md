@@ -70,7 +70,7 @@ Open **GetToken** and sign in with your Bizmitra email and password. Your **Admi
 "Sync company" means **create your company in Bizmitra ERP**. It sends only the company's own details, the ones entered in TallyPrime's company create or alter form: name, address, country, state, mobile number and so on. It also creates the company's first financial year in Bizmitra.
 
 ::: warning Sync Company doesn't sync your data
-**Sync Company** doesn't move any masters or transactions. You do that next, in [Sync masters](/erp/tally/sync-masters).
+**Sync Company** doesn't move any masters or transactions. You do that next, by syncing masters. A step-by-step guide for that is being written.
 :::
 
 Sync the company from either place:
@@ -105,6 +105,5 @@ Your company now exists in Bizmitra. The next step is to sync your masters.
 
 | I want to&nbsp;… | Go to |
 |---|---|
-| Sync ledgers, items and other masters | [Sync masters](/erp/tally/sync-masters) |
-| Choose which voucher types sync | [Sync transactions](/erp/tally/sync-transactions) |
+| Sync ledgers, items and other masters, or choose which voucher types sync | Guides being written. [Contact Bizmitra](https://bizmitra.io/contact) if you need help now |
 | Understand why to use Bizmitra with Tally | [Why use Bizmitra ERP with Tally](/erp/tally/why-bizmitra) |

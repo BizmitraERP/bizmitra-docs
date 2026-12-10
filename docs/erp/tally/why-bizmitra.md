@@ -81,7 +81,7 @@ You choose by voucher type, in TallyPrime. Each voucher type has a **Sync to Biz
 - Set to **Yes**: every transaction of that voucher type syncs to Bizmitra.
 - Otherwise: transactions of that voucher type stay in Tally only.
 
-[Sync transactions](/erp/tally/sync-transactions) will walk through setting this up, step by step with screenshots.
+A step-by-step guide to setting this up, with screenshots, is being written.
 
 ::: info Coming to the Connector
 Syncing masters and transactions through the Connector will be rolled out to ERP users in phases. When it arrives, you'll stay in control: only an authorised person can allow or block what syncs, from the Connector app or from Bizmitra ERP.
@@ -106,6 +106,6 @@ Live reports are still being built. They are available to selected customers onl
 | I want to&nbsp;… | Go to |
 |---|---|
 | Understand how the two connect | [How Tally connects with Bizmitra ERP](/erp/tally/connect) |
-| Choose which Tally company to sync | [How to sync a Tally company to Bizmitra](/erp/tally/company-sync) |
+| Bring a Tally company into Bizmitra | [How Tally connects with Bizmitra ERP](/erp/tally/connect) |
 | Live Tally reports <Badge type="warning" text="Private beta" /> | [Tally Connector](/tally-connector/) |
 | See everything in the ERP | [All ERP docs](/erp/) |

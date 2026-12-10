@@ -4,32 +4,24 @@ Bizmitra ERP runs the paperwork of a business: what you sell, what you buy, what
 
 This section is the canonical answer for how it behaves. One page per question, written once, kept current.
 
-::: info Being written
-Most pages here are placeholders today. Section overviews are real; the guides under them are being written and published one at a time.
-
-Need an answer before its page exists? [Contact Bizmitra](https://bizmitra.io/contact). Every question we get moves a page up the queue.
-:::
-
-## Start here
-
-New to Bizmitra? [Getting Started](/erp/getting-started/) takes you from a new account to an invoice you can send.
-
-## Sections
+## Published guides
 
 | Section | Covers |
 |---|---|
-| [Getting Started](/erp/getting-started/) | Account, company, and your first invoice |
-| [GST & Tax](/erp/gst/) | Registration, rates, e-invoicing, e-way bills |
-| [Sales](/erp/sales/) | Customers, quotation through invoice, receipts, receivables |
-| [Purchase](/erp/purchase/) | Suppliers, orders, bills, payments, payables |
-| [Inventory](/erp/inventory/) | Stock items, warehouses, movement, valuation |
-| [Banking](/erp/banking/) | Accounts, statement import, reconciliation |
-| [Online Payments](/erp/payments/) | Gateway, payment links, collections, refunds |
 | [Tally](/erp/tally/) | Keeping Bizmitra and TallyPrime in step |
-| [Shopify](/erp/shopify/) | Bringing store orders into your books |
-| [Reports](/erp/reports/) | Where each number comes from |
-| [Users & Security](/erp/users/) | Who can see and do what |
-| [Troubleshooting](/erp/troubleshooting/) | When something does not come out right |
+| [Users & Security](/erp/users/) | Who changed what, and when (audit history) |
+
+## Being written
+
+Guides for the rest of the ERP are being written and published one at a time. They follow the ERP's own menus:
+
+- **Transactions**: Sales Invoice, Purchase, Receipt, Payment, Credit and Debit Notes, Sales and Purchase Orders, Delivery, Quotation, Journal, Contra, GRN Note, Stock Journal.
+- **Masters**: Ledger, Ledger Group, Voucher Type, Product, Category, Stock Group, Godown, Unit.
+- **Reports**: Day Book, Ledger Statement, Trial Balance, Profit and Loss, Balance Sheet, GST, stock and outstanding reports.
+- **GST (India)**: GST setup, e-invoice and e-way bill.
+- **Bank statement import**, **payment links**, and the **Shopify ERP Integration**.
+
+Need an answer before its page exists? [Contact Bizmitra](https://bizmitra.io/contact). Every question we get moves a page up the queue.
 
 ## How this section is organised
 
