@@ -150,7 +150,7 @@ The body is
 | `409` | `VOUCHER_NOT_SYNCED` | The original push has not completed yet (or failed). Wait for it, or fix and re-push it |
 | `409` | `VOUCHER_NOT_UPDATABLE` | Tally's identity for the original is not known, so it cannot be matched safely. Post a correcting voucher instead |
 | `409` | `UPDATE_IN_PROGRESS` | An earlier update of this voucher is still queued. Wait for it to finish |
-| `409` | `CONNECTOR_UPDATE_REQUIRED` | The customer's Bizmitra Connector is older than 0.0.57. Ask them to update it |
+| `409` | `CONNECTOR_UPDATE_REQUIRED` | The customer's Bizmitra Connector is older than 0.0.58. Ask them to update it |
 
 #### Refused at the Connector (on the transaction; nothing written to Tally)
 

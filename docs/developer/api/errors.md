@@ -85,7 +85,7 @@ live application ends up with.
 | `409` | `VOUCHER_NOT_SYNCED` | The original push has not completed. Wait for it; if it failed, fix and re-push it instead |
 | `409` | `VOUCHER_NOT_UPDATABLE` | Tally's identity for the original is not known, so it cannot be matched safely. Post a correcting voucher |
 | `409` | `UPDATE_IN_PROGRESS` | Wait for the earlier update of this voucher to finish, then retry |
-| `409` | `CONNECTOR_UPDATE_REQUIRED` | The customer must update the Bizmitra Connector to 0.0.57 or later |
+| `409` | `CONNECTOR_UPDATE_REQUIRED` | The customer must update the Bizmitra Connector to 0.0.58 or later |
 
 If a person retries an older update from the Connector after a newer update of the same voucher was sent, the older one is not sent again; its transaction shows `UPDATE_SUPERSEDED`.
 

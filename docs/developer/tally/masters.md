@@ -71,7 +71,7 @@ Content-Type: application/json
 
 Renaming a master through the API is not supported yet: an update whose `name` differs from the master's current name in Tally fails with `MASTER_RENAME_UNSUPPORTED` and nothing is sent. Rename it in Tally, then send updates with the new name.
 
-An update only ever changes an existing master. If no master with that GUID exists in the customer's company — it was deleted, or the GUID belongs to another company — the job fails with `MASTER_NOT_FOUND` and nothing is created. A customer whose Bizmitra Connector is older than 0.0.57 gets `409 CONNECTOR_UPDATE_REQUIRED`. While updates are in their limited pilot, a company that has not been added to it gets `403 update_not_enabled`.
+An update only ever changes an existing master. If no master with that GUID exists in the customer's company — it was deleted, or the GUID belongs to another company — the job fails with `MASTER_NOT_FOUND` and nothing is created. A customer whose Bizmitra Connector is older than 0.0.58 gets `409 CONNECTOR_UPDATE_REQUIRED`. While updates are in their limited pilot, a company that has not been added to it gets `403 update_not_enabled`.
 
 `POST /api/v1/masters/{type}` with `"event_type": "master_alter"` and no GUID still matches by **name**: if the name is not found, Tally creates a new master. Use `PUT` with the GUID when you mean "change this one".
 
