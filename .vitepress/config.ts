@@ -109,6 +109,12 @@ export default withMermaid(defineConfig({
       if (lead) pageData.description = lead
     }
 
+    // A moved page (`canonical:` pointing elsewhere) stays reachable but is
+    // left out of the sitemap, which should list canonical URLs only.
+    if (typeof pageData.frontmatter.canonical === 'string') {
+      stubRoutes.add(pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, ''))
+    }
+
     if (!pageData.frontmatter.stub) return
 
     // sitemap urls are the built path without a leading slash
@@ -128,7 +134,10 @@ export default withMermaid(defineConfig({
   transformHead({ pageData, title, description }) {
     if (pageData.frontmatter.stub || pageData.isNotFound || pageData.relativePath === '404.md') return
     const route = pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
-    const url = `${SITE_URL}/${route}`
+    // A page that has moved names its new home as canonical (`canonical:` in
+    // frontmatter, a site path), so search engines index the target instead.
+    const canonical = typeof pageData.frontmatter.canonical === 'string' ? pageData.frontmatter.canonical : `/${route}`
+    const url = `${SITE_URL}${canonical}`
     const image = `${SITE_URL}/images/brand/og-default.png`
     return [
       ['link', { rel: 'canonical', href: url }],

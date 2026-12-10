@@ -49,7 +49,7 @@ const doors: Door[] = [
     id: 'connector',
     title: 'Run the Tally Connector app',
     stage: 'Private beta · invite-only',
-    intro: 'The Windows app that keeps a business’s TallyPrime in sync with Bizmitra.',
+    intro: 'The Windows app that lets an authorized service exchange data with TallyPrime, without exposing Tally to the internet.',
     tasks: [
       {
         title: 'Install and pair',

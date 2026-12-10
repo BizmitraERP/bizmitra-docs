@@ -7,7 +7,7 @@ description: Step-by-step guides for Bizmitra ERP, the Bizmitra Tally Connector 
 hero:
   name: Bizmitra Docs
   text: Find the steps for what you need to do
-  tagline: Guides for Bizmitra ERP, for keeping TallyPrime (the desktop accounting software) in sync with Bizmitra, and for developers building on the Bizmitra API.
+  tagline: Guides for Bizmitra ERP, for the Bizmitra Connector app that runs beside TallyPrime (the desktop accounting software), and for developers building on the Bizmitra API.
   actions:
     - theme: brand
       text: Start here
