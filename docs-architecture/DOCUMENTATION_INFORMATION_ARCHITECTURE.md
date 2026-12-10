@@ -1,6 +1,6 @@
 # docs.bizmitra.io information architecture
 
-**Status:** Proposal with the first decisions taken, December 2026.
+**Status:** Decided (D0–D4, D13) and implemented, December 2026. D5–D12 are open.
 
 ## 1. Principles
 1. The top nav lists what a reader came to do, grouped by product. A product and one of its features never sit at the same level.
@@ -43,7 +43,7 @@ Existing `/developer/tally/*` URLs stay; only the sidebar label changes.
 | D3 | Owner tasks live in `tally-connector/*`; the Connector & Portal guide keeps the Developer Portal walkthrough and links to the owner pages | Decided |
 | D4 | Placeholder pages stay out of the sidebar and section lists until written | Decided, done |
 | D13 | Restructure now; the open sandbox-quickstart PR (#23) is rebased afterwards | Decided |
-| D1, D2 | Product hierarchy and top navigation as proposed | Open |
+| D1, D2 | Product hierarchy and top navigation as proposed | Decided, done |
 | D5–D12 | Product facts awaiting confirmation (BAI, CRM/Workforce classification, ERP Tally path, Connector details, rate limits, live integrations, audit retention, branch access) | Open |
 
 ## 5. Phases
