@@ -2,11 +2,12 @@
   "name": "bizmitra-docs",
   "version": "0.1.0",
   "private": true,
-  "description": "Public documentation for the Bizmitra platform — docs.bizmitra.io",
+  "description": "Public documentation for the Bizmitra platform \u2014 docs.bizmitra.io",
   "type": "module",
   "scripts": {
-    "docs:dev": "vitepress dev",
-    "docs:build": "vitepress build",
+    "guides": "node scripts/guides/build-guides.mjs",
+    "docs:dev": "npm run guides && vitepress dev",
+    "docs:build": "npm run guides && vitepress build",
     "docs:preview": "vitepress preview"
   },
   "devDependencies": {
