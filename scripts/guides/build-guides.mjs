@@ -4,9 +4,9 @@
 // Each guide listed in guides/guides.json is edited in the Bizmitra admin portal and
 // published as a frozen snapshot. Before every docs build this script:
 //   1. fetches the guide's published snapshot from the ERP's public feed
-//      (BIZMITRA_GUIDES_FEED, e.g. https://bizmitra.io/api/public/docs-guides),
-//      or, when no feed is configured or the guide isn't published there yet,
-//      reads the committed bundle in guides/<key>/bundle.json;
+//      ("feed" in guides/guides.json, #1736; the BIZMITRA_GUIDES_FEED env var
+//      overrides it, and BIZMITRA_GUIDES_FEED=off turns the feed off), or, when the guide
+//      isn't published there yet, reads the committed bundle in guides/<key>/bundle.json;
 //   2. writes its images to docs/public/images/guides/<key>/;
 //   3. generates its pages as Markdown under docs/<base_path>/ and the screenshot
 //      manifest + sidebar under .vitepress/guides/ (all git-ignored).
@@ -18,6 +18,10 @@
 // If the feed is configured but unreachable (network error / 5xx), the build FAILS
 // so GitHub Pages keeps serving the last good site, instead of silently publishing
 // stale content. Set GUIDES_ALLOW_BUNDLE_FALLBACK=1 to fall back to the bundle.
+// Outside CI (no CI env var, e.g. `npm run docs:dev` on a laptop) the fallback is on
+// by default, so local work never depends on bizmitra.io being reachable; set
+// GUIDES_ALLOW_BUNDLE_FALLBACK=0 to make a local run strict. Every feed request
+// times out after FEED_TIMEOUT_MS so a hung server can't stall the deploy.
 
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
@@ -26,8 +30,10 @@ import { fileURLToPath } from 'node:url'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const DOCS = path.join(ROOT, 'docs')
 const GEN_META = path.join(ROOT, '.vitepress', 'guides')
-const FEED = (process.env.BIZMITRA_GUIDES_FEED || '').replace(/\/+$/, '')
-const ALLOW_FALLBACK = process.env.GUIDES_ALLOW_BUNDLE_FALLBACK === '1'
+let FEED = '' // set in main(): BIZMITRA_GUIDES_FEED, else guides.json "feed"
+const FALLBACK_ENV = process.env.GUIDES_ALLOW_BUNDLE_FALLBACK
+const ALLOW_FALLBACK = FALLBACK_ENV === '1' || (FALLBACK_ENV === undefined && !process.env.CI)
+const FEED_TIMEOUT_MS = 30000
 const KEY_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const FILE_RE = /^[a-f0-9]{64}\.(webp|png)$/
 const SAFE_HREF = /^(https?:\/\/[^\s<>"']+|\/(?!\/)[^\s<>"']*|#[A-Za-z0-9_-]+)$/
@@ -101,7 +107,7 @@ async function fromFeed(key) {
   if (!FEED) return null
   let res
   try {
-    res = await fetch(`${FEED}/${key}`, { headers: { Accept: 'application/json', 'User-Agent': 'bizmitra-docs-build' } })
+    res = await fetch(`${FEED}/${key}`, { headers: { Accept: 'application/json', 'User-Agent': 'bizmitra-docs-build' }, signal: AbortSignal.timeout(FEED_TIMEOUT_MS) })
   } catch (e) {
     if (ALLOW_FALLBACK) { warn(`feed unreachable for ${key} (${e.message}); using the committed bundle`); return null }
     throw new Error(`The guides feed is unreachable for "${key}" (${e.message}). Failing so the last good site stays live.`)
@@ -122,7 +128,7 @@ async function fromFeed(key) {
     await Promise.all(files.slice(i, i + 6).map(async (f) => {
       if (!FILE_RE.test(f)) throw new Error(`Bad asset name "${f}" in "${key}".`)
       const target = path.join(outDir, f)
-      const r = await fetch(`${FEED}/${key}/assets/${f}`, { headers: { 'User-Agent': 'bizmitra-docs-build' } })
+      const r = await fetch(`${FEED}/${key}/assets/${f}`, { headers: { 'User-Agent': 'bizmitra-docs-build' }, signal: AbortSignal.timeout(FEED_TIMEOUT_MS) })
       if (!r.ok) throw new Error(`Image ${f} of "${key}" could not be downloaded (HTTP ${r.status}).`)
       await fs.writeFile(target, Buffer.from(await r.arrayBuffer()))
     }))
@@ -256,6 +262,14 @@ function pageMarkdown(g, page, key) {
 
 async function main() {
   const config = JSON.parse(await fs.readFile(path.join(ROOT, 'guides', 'guides.json'), 'utf8'))
+  // #1736: the feed address is committed here, so no repository variable is needed.
+  // A non-empty BIZMITRA_GUIDES_FEED overrides it; BIZMITRA_GUIDES_FEED=off turns it off.
+  const envFeed = (process.env.BIZMITRA_GUIDES_FEED || '').trim()
+  FEED = (envFeed === 'off' ? '' : envFeed || String(config.feed || '')).replace(/\/+$/, '')
+  if (FEED && !/^https:\/\/[a-z0-9.-]+(:\d+)?\/[^\s?#]*$/i.test(FEED) && !/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//.test(FEED)) {
+    throw new Error(`Bad guides feed address "${FEED}": use https://<host>/api/public/docs-guides.`)
+  }
+  log(FEED ? `feed: ${FEED}` : 'feed: off (committed bundles only)')
   const manifest = {}
   const sidebar = []
   const loaded = []
