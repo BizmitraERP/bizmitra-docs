@@ -150,6 +150,7 @@ The body is
 | `409` | `VOUCHER_NOT_SYNCED` | The original push has not completed yet (or failed). Wait for it, or fix and re-push it |
 | `409` | `VOUCHER_NOT_UPDATABLE` | Tally's identity for the original is not known, so it cannot be matched safely. Post a correcting voucher instead |
 | `409` | `UPDATE_IN_PROGRESS` | An earlier update of this voucher is still queued. Wait for it to finish |
+| `409` | `IDEMPOTENCY_KEY_REUSED` | This idempotency key was already used for a different voucher or push. Send each update with its own key |
 | `409` | `CONNECTOR_UPDATE_REQUIRED` | The customer's Bizmitra Connector is older than 0.0.58. Ask them to update it |
 
 #### Refused at the Connector (on the transaction; nothing written to Tally)
@@ -170,6 +171,10 @@ The body is
 | `ALTER_VERIFICATION_FAILED` | Tally accepted the update, but the voucher read back does not match what you sent. The message lists the differences. Check the voucher in Tally |
 | `ALTER_UNVERIFIED` | Tally accepted the update, but the voucher could not be read back to check it. Check the voucher in Tally |
 | `ALTER_NOT_APPLIED` | Tally created a new voucher instead of updating the existing one. Remove the new one in Tally |
+
+None of these three stores a new `tally_alter_id` on the transaction. Before the next
+update of that voucher, read its current `tally_alter_id` from the pulled-voucher
+feed and send that as `expected_alter_id`.
 
 ::: warning A narrow window remains
 `expected_alter_id` is checked immediately before the update is sent. An edit made
