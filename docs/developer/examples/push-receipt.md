@@ -52,12 +52,12 @@ Content-Type: application/json
     "voucher_type": "Receipt",
     "voucher_number": "1",
     "date": "2026-04-01",
-    "party_ledger": "Acme Pvt Ltd",
+    "party_ledger": "Bizmitra Demo Customer",
     "narration": "Part payment, two invoices",
     "ledger_entries": [
       { "ledger_name": "Cash", "amount": 10000, "is_debit": true },
       {
-        "ledger_name": "Acme Pvt Ltd", "amount": 10000, "is_debit": false, "is_party": true,
+        "ledger_name": "Bizmitra Demo Customer", "amount": 10000, "is_debit": false, "is_party": true,
         "bill_allocations": [
           { "name": "Bm/26-27/1", "bill_type": "Agst Ref", "amount": 5000 },
           { "name": "Bm/26-27/2", "bill_type": "Agst Ref", "amount": 5000 }

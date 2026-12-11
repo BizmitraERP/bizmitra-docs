@@ -12,7 +12,7 @@ Every accounting document Bizmitra handles — invoice, purchase, receipt, journ
   "voucher_number": "INV-DEMO-002",
   "date": "2026-06-01",
   "reference": "PO-DEMO-001",
-  "party_ledger": "Example Customer",
+  "party_ledger": "Bizmitra Demo Customer",
   "gst": { "...": "statutory context" },
   "buyer": { "...": "who is billed" },
   "consignee": { "...": "where the goods went" },
@@ -36,7 +36,7 @@ Amounts in `ledger_entries` are **signed**, and the signs are not decorative —
 
 ```json
 "ledger_entries": [
-  { "ledger_name": "Example Customer", "amount": -1416, "is_party": true },
+  { "ledger_name": "Bizmitra Demo Customer", "amount": -1416, "is_party": true },
   { "ledger_name": "CGST", "amount": 108, "is_tax": true },
   { "ledger_name": "SGST", "amount": 108, "is_tax": true }
 ]
@@ -50,7 +50,7 @@ A ledger entry can carry `bill_allocations` — the bills that line opens or set
 
 ```json
 {
-  "ledger_name": "Acme Pvt Ltd", "amount": 10000, "is_debit": false, "is_party": true,
+  "ledger_name": "Bizmitra Demo Customer", "amount": 10000, "is_debit": false, "is_party": true,
   "bill_allocations": [
     { "name": "Bm/26-27/1", "bill_type": "Agst Ref", "amount": 5000 },
     { "name": "Bm/26-27/2", "bill_type": "Agst Ref", "amount": 5000 }
@@ -58,7 +58,7 @@ A ledger entry can carry `bill_allocations` — the bills that line opens or set
 }
 ```
 
-This is a different question from the amount. The amount says ten thousand rupees arrived from Acme; the allocations say five of it clears one invoice and five clears another. Tally tracks those separately, and only the allocations feed Bills Outstanding and ageing.
+This is a different question from the amount. The amount says ten thousand rupees arrived from Bizmitra Demo Customer; the allocations say five of it clears one invoice and five clears another. Tally tracks those separately, and only the allocations feed Bills Outstanding and ageing.
 
 Omit them and nothing errors. The ledger balance is right, the receipt appears in the day book, and the money sits unallocated — so the customer's outstanding report still shows both invoices unpaid. That is the failure mode: silent, and visible only to whoever chases the debtors.
 
@@ -98,10 +98,10 @@ Code that switches on `voucher_type` works perfectly against your test company a
 Ledgers, stock items, godowns, units, and voucher types are referenced **by name**, and the name must match the target company exactly.
 
 ```json
-{ "party_ledger": "Example Customer" }
+{ "party_ledger": "Bizmitra Demo Customer" }
 ```
 
-This requires a ledger called precisely `Example Customer`. Not `example customer`. Not `Example Customer ` with a trailing space.
+This requires a ledger called precisely `Bizmitra Demo Customer`. Not `example customer`. Not `Bizmitra Demo Customer ` with a trailing space.
 
 Bizmitra does not invent masters to make a payload work — silently creating a ledger in someone's books because a string did not match would be worse than failing. Either pre-create them, or create them deliberately through [Masters](/developer/tally/masters).
 

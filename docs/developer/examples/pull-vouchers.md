@@ -100,11 +100,11 @@ Accept: application/json
       "date": "2026-06-01",
       "reference": "PO-DEMO-001",
       "reference_date": "2026-05-28",
-      "party_ledger": "Example Customer",
+      "party_ledger": "Bizmitra Demo Customer",
       "vch_entry_mode": "Item Invoice",
       "buyer": {
-        "name": "Example Customer",
-        "mailing_name": "Example Customer Pvt Ltd",
+        "name": "Bizmitra Demo Customer",
+        "mailing_name": "Bizmitra Demo Customer Pvt Ltd",
         "address": ["1st Road", "2nd Road"],
         "pincode": "444444",
         "country": "India"
@@ -181,7 +181,7 @@ Ledger entries carry `bill_allocations` — the bill-wise references Tally keeps
 ```json
 "ledger_entries": [
   {
-    "ledger_name": "Acme Pvt Ltd", "amount": 10000, "is_debit": false, "is_party": true,
+    "ledger_name": "Bizmitra Demo Customer", "amount": 10000, "is_debit": false, "is_party": true,
     "bill_allocations": [
       { "name": "Bm/26-27/1", "bill_type": "Agst Ref", "amount": 5000 },
       { "name": "Bm/26-27/2", "bill_type": "Agst Ref", "amount": 5000 }

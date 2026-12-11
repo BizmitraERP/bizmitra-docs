@@ -39,7 +39,7 @@ The immediate HTTP response tells you the job was accepted. It does not tell you
 
 ## Data is normalized, but names are not
 
-Bizmitra normalizes structure — `voucher_kind` is always `sales`, whatever the customer calls it. Bizmitra does not normalize **master names**, because those are the customer's data. A ledger called `Example Customer` is that string, exactly, including the capitalization.
+Bizmitra normalizes structure — `voucher_kind` is always `sales`, whatever the customer calls it. Bizmitra does not normalize **master names**, because those are the customer's data. A ledger called `Bizmitra Demo Customer` is that string, exactly, including the capitalization.
 
 This split is deliberate. Structure is Bizmitra's to define. Names belong to the books.
 

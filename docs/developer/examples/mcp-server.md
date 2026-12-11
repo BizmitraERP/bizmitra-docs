@@ -271,7 +271,7 @@ Three things that example is doing deliberately, each worth copying:
 
 **It narrows what it returns.** `tally_list_vouchers` drops the Tally GUIDs and alter-ids. They are essential for your own reconciliation and meaningless to a model, and a 50-row page of them is a lot of tokens spent on nothing.
 
-**It tells the agent to resolve names.** `tally_find_ledger` exists because a model asked to record something against "Sharma Traders" will happily use that string when the ledger is actually `Sharma Traders & Co.`. Tally matches exactly, including trailing spaces and capitalisation — see [Masters](/developer/tally/masters#naming).
+**It tells the agent to resolve names.** `tally_find_ledger` exists because a model asked to record something against "Bizmitra Demo Customer" will happily use that string when the ledger is actually `Bizmitra Demo Customer Pvt. Ltd.`. Tally matches exactly, including trailing spaces and capitalisation — see [Masters](/developer/tally/masters#naming).
 
 **It surfaces health as a tool, not an error.** When the Tally computer is off, the honest answer is "the connection is down", not an empty list. Giving the agent a way to find that out is what lets it say so.
 
@@ -332,7 +332,7 @@ Everything above is read-only and safe to be wrong about. A write is neither. Fi
 
 **Own idempotency yourself.** Generate the `transaction_id` in your server code, once, and persist it before you submit. A retrying agent that re-calls a tool must land on the same transaction, not a second voucher. Never let the model supply it.
 
-**Resolve every master first.** A voucher naming a ledger or stock item that does not exist is refused by Tally. Have the agent call `tally_find_ledger` and use the returned name verbatim — and do not create masters from an agent tool. A stray `Sharma Traders (2)` in a customer's chart of accounts is a permanent, visible mess.
+**Resolve every master first.** A voucher naming a ledger or stock item that does not exist is refused by Tally. Have the agent call `tally_find_ledger` and use the returned name verbatim — and do not create masters from an agent tool. A stray `Bizmitra Demo Customer (2)` in a customer's chart of accounts is a permanent, visible mess.
 
 **Do not let the agent acknowledge.** `POST /pulled-vouchers/ack` tells Bizmitra you have durably stored a voucher. That is a claim about your database, not about a conversation, and an agent is in no position to make it. Keep acknowledgement in your own pipeline — see [Pull vouchers](/developer/examples/pull-vouchers#_4-acknowledge).
 

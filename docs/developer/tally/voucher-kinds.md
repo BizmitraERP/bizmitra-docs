@@ -48,7 +48,7 @@ Name the bills on the party line:
 
 ```json
 {
-  "ledger_name": "Acme Pvt Ltd", "amount": 10000, "is_debit": false, "is_party": true,
+  "ledger_name": "Bizmitra Demo Customer", "amount": 10000, "is_debit": false, "is_party": true,
   "bill_allocations": [
     { "name": "Bm/26-27/1", "bill_type": "Agst Ref", "amount": 5000 },
     { "name": "Bm/26-27/2", "bill_type": "Agst Ref", "amount": 5000 }
