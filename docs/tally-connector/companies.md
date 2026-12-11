@@ -1,3 +1,7 @@
+---
+description: Add a Tally company for sync, replace or pause one, find a company that does not appear, and run several companies or customers on one machine.
+---
+
 # Adding and changing companies
 
 Everything on this page happens inside the Connector you already have installed.

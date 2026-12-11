@@ -1,3 +1,7 @@
+---
+description: Every Bizmitra API v1 endpoint, covering utility, writing and reading vouchers, transactions, reports, masters, applications and customers.
+---
+
 # API reference
 
 Base URL: `https://bizmitra.io` · Version prefix: `/api/v1`

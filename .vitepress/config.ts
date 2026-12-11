@@ -42,6 +42,38 @@ const withoutStubs = (items: SidebarItem[]): SidebarItem[] => items.flatMap((ite
 const publishedSidebar = (sidebar: Record<string, SidebarItem[]>) =>
   Object.fromEntries(Object.entries(sidebar).map(([base, groups]) => [base, withoutStubs(groups)]))
 
+const SITE_URL = 'https://docs.bizmitra.io'
+
+// First plain paragraph after the page's H1, as text, cut to about 160
+// characters at a word boundary. Skips containers, tables, lists, code, HTML
+// and includes, so the description is always the page's own opening words.
+const leadParagraph = (relativePath: string): string | undefined => {
+  const file = docsDir + relativePath
+  if (!existsSync(file)) return
+  const body = readFileSync(file, 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '')
+  const lines = body.split(/\r?\n/)
+  const h1 = lines.findIndex((l) => /^#\s/.test(l))
+  const para: string[] = []
+  let fence = false
+  for (const line of lines.slice(h1 + 1)) {
+    if (/^(```|~~~)/.test(line)) { fence = !fence; continue }
+    if (fence) continue
+    const t = line.trim()
+    if (!t) { if (para.length) break; continue }
+    if (/^(#|:::|\||<|!\[|[-*+] |\d+\. |>|<!--)/.test(t)) { if (para.length) break; continue }
+    para.push(t)
+  }
+  if (!para.length) return
+  const text = para.join(' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[*_`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+  if (text.length <= 160) return text
+  return text.slice(0, 157).replace(/\s+\S*$/, '') + '…'
+}
+
 export default withMermaid(defineConfig({
   title: 'Bizmitra Docs',
   titleTemplate: ':title | Bizmitra Docs',
@@ -57,8 +89,10 @@ export default withMermaid(defineConfig({
   ignoreDeadLinks: false,
 
   head: [
-    ['link', { rel: 'icon', href: '/images/favicon.svg', type: 'image/svg+xml' }],
-    ['meta', { name: 'theme-color', content: '#0f766e' }],
+    // Brand assets are cut from the Bizmitra logo (images/brand/, 10 Dec 2026).
+    ['link', { rel: 'icon', href: '/images/brand/favicon-32.png', type: 'image/png', sizes: '32x32' }],
+    ['link', { rel: 'apple-touch-icon', href: '/images/brand/apple-touch-icon.png' }],
+    ['meta', { name: 'theme-color', content: '#185fa5' }],
   ],
 
   sitemap: {
@@ -67,6 +101,20 @@ export default withMermaid(defineConfig({
   },
 
   transformPageData(pageData) {
+    // A page without its own `description:` gets one from its first plain
+    // paragraph, so every published page has a distinct search snippet
+    // without anyone writing new text for it.
+    if (!pageData.frontmatter.description && !pageData.frontmatter.stub) {
+      const lead = leadParagraph(pageData.relativePath)
+      if (lead) pageData.description = lead
+    }
+
+    // A moved page (`canonical:` pointing elsewhere) stays reachable but is
+    // left out of the sitemap, which should list canonical URLs only.
+    if (typeof pageData.frontmatter.canonical === 'string') {
+      stubRoutes.add(pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, ''))
+    }
+
     if (!pageData.frontmatter.stub) return
 
     // sitemap urls are the built path without a leading slash
@@ -80,8 +128,35 @@ export default withMermaid(defineConfig({
     pageData.frontmatter.lastUpdated = false
   },
 
+  // Canonical URL and link-preview tags (Open Graph / X) for every published
+  // page. Placeholder pages are noindex, so they get none, and neither does
+  // the 404 page. Runs at build time only.
+  transformHead({ pageData, title, description }) {
+    if (pageData.frontmatter.stub || pageData.isNotFound || pageData.relativePath === '404.md') return
+    const route = pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+    // A page that has moved names its new home as canonical (`canonical:` in
+    // frontmatter, a site path), so search engines index the target instead.
+    const canonical = typeof pageData.frontmatter.canonical === 'string' ? pageData.frontmatter.canonical : `/${route}`
+    const url = `${SITE_URL}${canonical}`
+    const image = `${SITE_URL}/images/brand/og-default.png`
+    return [
+      ['link', { rel: 'canonical', href: url }],
+      ['meta', { property: 'og:type', content: route === '' ? 'website' : 'article' }],
+      ['meta', { property: 'og:site_name', content: 'Bizmitra Docs' }],
+      ['meta', { property: 'og:title', content: title }],
+      ['meta', { property: 'og:description', content: description }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:image', content: image }],
+      ['meta', { property: 'og:image:width', content: '1200' }],
+      ['meta', { property: 'og:image:height', content: '630' }],
+      ['meta', { property: 'og:image:alt', content: 'Bizmitra Docs' }],
+      ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ]
+  },
+
   themeConfig: {
     siteTitle: 'Bizmitra Docs',
+    logo: { src: '/images/brand/logo-mark.png', alt: 'Bizmitra' },
 
     nav: [
       // Docs IA decision D2 (10 Dec 2026): products first, then audiences.

@@ -1,5 +1,6 @@
 ---
 search: false
+canonical: /tally-connector/companies
 ---
 # Several customers on one computer
 
