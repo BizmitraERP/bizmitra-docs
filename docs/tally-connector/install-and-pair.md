@@ -9,7 +9,7 @@ You do this once per machine. Adding companies later does not repeat any of it.
 | **The machine** | Windows, on the same network as TallyPrime — ideally the machine Tally itself runs on |
 | **TallyPrime** | Installed and running, with at least one company open |
 | **A pairing code** | From your software provider |
-| **Internet** | Ordinary outbound access. No firewall change, no port forwarding |
+| **Internet** | Ordinary outbound access. No firewall change, no port forwarding. A locked-down network must allow [two hostnames](/tally-connector/faq#which-hostnames-does-a-restricted-network-need-to-allow) |
 
 ::: tip Pick the machine that stays on
 Syncing only happens while the machine is awake and Tally is open. A server or an always-on accounts PC is a far better host than a laptop someone takes home.
@@ -27,7 +27,7 @@ The first time it opens, the Connector walks you through everything below in one
 
 Four screens explain what the Connector does, how it keeps Tally responsive during your working day, and what it does and does not read. Skip it if you already know, with **Skip intro**. You can replay it any time from **Help → Getting started → Replay intro**. Replaying it changes nothing, and the computer stays paired.
 
-### Step 1 of 3: Pair this computer
+### Step 1 of 3: Pair this PC
 
 Enter the pairing code your provider sent you. The prefix is already filled in. Type or paste the rest, and the Connector capitalises it and groups it into blocks as you go, so it is easy to check against the original. Pasting the whole code, prefix included, works too.
 
@@ -97,7 +97,7 @@ See it on screen: [the Tally connection settings](/developer/connector-guide/tal
 
 Pairing establishes *who you are*. Linking establishes *which books to sync*.
 
-The Connector lists the companies currently open in Tally. For each one you want synced, choose **Link** and pick the matching company in your account. Only the companies you link are ever read.
+The Connector lists the companies currently open in Tally. For each one you want synced, choose **Link** and pick the matching company in your account. The picker shows each account company with its ID in brackets, for example *Example Traders (101)*. If your provider gave you an ID, match it. Only the companies you link are ever read.
 
 The company must already exist in your account. For a developer integration, the developer creates it through the API (`POST /api/v1/companies`) under the customer whose pairing code you used. If the list in the dialog is empty, the developer has not created the company yet. Bizmitra ERP owners (private beta) see **Approve** instead of a company list: the company is approved on this PC and the account owner maps it to a company in Bizmitra ERP, and until then it shows **Awaiting owner**. After linking you see "{name} is linked. It syncs from the next check." More in [Adding and changing companies](/tally-connector/companies#linking-a-company-the-dialog).
 
@@ -109,7 +109,7 @@ Choose **Finish** once at least one company is linked. If the company you want i
 
 Everything in the setup can be done again from the main screens:
 
-1. Open **Companies → Available**. It lists the Tally companies it can see that are not yet linked.
+1. Open **Companies → Available in Tally**. It lists the Tally companies it can see that are not yet linked.
 2. Choose **Add** on the one you want.
 3. Pick the matching account company from the list that appears, and choose **Link company**.
 

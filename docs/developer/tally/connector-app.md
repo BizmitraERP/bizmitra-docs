@@ -76,7 +76,8 @@ The end-user documentation for all of this is in the [Tally Connector](/tally-co
 - The Connector runs inside the customer's network and reaches out. Bizmitra never initiates a connection into their environment.
 - It performs only work authorized for the paired application, customer, and company.
 - Pairing uses a short-lived code, so your API secret never touches the customer's machine.
-- A Connector binds to one server, and that binding is enforced — a Connector configured for one environment cannot be paired into another by accident.
+- A Connector binds to one server, and that binding is enforced — a Connector configured for one server cannot send its credentials to another by accident. Sandbox and production share the same servers, so this does not split them: the same Connector download serves both, and the API key decides which companies a pairing covers. See [What "sandbox" means here](/developer/getting-started/sandbox#what-sandbox-means-here).
+- It needs outbound HTTPS to `drushtant.com` and `bizmitra.io`, and nothing inbound. See [Network requirements](/developer/getting-started/sandbox#network-requirements).
 - Disabling a Connector stops it taking work without destroying the pairing.
 
 ## Installation and troubleshooting for end users

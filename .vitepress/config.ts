@@ -123,8 +123,8 @@ export default withMermaid(defineConfig({
           collapsed: false,
           items: [
             { text: 'Overview', link: '/developer/getting-started/' },
+            { text: 'Sandbox quickstart', link: '/developer/getting-started/sandbox' },
             { text: 'Create a developer account', link: '/developer/getting-started/registration' },
-            { text: 'Sandbox and test data', link: '/developer/getting-started/sandbox' },
             { text: 'Your first request', link: '/developer/getting-started/first-request' },
           ],
         },

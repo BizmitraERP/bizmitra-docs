@@ -2,11 +2,14 @@
 
 Three calls, in order. Each one rules out a different class of problem, so run them in sequence rather than jumping to the interesting one.
 
+All three need a company to exist, because ping checks the key **and** the company you name. If you have not created one yet, the [Sandbox quickstart](/developer/getting-started/sandbox) goes from an empty account to a paired test company and a first invoice.
+
 ## 1. Ping — is my credential valid?
 
 ```http
 GET https://bizmitra.io/api/v1/ping
 Authorization: Bearer {key_id}:{secret}
+X-Bizmitra-Company: {company_id}
 Accept: application/json
 ```
 
@@ -15,6 +18,7 @@ Accept: application/json
 ```bash [curl]
 curl https://bizmitra.io/api/v1/ping \
   -H "Authorization: Bearer $KEY_ID:$SECRET" \
+  -H "X-Bizmitra-Company: $COMPANY_ID" \
   -H "Accept: application/json"
 ```
 
@@ -22,6 +26,7 @@ curl https://bizmitra.io/api/v1/ping \
 const res = await fetch('https://bizmitra.io/api/v1/ping', {
   headers: {
     Authorization: `Bearer ${process.env.BIZMITRA_KEY_ID}:${process.env.BIZMITRA_SECRET}`,
+    'X-Bizmitra-Company': process.env.BIZMITRA_COMPANY_ID,
     Accept: 'application/json',
   },
 })
@@ -30,8 +35,9 @@ console.log(res.status, await res.json())
 
 ```php [PHP]
 $response = Http::withHeaders([
-    'Authorization' => 'Bearer '.config('bizmitra.key_id').':'.config('bizmitra.secret'),
-    'Accept'        => 'application/json',
+    'Authorization'      => 'Bearer '.config('bizmitra.key_id').':'.config('bizmitra.secret'),
+    'X-Bizmitra-Company' => config('bizmitra.company_id'),
+    'Accept'             => 'application/json',
 ])->get('https://bizmitra.io/api/v1/ping');
 ```
 
@@ -42,6 +48,7 @@ r = requests.get(
     "https://bizmitra.io/api/v1/ping",
     headers={
         "Authorization": f"Bearer {os.environ['BIZMITRA_KEY_ID']}:{os.environ['BIZMITRA_SECRET']}",
+        "X-Bizmitra-Company": os.environ["BIZMITRA_COMPANY_ID"],
         "Accept": "application/json",
     },
 )
@@ -50,7 +57,19 @@ print(r.status_code, r.json())
 
 :::
 
-A `401` here means the credential is wrong, not that anything is misconfigured further down. Check that you sent `key_id` and `secret` joined by a colon, with no whitespace.
+A successful ping returns `ok: true`, the key's environment (`env`: `sandbox` or `production`) and the company's name and status:
+
+```json
+{ "ok": true, "env": "sandbox", "company_id": 101, "company_name": "Bizmitra Test Co" }
+```
+
+Ping does not reach Tally. It proves the key and the company, nothing further.
+
+| Response | Meaning |
+|---|---|
+| `401` | The credential is wrong. Check that you sent `key_id` and `secret` joined by a colon, with no whitespace |
+| `403`, missing `X-Bizmitra-Company` | Ping needs the numeric company ID in that header |
+| `404 company_not_found` | No company with that ID for this key. It may belong to the other environment: a sandbox key sees only sandbox companies |
 
 If you are testing from a browser-based tool, make sure no session cookie is being sent. A logged-in browser session can make a broken key look like it works.
 
@@ -79,6 +98,8 @@ Accept: application/json
 ```
 
 If your test company has vouchers, you will get them back in a normalized form. If it does not, create one by hand in Tally and call again.
+
+With a sandbox key, only vouchers dated the **1st, 2nd or last day** of a month come back. A voucher dated the 15th is not missing; the sandbox leaves it out. See [Sandbox limits](/developer/getting-started/sandbox#sandbox-limits).
 
 An empty list with `"success": true` is a successful response, not a failure. It means the query worked and matched nothing.
 

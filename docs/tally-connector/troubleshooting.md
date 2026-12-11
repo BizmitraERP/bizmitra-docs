@@ -7,6 +7,7 @@ Start with **Home**. It shows one status and, when something needs you, the next
 | Symptom | Most likely cause | Go to |
 |---|---|---|
 | Tally freezes or feels slow | Tally is busy answering the Connector | [Tally hangs](#tally-hangs-or-feels-slow) |
+| Invoices waiting, never reaching Tally | Connector offline, Tally unreachable, or the company not open or linked | [Three states](#offline-tally-unreachable-or-company-not-linked) |
 | Nothing syncing at all | Machine asleep, Tally closed, or sync paused | [Nothing is syncing](#nothing-is-syncing) |
 | One company not syncing | That company is paused, or closed in Tally | [One company](#one-company-is-not-syncing) |
 | Data going to the wrong place | Wrong link | [Wrong company](#data-in-the-wrong-company) |
@@ -143,6 +144,36 @@ Reports tab messages:
 
 See it on screen: [Sync problems and Needs attention](/developer/connector-guide/troubleshooting#sync).
 
+## Offline, Tally unreachable, or company not linked
+
+When work is waiting but never reaches Tally, it is almost always one of three states. Each has a different cause. Nothing is lost in any of them: the work waits on Bizmitra's side and runs once the cause is fixed.
+
+### 1. The Connector is offline
+
+| | |
+|---|---|
+| What you see | Your provider says the Connector is offline. On this computer, the Connector is closed, or **Health → Checks → Connector ↔ server** or **Network** is failing |
+| Why | The computer is off or asleep, the Connector is not running, or the network blocks its outbound connection |
+| Fix | Switch the computer on and start the Connector. On a restricted network, allow outbound HTTPS to `drushtant.com` and `bizmitra.io`. See the [FAQ](/tally-connector/faq#which-hostnames-does-a-restricted-network-need-to-allow) |
+
+### 2. The Connector is online, but cannot reach Tally
+
+| | |
+|---|---|
+| What you see | **Home** says **Waiting for Tally** ("Start Tally to continue"), or that Tally is running but not answering. **Health → Checks → Tally** says **Not running** or **Unreachable** |
+| Why | TallyPrime is closed, its HTTP server is off, or the Connector is looking at the wrong address or port |
+| Fix | Open TallyPrime. If it is already open, turn its HTTP server on under **F1 → Settings → Connectivity**, then check that **Settings → Tally connection → Tally address** uses the same port, and choose **Test connection** |
+
+### 3. Tally answers, but the company is not open or not linked correctly
+
+| | |
+|---|---|
+| What you see | **Home** says **Waiting for a company** ("Open *company* in Tally"). **Health → Checks → Company loaded** says **Not open in Tally**, **A different company is open in Tally**, or **None linked** |
+| Why | The linked company is not open in Tally, a different one is open, or the Tally company was never linked, or was linked to the wrong account company |
+| Fix | Open the right company in Tally. If nothing is linked, link it from **Companies → Available in Tally**. To check a link, open **Companies → Linked** and select the company. The **Account company ID** must be the one your provider expects. If it is wrong, see [Data in the wrong company](#data-in-the-wrong-company) |
+
+For developers, the same three states and their API health codes are in the [Sandbox quickstart](/developer/getting-started/sandbox#troubleshooting-the-three-states).
+
 ## Tally hangs or feels slow
 
 The most reported problem, and the most misunderstood.
@@ -210,7 +241,7 @@ The machine may have come back on a different network connection, or with Tally 
 |---|---|
 | Status on **Companies → Linked** | If paused, select it and choose **Resume syncing** |
 | Is that company open in Tally? | A closed company cannot be synced even while it stays listed |
-| Was it unlinked? | If it is not on **Linked** at all, re-link it from the **Available** tab |
+| Was it unlinked? | If it is not on **Linked** at all, re-link it from the **Available in Tally** tab |
 | Is the whole Connector paused? | Settings → Sync schedule |
 
 ## Data in the wrong company
@@ -219,7 +250,7 @@ Stop syncing first, investigate second.
 
 1. Open **Companies → Linked**, select the company, choose **Pause syncing**.
 2. Confirm which account company it is linked to — the **Linked** tab shows the Tally name and the account name side by side.
-3. If the link is wrong, choose **Stop syncing…** and re-link correctly from the **Available** tab.
+3. If the link is wrong, choose **Stop syncing…** and re-link correctly from the **Available in Tally** tab.
 4. Tell your provider what was written where. Vouchers already sent are in Tally, and correcting them is an accounting task, not a Connector one.
 
 Prevention: check the pair carefully at link time. See [Adding and changing companies](/tally-connector/companies).
