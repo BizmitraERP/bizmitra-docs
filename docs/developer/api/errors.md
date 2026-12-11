@@ -29,6 +29,7 @@ An integration that only handles the first kind will appear to work and will sil
 | `401` | Unauthenticated | Wrong or malformed credential |
 | `403` | Unauthorized | Key valid, but not for this company |
 | `404` | Not found | Wrong identifier, or a resource outside your scope |
+| `409` | Conflict | An update can't be applied in the current state (see [Update refusals](#update-refusals)) |
 | `422` | Validation failed | Payload well-formed but semantically invalid |
 | `429` | Too many requests | Back off |
 | `5xx` | Server error | Retry with backoff |
@@ -71,6 +72,45 @@ Capability denials are also the reason a `403` can appear *after* a working
 integration test: the products a new application starts with are not the ones a
 live application ends up with.
 :::
+
+## Update refusals
+
+`PUT` on a voucher or master is checked before anything is queued. A refusal means nothing was sent to Tally.
+
+| HTTP | `error` | What to do |
+|---|---|---|
+| `422` | `expected_alter_id_required` | Send `expected_alter_id`: the voucher's `tally_alter_id` from its last transaction status or the pulled-voucher feed |
+| `403` | `update_not_enabled` | Updates are in a limited pilot and this company has not been added to it yet. Ask Bizmitra support to add it |
+| `404` | `VOUCHER_NOT_FOUND` | Check the `transaction_id`, the company and the kind: it must be a voucher **you** pushed to **this** company with the same endpoint |
+| `409` | `VOUCHER_NOT_SYNCED` | The original push has not completed. Wait for it; if it failed, fix and re-push it instead |
+| `409` | `VOUCHER_NOT_UPDATABLE` | Tally's identity for the original is not known, so it cannot be matched safely. Post a correcting voucher |
+| `409` | `UPDATE_IN_PROGRESS` | Wait for the earlier update of this voucher to finish, then retry |
+| `409` | `IDEMPOTENCY_KEY_REUSED` | This idempotency key was already used for a different voucher or push. Send each update with its own key |
+| `409` | `CONNECTOR_UPDATE_REQUIRED` | The customer must update the Bizmitra Connector to 0.0.59 or later |
+
+Compare `error` exactly, case included: the first checks return lower-case codes (`expected_alter_id_required`, `update_not_enabled`, and `too_many_requests` with `429`), and every other update code is upper-case.
+
+If a person retries an older update from the Connector after a newer update of the same voucher was sent, the older one is not sent again; its transaction shows `UPDATE_SUPERSEDED`.
+
+Once queued, an update can still fail at the Connector, on the transaction, with nothing written:
+- `VOUCHER_NOT_FOUND` / `MASTER_NOT_FOUND`: the record is no longer in Tally;
+- `VOUCHER_CHANGED_IN_TALLY`: its ALTERID is not your `expected_alter_id`;
+- `VOUCHER_AMBIGUOUS`: more than one voucher carries its id;
+- `VOUCHER_STATE_UNSUPPORTED`: e-invoiced, bank-reconciled, settled, optional, post-dated or with cost centres;
+- `VOUCHER_STATE_UNKNOWN`: its state could not be determined;
+- `MASTER_RENAME_UNSUPPORTED`;
+- `BILL_REFERENCE_NOT_FOUND` / `DUPLICATE_BILL_REFERENCE`.
+
+Three codes mean Tally **was** written to and a person must check. They are never re-sent automatically:
+- `ALTER_VERIFICATION_FAILED`: the voucher read back does not match;
+- `ALTER_UNVERIFIED`: it could not be read back;
+- `ALTER_NOT_APPLIED`: Tally created a new record; remove it.
+
+None of these three stores a new `tally_alter_id` on the transaction. Before the next
+update of that voucher, read its current `tally_alter_id` from the pulled-voucher
+feed and send that as `expected_alter_id`.
+
+An update never creates a record.
 
 ## Failed transactions
 

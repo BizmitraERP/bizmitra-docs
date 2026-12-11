@@ -64,40 +64,139 @@ Pulled vouchers carry the same field, on every kind: an invoice that opened a bi
 
 ## Updating and deleting vouchers
 
-Every push is a **create**. There is no update endpoint and no delete endpoint,
-and sending a voucher again does not amend the first one.
+### Updating a voucher you pushed
 
-What happens if you try:
+Send the corrected voucher to the same family's endpoint with the original
+`transaction_id` in the path. The body is the same shape as the create:
 
-| What you send | What happens |
+| Method | Path |
 |---|---|
-| The same voucher with the **same idempotency key** | Nothing is sent to Tally. You get the original job back with `idempotent_replay: true` — which is the de-duplication working, not an update |
-| A corrected voucher with a **new** idempotency key | A **second voucher** in the customer's books. Nothing links it to the first |
+| `PUT` | `/api/v1/invoices/{transaction_id}` |
+| `PUT` | `/api/v1/orders/{transaction_id}` |
+| `PUT` | `/api/v1/credit-notes/{transaction_id}` |
+| `PUT` | `/api/v1/debit-notes/{transaction_id}` |
+| `PUT` | `/api/v1/purchases/{transaction_id}` |
+| `PUT` | `/api/v1/receipts/{transaction_id}` |
+| `PUT` | `/api/v1/payments/{transaction_id}` |
+| `PUT` | `/api/v1/contras/{transaction_id}` |
+| `PUT` | `/api/v1/journals/{transaction_id}` |
 
-So an edit in your system cannot currently be pushed as an edit. Model the
-correction the way accounting does, which is also what the customer's auditor
-expects:
+`{transaction_id}` is the id the original `POST` returned. Updates are in a
+**limited pilot**: a company Bizmitra has not added to it gets `403 update_not_enabled`.
 
-- **Wrong amount or wrong lines on a sales invoice** — raise a credit note
-  (`POST /api/v1/credit-notes`) and, if needed, a corrected invoice.
-- **Wrong amount on a purchase** — raise a debit note.
-- **Wrong ledger on a receipt or payment** — post the reversing entry, then the
-  correct one.
-- **A voucher that should never have existed** — the customer cancels or deletes
-  it in Tally. Your side notices through the pulled-voucher feed.
+#### The body: the complete voucher, plus `expected_alter_id`
 
-::: info Why the GUID is still worth storing
-[Jobs and transactions](/developer/platform-concepts/jobs-and-transactions#identifiers-and-which-one-to-keep)
-tells you to keep `tally_voucher_guid`, and that still holds — it is how you
-recognise the voucher in the pulled feed, follow its `tally_alter_id` when
-somebody edits it in Tally, and how a future update endpoint will target it.
-Today it is an identifier, not yet an instruction.
+An update **replaces the whole voucher** in Tally. Nothing is merged with what is
+there:
+
+- Send every line you want to keep. A line, ledger allocation or bill reference
+  you leave out is not sent, and the voucher should no longer have it.
+- An optional field you leave out (reference, buyer or consignee details, GST
+  context) is not sent. Do not rely on Tally keeping the old value: send it again.
+- The voucher number and date may change. Tally keeps the same voucher (same
+  GUID); no second voucher is created.
+
+`expected_alter_id` is **required**. It is the voucher's Tally alteration counter
+(ALTERID) as you last saw it. If the voucher was changed in Tally since then, the
+update is refused with `VOUCHER_CHANGED_IN_TALLY` and nothing is written.
+Get the current value from either:
+
+- the `tally_alter_id` on the transaction status of the original push, or of
+  your last successful update of this voucher; or
+- the voucher's `tally_alter_id` in the pulled-voucher feed.
+
+```http
+PUT {{base_url}}/api/v1/invoices/11111111-1111-1111-1111-111111111111
+Authorization: Bearer <key_id>:<secret>
+X-Bizmitra-Company: 45
+Idempotency-Key: inv-1042-rev-2
+Content-Type: application/json
+
+{ "expected_alter_id": 18342, "invoice": { "...": "the full corrected invoice" } }
+```
+
+```json
+{
+  "success": true,
+  "transaction_id": "7c0e…",
+  "alters_transaction_id": "11111111-1111-1111-1111-111111111111",
+  "company_id": 45,
+  "request_type": "in"
+}
+```
+
+The update is a job of its own: poll its `transaction_id` exactly as for a push.
+When it completes, the Connector has read the voucher back from Tally and checked
+that it matches what you sent. The status then carries the voucher's new
+`tally_alter_id`: use it as `expected_alter_id` for the next update.
+
+Send an idempotency key per revision; re-sending the same key returns the same
+update job instead of queueing another. Updates of one voucher are taken one at a
+time: while one is queued, the next is refused with `UPDATE_IN_PROGRESS`.
+
+Updates are limited to 60 a minute per application and company (`429`
+`too_many_requests` beyond that).
+
+#### Refused before anything is queued
+
+The body is
+`{ "status": "error", "error": "<code>", "message": "…", "transaction_id": "…", "outcome": "not_sent" }`.
+
+| HTTP | `error` | Why |
+|---|---|---|
+| `422` | `expected_alter_id_required` | `expected_alter_id` is missing or not a positive whole number |
+| `403` | `update_not_enabled` | Updates are in a limited pilot and this company has not been added to it yet. Ask Bizmitra support |
+| `404` | `VOUCHER_NOT_FOUND` | No voucher you pushed for this company and kind has that `transaction_id` |
+| `409` | `VOUCHER_NOT_SYNCED` | The original push has not completed yet (or failed). Wait for it, or fix and re-push it |
+| `409` | `VOUCHER_NOT_UPDATABLE` | Tally's identity for the original is not known, so it cannot be matched safely. Post a correcting voucher instead |
+| `409` | `UPDATE_IN_PROGRESS` | An earlier update of this voucher is still queued. Wait for it to finish |
+| `409` | `IDEMPOTENCY_KEY_REUSED` | This idempotency key was already used for a different voucher or push. Send each update with its own key |
+| `409` | `CONNECTOR_UPDATE_REQUIRED` | The customer's Bizmitra Connector is older than 0.0.59. Ask them to update it |
+
+Compare `error` exactly, case included: the first checks return lower-case codes (`expected_alter_id_required`, `update_not_enabled`, and `too_many_requests` with `429`), and every other update code is upper-case.
+
+#### Refused at the Connector (on the transaction; nothing written to Tally)
+
+| `error` | Why |
+|---|---|
+| `VOUCHER_NOT_FOUND` | The voucher is no longer in Tally (deleted or cancelled there). An update never creates a voucher |
+| `VOUCHER_CHANGED_IN_TALLY` | Its ALTERID is not your `expected_alter_id`: someone changed it in Tally. Read it again (pulled-voucher feed) and decide |
+| `VOUCHER_AMBIGUOUS` | More than one voucher in Tally carries this voucher's id |
+| `VOUCHER_STATE_UNSUPPORTED` | During the pilot, these vouchers are not updated through the API: e-invoiced, bank-reconciled, settled in part or full by other vouchers, optional, post-dated, or with cost-centre allocations. The message names which |
+| `VOUCHER_STATE_UNKNOWN` | The voucher's state could not be determined reliably, so it was not changed |
+| `BILL_REFERENCE_NOT_FOUND` / `DUPLICATE_BILL_REFERENCE` | A bill reference would be misread by Tally (for example an `Agst Ref` naming a bill that is not outstanding) |
+
+#### Written, but needs a person (never re-sent automatically)
+
+| `error` | Why |
+|---|---|
+| `ALTER_VERIFICATION_FAILED` | Tally accepted the update, but the voucher read back does not match what you sent. The message lists the differences. Check the voucher in Tally |
+| `ALTER_UNVERIFIED` | Tally accepted the update, but the voucher could not be read back to check it. Check the voucher in Tally |
+| `ALTER_NOT_APPLIED` | Tally created a new voucher instead of updating the existing one. Remove the new one in Tally |
+
+None of these three stores a new `tally_alter_id` on the transaction. Before the next
+update of that voucher, read its current `tally_alter_id` from the pulled-voucher
+feed and send that as `expected_alter_id`.
+
+::: warning A narrow window remains
+`expected_alter_id` is checked immediately before the update is sent. An edit made
+in Tally in the moment between that check and the write can still be overwritten.
 :::
 
-Update and delete are both on the roadmap rather than shipped; the mechanism
-Tally needs is understood and tested at the Tally boundary, and what is missing
-is the API surface and the safety rules around it. We will not give a date here
-until it is in a release.
+Only vouchers pushed through this API can be updated: Tally matches the voucher
+by the id Bizmitra stamped on it at push time. A voucher created directly in
+Tally cannot be updated through the API.
+
+### Deleting a voucher
+
+There is no delete endpoint yet. Model a reversal the way accounting does, which
+is also what the customer's auditor expects:
+
+- **A sale that should not stand** — raise a credit note (`POST /api/v1/credit-notes`).
+- **A purchase** — raise a debit note.
+- **A receipt or payment** — post the reversing entry.
+- **A voucher that should never have existed** — the customer cancels or deletes
+  it in Tally. Your side notices through the pulled-voucher feed.
 
 ## Reading vouchers
 

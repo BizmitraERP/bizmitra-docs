@@ -35,6 +35,8 @@ All are asynchronous and return a `transaction_id`. See [Jobs and transactions](
 | `POST` | `/api/v1/contras` | Contra |
 | `POST` | `/api/v1/journals` | Journal |
 
+Each kind also takes `PUT /api/v1/<same path>/{transaction_id}` to **update** a voucher you pushed (for example `PUT /api/v1/invoices/{transaction_id}`). The update replaces the whole voucher in Tally and is a job of its own. Requires Bizmitra Connector 0.0.59 or later. See [Updating and deleting vouchers](/developer/tally/voucher-kinds#updating-and-deleting-vouchers).
+
 ## Transactions
 
 | Method | Endpoint | Purpose |
@@ -108,6 +110,7 @@ These three come in Tally's detailed view. Every row has `name`, `row_type` (`gr
 | Method | Endpoint | Purpose |
 |---|---|---|
 | `POST` | `/api/v1/masters/{type}` | Create a master |
+| `PUT` | `/api/v1/masters/{type}/{guid}` | Update a master by its Tally GUID |
 | `GET` | `/api/v1/masters/{type}?company_id={id}` | List master jobs |
 | `GET` | `/api/v1/masters/{type}/{job}` | Status of one master job |
 | `GET` | `/api/v1/pulled-masters/{type}?company_id={id}` | List masters read back from Tally |
