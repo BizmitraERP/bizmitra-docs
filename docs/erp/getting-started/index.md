@@ -1,30 +1,25 @@
 ---
-stub: true
-search: false
+title: Getting Started
+description: The shortest path in Bizmitra ERP from a new account to an invoice you can send a customer.
 ---
-<!-- scaffold:index -->
 # Getting Started
 
-The shortest path from a new account to a document you can send a customer. Work through these in order the first time; after that, treat them as reference.
+The shortest path from a new account to an invoice you can send a customer. Work through these pages in order the first time. After that, use them as reference.
 
-::: info These guides are being written
-Pages below that are not published yet open a short placeholder. [Contact Bizmitra](https://bizmitra.io/contact) if you need one of them now — asking also tells us what to write next.
-:::
+| Step | Page | What it answers |
+|---|---|---|
+| 1 | [Create your Bizmitra account](/erp/getting-started/create-account) | Signing up, confirming your email and signing in. |
+| 2 | [Create your first company](/erp/getting-started/create-company) | The setup at your first sign-in: company, GSTIN, financial year and features. |
+| 3 | [Configure company details](/erp/getting-started/company-details) | Address, state, logo, GSTIN and tax settings, books beginning date. |
+| 4 | [Create your first invoice](/erp/getting-started/first-invoice) | GST ledgers, a customer, a product, and one invoice from entry to print. |
 
-## Pages
-
-| Page | What it answers |
-|---|---|
-| [Create your Bizmitra account](/erp/getting-started/create-account) | Signing up and verifying your account. |
-| [Create your first company](/erp/getting-started/create-company) | Creating the company your books will live in. |
-| [Configure company details](/erp/getting-started/company-details) | Address, GSTIN, financial year, and branding. |
-| [Invite users](/erp/users/invite) <Badge type="info" text="Users & Security" /> | Getting colleagues into the company. |
-| [Create your first invoice](/erp/getting-started/first-invoice) | Raising one invoice end to end, from customer to print. |
+These pages describe Bizmitra's current interface. If your screens look different, you may be on the classic view. Switch with **Try new look** at the top of the page.
 
 ## Looking for something else?
 
 | I want to&nbsp;… | Go to |
 |---|---|
 | Something in another part of the ERP | [All ERP docs](/erp/) |
+| Keep Bizmitra and TallyPrime in step | [Tally](/erp/tally/) |
 | Install or fix the Windows Connector | [Tally Connector](/tally-connector/) |
 | Build against the Bizmitra API | [Developer Platform](/developer/) |
