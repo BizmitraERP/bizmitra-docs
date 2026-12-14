@@ -8,6 +8,7 @@ This section is the canonical answer for how it behaves. One page per question, 
 
 | Section | Covers |
 |---|---|
+| [Getting Started](/erp/getting-started/) | From a new account to your first GST invoice: sign-up, company setup, company details, first invoice |
 | [Tally](/erp/tally/) | Keeping Bizmitra and TallyPrime in step |
 | [Users & Security](/erp/users/) | Who changed what, and when (audit history) |
 

@@ -23,6 +23,7 @@ Structural changes to docs.bizmitra.io: navigation, sections, merges and retirem
 
 ### ERP
 - 73 placeholder pages and the 10 section overviews that only listed placeholders are out of the sidebar, search and sitemap until written. Files and URLs remain.
+- Getting Started published (`erp/getting-started/`: overview, create-account, create-company, company-details, first-invoice). Written against the new interface; Invite users stays a placeholder.
 - ERP overview lists published guides and, in plain text, the areas being written, using the ERP's own menu names.
 - Published pages no longer link to placeholders.
 
