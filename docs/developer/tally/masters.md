@@ -122,7 +122,7 @@ Each row carries the master's fields under `payload`:
 | `godown` | `parent` |
 | `stock_group` | `parent`, `base_units`, `is_batchwise`, `closing_balance`, `closing_value` |
 | `stock_category` | `parent` |
-| `stock_item` | `parent`, `category`, `base_units`, `opening_balance`, `closing_balance`, `closing_value`, `gst_applicable` |
+| `stock_item` | `parent`, `category`, `base_units`, `opening_balance`, `closing_balance`, `closing_value`, `gst_applicable`, `type_of_supply`, and the GST and HSN fields in [A stock item's GST rate and HSN](#a-stock-item-s-gst-rate-and-hsn) |
 | `voucher_type` | `parent`, `reserved_name`, `numbering_method`, `numbering_sub_method`, `numbering_series`, `is_active`, `affects_stock` |
 
 ::: warning Values are Tally's, verbatim
@@ -278,6 +278,48 @@ those vouchers themselves, which they may not have intended. The fix is theirs:
 set *Activate this Voucher Type* to Yes on the voucher type.
 :::
 
+### A stock item's GST rate and HSN
+
+Connector builds after v0.0.59 read a stock item's GST and HSN setup. Tally keeps both as a dated history (a rate can change from a given date), so each stock item carries the entry **in effect today**, plus the full history:
+
+| Field | Meaning |
+|---|---|
+| `gst_rate` | The integrated (IGST) rate, as a number: `18`, `2.5`. If Tally holds only the CGST/SGST halves, it is their sum |
+| `igst_rate`, `cgst_rate`, `sgst_rate` | The individual heads, when set |
+| `cess_rate`, `cess_rate_per_unit`, `cess_valuation_type` | Cess, when set. `cess_valuation_type` says whether it is by value, by quantity or both |
+| `taxability` | `Taxable`, `Exempt`, `Nil Rated` and so on, as Tally spells it |
+| `gst_applicable_from` | The date the current GST entry took effect, `YYYY-MM-DD` |
+| `gst_details_source` | Where the rate comes from: `Specify Details Here` means the item's own rate |
+| `gst_classification` | The GST classification the item uses, when it uses one |
+| `hsn_code`, `hsn_description` | The HSN/SAC code and its description |
+| `hsn_applicable_from`, `hsn_details_source` | The same date and source, for the HSN entry |
+| `gst_history`, `hsn_history` | Every dated entry, oldest first, including any that start in the future |
+
+An item can take its GST details from its stock group or the company rather than holding its own. When it does, `gst_details_source` says so (for example `As per Company/Stock Group`) and **no rate is given**. The Connector does not work the inherited rate out itself, because a wrong rate is worse than an absent one. Read it from the stock group or company setup, or ask the customer to set the rate on the item.
+
+The same applies to `hsn_details_source`.
+
+Read these fields defensively:
+
+- **Keys absent:** an older Connector, or a Tally build that refused these fields. The item still syncs without them.
+- **`gst_history: []`:** the Connector read the item and it has no GST details at all.
+- **Entries only in the future:** `gst_history` has them but `gst_rate` is absent until the first takes effect.
+- **When a future entry takes effect:** the Connector sends the item again on its first masters sync that day, with the new entry as the current one. The item's `tally.alter_id` doesn't change, because nobody edited it in Tally. If the Connector isn't running that day, the update arrives on its next sync. To be exact on the day, pick the entry from `gst_history` yourself: the latest `applicable_from` on or before the invoice date.
+
+```js
+const { masters } = await api.get('/api/v1/pulled-masters/stock_item', {
+  params: { company_id },
+})
+for (const m of masters) {
+  const f = m.payload?.fields ?? {}
+  if (!('gst_history' in f)) {
+    // this Connector doesn't report GST yet: don't treat as "no GST"
+  } else if (f.gst_rate === undefined) {
+    // inherited, future-dated, or not set: check f.gst_details_source
+  }
+}
+```
+
 ### Verifying customer setup
 
 This is the endpoint to build an admin or preflight screen on, instead of relying on someone remembering what they configured during onboarding.
@@ -413,10 +455,19 @@ already-linked company's untouched masters on the next full re-read, not before.
 
 You do not have to ask for one. The Connector fingerprints the set of fields it
 pulls, and an upgrade that changes that set makes every linked company owe
-exactly one full re-read, which it performs on its next cycle. That is how a new
-field — `state` and `address` on ledgers, or `pan` and `contact_person` from v0.0.55 — reaches a company that has been
-linked for months, and the same mechanism covers a change to how an existing
-field is read.
+exactly one full re-read, which it performs on its next cycle. On Connector
+builds after v0.0.59, that re-read sends **every** master again, edited or not.
+That is how a new field (such as the stock item GST and HSN fields) reaches a
+company that has been linked for months. The same mechanism covers a change to
+how an existing field is read.
+
+::: warning New fields on v0.0.59 and earlier
+Those builds ran the re-read but then uploaded only the masters whose `alter_id`
+had changed. So a field added in those releases (`aliases`, `is_billwise`,
+`state`, `address`, `pan`, `contact_person`) can be missing on masters nobody
+has edited since. Updating the customer's Connector fills them in on its next
+cycle. Nobody has to edit anything in Tally.
+:::
 
 ::: warning Masters stopped refreshing on v0.0.51 and earlier
 On those builds the whole masters pull counted as heavy work, which Business
