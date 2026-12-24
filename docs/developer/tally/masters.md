@@ -304,6 +304,7 @@ Read these fields defensively:
 - **Keys absent:** an older Connector, or a Tally build that refused these fields. The item still syncs without them.
 - **`gst_history: []`:** the Connector read the item and it has no GST details at all.
 - **Entries only in the future:** `gst_history` has them but `gst_rate` is absent until the first takes effect.
+- **When a future entry takes effect:** the Connector sends the item again on its first masters sync that day, with the new entry as the current one. The item's `tally.alter_id` doesn't change, because nobody edited it in Tally. If the Connector isn't running that day, the update arrives on its next sync. To be exact on the day, pick the entry from `gst_history` yourself: the latest `applicable_from` on or before the invoice date.
 
 ```js
 const { masters } = await api.get('/api/v1/pulled-masters/stock_item', {
